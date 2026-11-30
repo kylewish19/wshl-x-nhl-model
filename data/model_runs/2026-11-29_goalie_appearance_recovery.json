@@ -1,0 +1,14 @@
+{
+  "status": "SOURCE_RECONCILED_RESEARCH_ONLY",
+  "games": 6945,
+  "appearances": 14744,
+  "starts": 13890,
+  "relief": 854,
+  "sha256": "86e42b2d5b3717f6948989d7c984af66bc9249d66901126873d04dc98b7d5f8f",
+  "notes": [
+    "Same NHL provider separate game-report endpoint. Exact starter identities and stats, team shot sums and game coverage required. No official model changes."
+  ],
+  "source_run_id": 46331662572,
+  "source_artifact_id": 15337713737,
+  "artifact_digest": "sha256:20da49b474cdd039ae43385f3a0df4aeaf1583ebb10bd91645ef82c536daccac"
+}
