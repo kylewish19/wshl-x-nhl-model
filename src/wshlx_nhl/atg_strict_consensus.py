@@ -19,10 +19,12 @@ def strict_board(priced):
     if not np.array_equal(d[flags].to_numpy(),recalculated[flags].to_numpy()):
         raise ValueError("Frozen flags disagree with fixed gates")
     d["qualifies"]=d[flags].all(axis=1)
+    fallback=d.model_basis.fillna("").str.contains("limited_history_fallback|rookie_projection_fallback",regex=True)
+    d["fallback_guard_qualifies"]=d["official_probability_qualifies"] & (~fallback | d.qualifies)
     d["probability"]=d[MODELS].min(axis=1)
     d["consensus_edge"]=d[[m+"_edge" for m in MODELS]].min(axis=1)
     d["consensus_ev"]=d[[m+"_ev" for m in MODELS]].min(axis=1)
-    return d[KEYS+["player_name","team","model_basis","odds_american",*MODELS,*flags,"qualifies","probability","consensus_edge","consensus_ev"]]
+    return d[KEYS+["player_name","team","model_basis","odds_american",*MODELS,*flags,"qualifies","probability","consensus_edge","consensus_ev","fallback_guard_qualifies"]]
 
 def grade_strict(frozen, graded):
     from .daily_shadow_grading import summary
@@ -40,4 +42,9 @@ def grade_strict(frozen, graded):
     q=d[d.qualifies].copy()
     s=summary("atg_consensus","unanimous_all_gates",q,"probability","target")
     s["candidate_count"]=len(d)
-    return d,pd.DataFrame([s])
+    guard=d[d.fallback_guard_qualifies].copy()
+    guard["qualifies"]=True
+    # The guard changes eligibility only; the original official estimate is kept.
+    gs=summary("atg_fallback_guard","official_with_fallback_challenger_gate",guard,"official_probability","target")
+    gs["candidate_count"]=len(d)
+    return d,pd.DataFrame([s,gs])
