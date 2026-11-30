@@ -1,0 +1,25 @@
+{
+  "status": "READ_ONLY_SOURCE_RECONCILIATION",
+  "archive_games": 385,
+  "fresh_games": 385,
+  "archive_starts": 770,
+  "fresh_starts": 770,
+  "missing_schedule_game_ids": [],
+  "extra_archive_game_ids": [],
+  "archive_team_key_discrepancies": 0,
+  "archive_goalie_key_discrepancies": 0,
+  "goalie_field_discrepancies": 0,
+  "team_field_discrepancies": 0,
+  "rest_feature_discrepancies": 0,
+  "archive_b2b_starts": 0,
+  "fresh_b2b_starts": 0,
+  "current_team_b2b_games": 89,
+  "same_goalie_b2b_starts": 0,
+  "prior_day_appearance_starts": 7,
+  "relief_appearances": 42,
+  "notes": [
+    "Fresh schedule and boxscores are separate retrievals from the original archive, but same upstream NHL provider.",
+    "Calendar-day rest differs from elapsed hours and includes starts only; relief appearance rest measured separately for current season.",
+    "Historical prior seasons retained unchanged; no official grades, picks or model code changed."
+  ]
+}
