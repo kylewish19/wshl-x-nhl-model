@@ -98,6 +98,8 @@
     "report_path": "backup/verified-report.json",
     "archive_count": 12,
     "bytes": 4871907,
-    "runner_migration": "PENDING"
+    "runner_migration": "CODE_WIRED_PRIVATE_READ_TOKEN_REQUIRED",
+    "private_api_restore_run": 46333841055,
+    "original_restore_run": 46333873773
   }
 }
