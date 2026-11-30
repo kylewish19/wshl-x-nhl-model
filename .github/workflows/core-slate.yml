@@ -98,7 +98,20 @@ jobs:
           ARTIFACT_ID: ${{ steps.official_upload.outputs.artifact-id }}
           TARGET: ${{ steps.request.outputs.date }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > official_artifact.json
+          # Artifact metadata can lag a successful upload; retry the run-scoped list.
+          python - <<'PY'
+          import os,json,subprocess,time
+          repo=os.environ["GITHUB_REPOSITORY"]; run=os.environ["GITHUB_RUN_ID"]; aid=int(os.environ["ARTIFACT_ID"])
+          for attempt in range(12):
+              p=subprocess.run(["gh","api",f"repos/{repo}/actions/runs/{run}/artifacts"],capture_output=True)
+              if p.returncode==0:
+                  matches=[a for a in json.loads(p.stdout)["artifacts"] if a["id"]==aid]
+                  if len(matches)==1:
+                      with open("official_artifact.json","w") as f:json.dump(matches[0],f)
+                      break
+              time.sleep(5)
+          else:raise RuntimeError("Artifact metadata unavailable after retries")
+          PY
           python - <<'PY'
           import json,os,pandas as pd
           from pathlib import Path
