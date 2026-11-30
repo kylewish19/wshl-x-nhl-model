@@ -31,8 +31,11 @@ def goalie(core,graded,starts,date):
     d=d.merge(starts[["date","game","goalie_id","team","shots_against","saves","toi_seconds"]],on=k[:-1],how="left",validate="one_to_one")
     z=graded[graded.model.eq("v0_2")][k+["saves","result"]]
     d=d.merge(z,on=k,validate="one_to_one",suffixes=("","_frozen"))
-    assert len(d)==len(g)==len(z) and np.allclose(d.saves,d.saves_frozen,equal_nan=True)
-    d=d[d.saves.notna()].copy()
+    assert len(d)==len(g)==len(z), (date,len(d),len(g),len(z))
+    match=np.isclose(d.saves,d.saves_frozen,equal_nan=True)
+    discrepancies=d.loc[~match,["date","game","goalie_name","goalie_id","team","saves","saves_frozen","result"]].copy()
+    print("=== GOALIE RECONCILIATION "+date+" ===");print(discrepancies.to_csv(index=False));print("=== END RECONCILIATION ===")
+    d=d[match & d.saves.notna()].copy()
     d["short"]=d.toi_seconds.lt(3000)
     rows=[]
     for v in ("v0_2","v0_3"):
@@ -44,7 +47,7 @@ def goalie(core,graded,starts,date):
         s["conversion_component"]=s.shots_against*s[v+"_expected_save_pct"]-s.saves
         s["other_component"]=s.save_error-s.workload_component-s.conversion_component
         rows.append(s)
-    return pd.concat(rows,ignore_index=True)
+    return pd.concat(rows,ignore_index=True),discrepancies
 
 def moneyline(core,teams,date):
     d=pd.read_csv(core/(date+"_core_candidates.csv"))
@@ -77,15 +80,17 @@ def price_summary(label,d,flag):
 def main():
     p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--out",required=True);a=p.parse_args()
     root=Path(a.root);out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
-    gs=[];ms=[];ats=[]
+    gs=[];ms=[];ats=[];discrepancies=[]
     for suffix in ("25","28"):
         date="2026-11-"+suffix;core=root/("core"+suffix);grade=root/("grade"+suffix)
         c=pd.read_csv(core/(date+"_core_candidates.csv"))
         gpath=grade/("shadow_grade" if suffix=="25" else "research")
         g=pd.read_csv(gpath/"goalies_graded.csv");q=pd.read_csv(gpath/"atg_graded.csv")
         s,t=final_games(date,set(c.game))
-        gs.append(goalie(core,g,s,date));ms.append(moneyline(core,t,date));ats.append(atg(core,q,date))
+        go,dis=goalie(core,g,s,date);gs.append(go);discrepancies.append(dis);ms.append(moneyline(core,t,date));ats.append(atg(core,q,date))
     g=pd.concat(gs,ignore_index=True);ml=pd.concat(ms,ignore_index=True);at=pd.concat(ats,ignore_index=True)
+    discrepancies=pd.concat(discrepancies,ignore_index=True)
+    discrepancies.to_csv(out/"goalie_discrepancies.csv",index=False)
     gr=[]
     for date,b in [("combined",g),*list(g.groupby("date"))]:
         for name,x in b.groupby("model"):
@@ -103,7 +108,7 @@ def main():
     for name,frame in [("goalie_workload",pd.DataFrame(gr)),("goalie_detail",g[["date","game","goalie_name","model","shots_against","saves","toi_seconds","shot_error","save_error","workload_component","conversion_component","other_component"]]),("moneyline",pd.DataFrame(mr)),("atg_filters",pd.DataFrame(ar))]:
         frame.to_csv(out/(name+".csv"),index=False)
         if name!="goalie_detail":print("=== "+name+" ===");print(frame.to_csv(index=False));print("=== END "+name+" ===")
-    meta={"status":"RETROSPECTIVE_DIAGNOSTIC_ONLY","dates":["2026-11-25","2026-11-28"],"games":int(ml.game.nunique()),"game_date_pairs":int(len(ml)/2),"goalies_matched":int(len(g)/2),"atg_matched":len(at),"no_promotion":True,"notes":["Full goalie component errors use verified starters and actual boxscore workload, not future predictors.","No-vig is same-book diagnostic not odds substitution. Two slates, not evidence of long-run calibration.","Fallback exclusion and strict agreement comparisons are retrospective and do not modify frozen picks."]}
+    meta={"status":"RETROSPECTIVE_DIAGNOSTIC_ONLY","dates":["2026-11-25","2026-11-28"],"games":int(ml.game.nunique()),"game_date_pairs":int(len(ml)/2),"goalies_matched":int(len(g)/2),"goalie_outcome_discrepancies":len(discrepancies),"atg_matched":len(at),"no_promotion":True,"notes":["Full goalie component errors use verified starters and actual boxscore workload, excluding disagreements with frozen grading; not future predictors. Never alter settled records from this diagnostic.","No-vig is same-book diagnostic not odds substitution. Two slates, not evidence of long-run calibration.","Fallback exclusion and strict agreement comparisons are retrospective and do not modify frozen picks."]}
     (out/"manifest.json").write_text(json.dumps(meta,indent=2))
     print("=== AUDIT ===");print(json.dumps(meta));print("=== END AUDIT ===")
 if __name__=="__main__":main()
