@@ -1,0 +1,3 @@
+date,game,market,selection,line,odds_american,model_probability,calibrated_probability,result,profit_units,actual,notes
+2026-11-28,WPG@NJD,moneyline,Winnipeg Jets,,172,0.43920000000000003,0.3987969130685459,LOSS,-1.0,WPG 1-2 NJD,
+2026-11-28,OTT@CAR,spread,Ottawa Senators,1.5,-112,0.6365000000000001,0.5709330088676345,WIN,0.8928571428571429,OTT 2-3 CAR,
