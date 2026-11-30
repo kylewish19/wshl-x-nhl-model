@@ -1,0 +1,37 @@
+date,game,market,selection,line,odds_american
+2026-11-30,OTT@NSH,spread,Ottawa Senators,-1.5,184
+2026-11-30,OTT@NSH,spread,Nashville Predators,1.5,-230
+2026-11-30,OTT@NSH,moneyline,Ottawa Senators,,-138
+2026-11-30,OTT@NSH,moneyline,Nashville Predators,,115
+2026-11-30,OTT@NSH,total,Over,5.5,-124
+2026-11-30,OTT@NSH,total,Under,5.5,102
+2026-11-30,CAR@NYR,spread,Carolina Hurricanes,-1.5,128
+2026-11-30,CAR@NYR,spread,New York Rangers,1.5,-158
+2026-11-30,CAR@NYR,moneyline,Carolina Hurricanes,,-200
+2026-11-30,CAR@NYR,moneyline,New York Rangers,,164
+2026-11-30,CAR@NYR,total,Over,6.5,112
+2026-11-30,CAR@NYR,total,Under,6.5,-138
+2026-11-30,CBJ@PIT,spread,Columbus Blue Jackets,1.5,-250
+2026-11-30,CBJ@PIT,spread,Pittsburgh Penguins,-1.5,198
+2026-11-30,CBJ@PIT,moneyline,Columbus Blue Jackets,,100
+2026-11-30,CBJ@PIT,moneyline,Pittsburgh Penguins,,-120
+2026-11-30,CBJ@PIT,total,Over,6.5,102
+2026-11-30,CBJ@PIT,total,Under,6.5,-124
+2026-11-30,PHI@TOR,spread,Philadelphia Flyers,1.5,-225
+2026-11-30,PHI@TOR,spread,Toronto Maple Leafs,-1.5,180
+2026-11-30,PHI@TOR,moneyline,Philadelphia Flyers,,108
+2026-11-30,PHI@TOR,moneyline,Toronto Maple Leafs,,-130
+2026-11-30,PHI@TOR,total,Over,6.5,112
+2026-11-30,PHI@TOR,total,Under,6.5,-138
+2026-11-30,CHI@WPG,spread,Chicago Blackhawks,1.5,-112
+2026-11-30,CHI@WPG,spread,Winnipeg Jets,-1.5,-108
+2026-11-30,CHI@WPG,moneyline,Chicago Blackhawks,,220
+2026-11-30,CHI@WPG,moneyline,Winnipeg Jets,,-275
+2026-11-30,CHI@WPG,total,Over,6.5,106
+2026-11-30,CHI@WPG,total,Under,6.5,-130
+2026-11-30,MTL@UTA,spread,Montreal Canadiens,1.5,-280
+2026-11-30,MTL@UTA,spread,Utah Mammoth,-1.5,220
+2026-11-30,MTL@UTA,moneyline,Montreal Canadiens,,-110
+2026-11-30,MTL@UTA,moneyline,Utah Mammoth,,-110
+2026-11-30,MTL@UTA,total,Over,6.5,-112
+2026-11-30,MTL@UTA,total,Under,6.5,-108
