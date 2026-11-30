@@ -1,0 +1,61 @@
+name: Moneyline Calibration Cohort Recovery
+on:
+  push:
+    paths:
+      - '.github/workflows/moneyline-cohort.yml'
+      - 'scripts/build_moneyline_calibration_cohort.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-resume-refresh-2026-11-24
+          run-id: 45713367700
+          github-token: ${{ github.token }}
+          path: archive
+      - name: Verify original pregame uploads and exact archive bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,os,subprocess,zipfile
+          from pathlib import Path
+          records=[
+              ('2026-11-08',42513066273,13630895312,'2026-11-08T20:30:00Z'),
+              ('2026-11-09',42725837296,13723486248,'2026-11-10T01:00:00Z'),
+              ('2026-11-11',43113958533,13896479846,'2026-11-12T00:00:00Z'),
+              ('2026-11-12',43313573453,13987606460,'2026-11-13T00:00:00Z'),
+              ('2026-11-25',45723015990,15073700466,'2026-11-26T00:00:00Z'),
+              ('2026-11-28',46158907536,15268253295,'2026-11-28T21:00:00Z')]
+          prefix='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
+          for date,rid,aid,cutoff in records:
+              a=json.loads(subprocess.check_output(['gh','api',prefix+'artifacts/'+str(aid)]))
+              r=json.loads(subprocess.check_output(['gh','api',prefix+'runs/'+str(rid)]))
+              assert a['workflow_run']['id']==rid and a['name']=='nhl-core-slate-'+date and not a['expired'] and r['conclusion']=='success' and r['head_branch']=='main'
+              assert a['created_at']<cutoff
+              b=subprocess.check_output(['gh','api',prefix+'artifacts/'+str(aid)+'/zip'])
+              assert 'sha256:'+hashlib.sha256(b).hexdigest()==a['digest']
+              dest=Path('inputs')/date
+              zipfile.ZipFile(io.BytesIO(b)).extractall(dest)
+              (dest/'source_metadata.json').write_text(json.dumps(a,indent=2))
+              print('VERIFIED',date,rid,aid,cutoff)
+          PY
+      - run: python scripts/build_moneyline_calibration_cohort.py --root inputs --archive archive --out research_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moneyline-calibration-cohort-nov29
+          path: research_output/
+          retention-days: 90
+          if-no-files-found: error
