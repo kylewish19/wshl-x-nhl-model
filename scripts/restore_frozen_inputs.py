@@ -2,7 +2,7 @@
 Original public Actions archive first; optional read-only private backup on expiration.
 No credentials written to disk, no raw output to logs, no unpickling.
 """
-import argparse,hashlib,io,json,os,subprocess,zipfile
+import argparse,base64,hashlib,io,json,os,subprocess,zipfile
 from pathlib import Path,PurePosixPath
 
 PRIVATE="kylewish19/wshl-x-nhl-private-data"
@@ -50,7 +50,13 @@ def private_copy(entry,token):
     if not token:raise RuntimeError("Private archive read token not configured")
     repo=json.loads(api(f"repos/{PRIVATE}",token))
     if not repo.get("private") or repo.get("full_name")!=PRIVATE:raise ValueError("Backup destination not private")
-    return api(f"repos/{PRIVATE}/contents/backup/archives/{entry['key']}.zip?ref=main",token,raw=True)
+    tree=json.loads(api(f"repos/{PRIVATE}/git/trees/main?recursive=1",token))
+    if tree.get("truncated"):raise ValueError("Truncated backup tree")
+    matches=[v for v in tree["tree"] if v["path"]==f"backup/archives/{entry['key']}.zip" and v["type"]=="blob"]
+    if len(matches)!=1 or matches[0]["size"]!=entry["size_bytes"]:raise ValueError("Private backup tree mismatch")
+    blob=json.loads(api(f"repos/{PRIVATE}/git/blobs/{matches[0]['sha']}",token))
+    if blob["encoding"]!="base64":raise ValueError("Unexpected backup blob encoding")
+    return base64.b64decode("".join(blob["content"].split()),validate=True)
 
 def get(entry,dest,source="auto",local=None):
     if entry["key"] not in ALLOWED:raise ValueError("Only historical model inputs may be restored")
