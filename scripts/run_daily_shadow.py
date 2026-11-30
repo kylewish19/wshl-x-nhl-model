@@ -1,5 +1,5 @@
 """Unified shadow-only slate runner consuming a previously frozen core board."""
-import argparse,json,subprocess,sys
+import argparse,json,subprocess,sys,tempfile
 from pathlib import Path
 import pandas as pd
 import joblib
@@ -12,6 +12,8 @@ from run_atg_pregame import digest,live_cutoff
 from wshlx_nhl.daily_shadow import totals_board,goalie_board
 from wshlx_nhl.atg_strict_consensus import strict_board
 from wshlx_nhl.moneyline_shadow import board as moneyline_board
+from goalie_workload_live import build as workload_board
+from run_daily_core import history as core_history
 
 def source_file(root,name):
     hits=list(root.rglob(name))
@@ -73,6 +75,16 @@ def main():
     spreads=spread_board(c,json.loads(files["team"].read_text())["team_goal_means"],features,margin,TEAM_NAMES)
     ml=moneyline_board(c,features,margin,TEAM_NAMES)
     ml.to_csv(out/"moneyline_comparison.csv",index=False)
+    workload_meta={"status":"NOT_AVAILABLE"}
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            tp,gp,hm=core_history(Path(a.team_history).parent,date,Path(tmp),False)
+            wc=workload_board(pd.read_csv(files["goalie"],dtype={"goalie_id":str,"date":str}),pd.read_parquet(gp),pd.read_parquet(tp),date)
+            wc.to_csv(out/"goalie_workload_comparison.csv",index=False)
+            workload_meta={"status":"FROZEN_RESEARCH","rows":len(wc),"history":hm,"qualified":wc.groupby("model").qualifies.sum().astype(int).to_dict()}
+    except Exception as exc:
+        (out/"goalie_workload_comparison.csv").unlink(missing_ok=True)
+        workload_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
     consensus=goalie_consensus(g)
     spreads.to_csv(out/"spread_comparison.csv",index=False)
     consensus.to_csv(out/"goalie_consensus.csv",index=False)
@@ -92,6 +104,7 @@ def main():
               "source_hashes":{k:digest(v) for k,v in files.items()},"output_hashes":{str(p.relative_to(out)):digest(p) for p in out.rglob("*") if p.is_file()},
               "totals_pairs":int(len(t)/6),"matched_goalie_rows":int(len(g)/3),"excluded_goalie_rows":len(e),
               "totals_qualifying":t.groupby("model").qualifies.sum().astype(int).to_dict(),"goalie_qualifying":g.groupby("model").qualifies.sum().astype(int).to_dict(),
+              "goalie_workload":workload_meta,
               "moneyline_pairs":int(len(ml)/8),"moneyline_qualifying":ml.groupby("model").qualifies.sum().astype(int).to_dict(),
               "spread_pairs":int(len(spreads)/6),"spread_qualifying":spreads.groupby("model").qualifies.sum().astype(int).to_dict(),
               "atg_strict_counts":{"matched":len(strict),"qualified":int(strict.qualifies.sum()),"fallback_guard":int(strict.fallback_guard_qualifies.sum())},
