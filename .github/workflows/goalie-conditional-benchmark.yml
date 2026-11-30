@@ -1,0 +1,43 @@
+name: Goalie Conditional Calibration Benchmark
+on:
+  push:
+    paths:
+      - '.github/workflows/goalie-conditional-benchmark.yml'
+      - 'scripts/benchmark_goalie_conditional.py'
+      - 'src/wshlx_nhl/goalie_conditional_shadow.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-resume-refresh-2026-11-24
+          run-id: 45713367700
+          github-token: ${{ github.token }}
+          path: archive
+      - uses: actions/download-artifact@v4
+        with:
+          name: goalie-appearance-history-nov29
+          run-id: 46331662572
+          github-token: ${{ github.token }}
+          path: appearances
+      - run: python scripts/benchmark_goalie_conditional.py --archive archive --appearances appearances --out benchmark_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goalie-conditional-benchmark-nov29
+          path: benchmark_output/
+          retention-days: 90
+          if-no-files-found: error
