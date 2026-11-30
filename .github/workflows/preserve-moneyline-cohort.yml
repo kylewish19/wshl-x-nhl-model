@@ -1,0 +1,46 @@
+name: Preserve reviewed moneyline cohort
+on:
+  push:
+    paths:
+      - '.github/workflows/preserve-moneyline-cohort.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and publish derived research dataset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import csv,hashlib,io,json,os,subprocess,zipfile
+          from pathlib import Path
+          prefix='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
+          a=json.loads(subprocess.check_output(['gh','api',prefix+'artifacts/15337823317']))
+          r=json.loads(subprocess.check_output(['gh','api',prefix+'runs/46331068875']))
+          assert r['conclusion']=='success' and r['head_branch']=='main'
+          assert a['workflow_run']['id']==46331068875 and a['name']=='moneyline-calibration-cohort-nov29' and not a['expired']
+          data=subprocess.check_output(['gh','api',prefix+'artifacts/15337823317/zip'])
+          assert 'sha256:'+hashlib.sha256(data).hexdigest()==a['digest']=='sha256:cd1a5932782b0ced2b54c9c8ca886273818af8e685f67f7d084c8673bdd93932'
+          z=zipfile.ZipFile(io.BytesIO(data))
+          meta=json.loads(z.read('manifest.json'))
+          assert meta['status']=='ARCHIVED_PREGAME_DIAGNOSTIC_ONLY' and meta['games']==51 and not meta['trained_market_calibration']
+          b=z.read('game_cohort.csv')
+          rows=list(csv.DictReader(io.StringIO(b.decode())))
+          assert len(rows)==51 and len({(x['date'],x['game']) for x in rows})==51
+          assert all(x['source_cohort']=='ARCHIVED_PREGAME_DIAGNOSTIC' and x['home_win'] in ('0','1') for x in rows)
+          assert len({x['date'] for x in rows})==6
+          p=Path('data/results/2026-11-29_moneyline_calibration_game_cohort.csv')
+          assert not p.exists() or p.read_bytes()==b
+          p.write_bytes(b)
+          print('VERIFIED DERIVED COHORT',len(rows),hashlib.sha256(b).hexdigest())
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/results/2026-11-29_moneyline_calibration_game_cohort.csv
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Preserve reviewed 51-game moneyline diagnostic cohort"
+          git push origin HEAD:main
