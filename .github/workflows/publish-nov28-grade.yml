@@ -1,0 +1,68 @@
+name: Publish reviewed November 28 NHL grading
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-nov28-grade.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nhl-reviewed-ledger-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify grading artifact provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/46328115667 > /tmp/run.json
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/15336766943 > /tmp/artifact.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/run.json')); a=json.load(open('/tmp/artifact.json'))
+          assert r['conclusion']=='success' and r['head_branch']=='main' and r['path']=='.github/workflows/grade-core.yml'
+          assert a['workflow_run']['id']==46328115667 and a['name']=='nhl-postgame-live-2026-11-28' and not a['expired']
+          assert a['digest']=='sha256:e23d0b7539a57ec6f11575aef8015cfcc0239a4c05c55520d62058d55589e8fe'
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-postgame-live-2026-11-28
+          run-id: 46328115667
+          github-token: ${{ github.token }}
+          path: /tmp/nov28
+      - name: Publish reviewed exact bytes only if prior ledgers unchanged
+        run: |
+          python - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          src=Path('/tmp/nov28')
+          m=json.loads((src/'manifest.json').read_text())
+          assert m['date']=='2026-11-28' and m['status']=='PENDING_LEDGER_REVIEW'
+          assert m['source_core_run']==46158907536 and m['research_source']['run_id']==46159025076
+          assert m['games']==13 and m['official']['playable']['wins']==10 and m['official']['playable']['losses']==19
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          for p,h in m['output_hashes'].items(): assert sha(src/p)==h,p
+          for p,h in m['prior_ledger_hashes'].items(): assert sha(Path(p))==h,p
+          assert '2026-11-28,' not in Path('data/results/season_summary.csv').read_text()
+          mapping={'official/proposed_season_summary.csv':'data/results/season_summary.csv','research/prospective_ledger.csv':'data/results/prospective_shadow_ledger.csv','research/goalie_consensus_ledger.csv':'data/results/goalie_consensus_ledger.csv','research/atg_basis_ledger.csv':'data/results/atg_basis_ledger.csv','manifest.json':'data/results/2026-11-28_grading_manifest.json'}
+          for card in ('top10','playable','playable_shadow_v0.3'):
+              name='2026-11-28_'+card+'_graded.csv'
+              mapping['official/'+name]='data/results/'+name
+          for name in ('final_scores','atg_blend_top10_graded','atg_consensus_graded'):
+              mapping['official/'+name+'.csv']='data/results/2026-11-28_'+name+'.csv'
+          for name in ('summary','goalie_consensus_graded','goalie_consensus_summary','atg_basis_summary'):
+              mapping['research/'+name+'.csv']='data/results/2026-11-28_research_'+name+'.csv'
+          for a,b in mapping.items(): shutil.copyfile(src/a,b)
+          note="\n## 2026-11-28 — graded November 29\n- Original clean core/research run IDs 46158907536/46159025076 graded by run 46328115667 artifact 15336766943, all 13 final; prior ledger and output SHA256 checks required before publishing. Top10 7-3 (-0.0301u diagnostic), official playable 10-19-2 -10.1160u, price shadow 1-1 -0.1071u. Cumulative clean Top10 75-54 (1 void), playable 70-117 (3 voids) -34.1557u, price shadow 5-7 -2.7117u.\n- Official spread 4-0 +2.6657u, totals 2-0 +2.34u, ML 0-4 -4u, ATG 1-7-1 -5.8u, goalie 3-8-1 -5.3217u. Goalie v0.1 9-8-2 -0.2132u, v0.3 3-5-1 -2.1294u; strict prospective goalie consensus 2-1 +0.9091u (Wolf/Kochetkov wins, Silovs loss). Nov25 strict 3-0 +2.7821u remains distinct diagnostic cohort. ATG fallback 0-4-1 -4u, no existing or three-way ATG consensus qualifiers. ATG shot 1-3 +1.6u, boosting 0-1 -1u. Cumulative clean research totals official 5-0 +4.9021u, goalie v0.3 7-6-1 +0.5962u.\n- Lessons: highest probability not sufficient for value, strict consensus promising but only three clean selections, limited-history ATG price tails continue to require separate audit, goalie workload error persists. No predictive changes on this slate alone. Continue prospective research; add dedicated strict ATG consensus research ledger only after validation; PuckAPI paused.\n"
+          for p in ('logs/LESSONS.md','HANDOFF_CURRENT_STATE.md'):
+              with open(p,'a') as f:f.write(note)
+          print('VERIFIED REVIEWED OUTPUTS',len(mapping))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/results logs/LESSONS.md HANDOFF_CURRENT_STATE.md
+          git commit -m "Publish reviewed clean November 28 grades and lessons"
+          git push origin HEAD:main
