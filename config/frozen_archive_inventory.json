@@ -3,7 +3,7 @@
   "inventory_date": "2026-11-26",
   "repository": "kylewish19/wshl-x-nhl-model",
   "visibility": "public",
-  "status": "PRIVATE_BACKUP_NOT_CONFIRMED",
+  "status": "PRIVATE_BACKUP_VERIFIED",
   "archives": [
     {
       "key": "team_goalie",
@@ -91,5 +91,13 @@
       "source_commit": "9d63689b3d3047e3417d5ad368b226ccdb8d87c2",
       "members": {}
     }
-  ]
+  ],
+  "private_backup": {
+    "repository": "kylewish19/wshl-x-nhl-private-data",
+    "run_id": 46333194365,
+    "report_path": "backup/verified-report.json",
+    "archive_count": 12,
+    "bytes": 4871907,
+    "runner_migration": "PENDING"
+  }
 }
