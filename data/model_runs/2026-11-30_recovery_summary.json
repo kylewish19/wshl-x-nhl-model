@@ -1,0 +1,276 @@
+{
+  "date": "2026-11-30",
+  "status": "VERIFIED_PREGAME_RECOVERY_PENDING_GRADING_ADAPTER",
+  "core_artifact": {
+    "id": 15403918053,
+    "name": "nhl-core-slate-2026-11-30",
+    "size_in_bytes": 45700,
+    "url": "https://api.github.com/repos/kylewish19/wshl-x-nhl-model/actions/artifacts/15403918053",
+    "archive_download_url": "https://api.github.com/repos/kylewish19/wshl-x-nhl-model/actions/artifacts/15403918053/zip",
+    "expired": false,
+    "created_at": "2026-11-30T17:31:20Z",
+    "expires_at": "2027-02-28T17:30:12Z",
+    "updated_at": "2026-11-30T17:31:20Z",
+    "digest": "sha256:86ee35ab0bdba0276a3ba5f2e3aa86ffc2cc9cf7c57f71aa391029c907076288",
+    "workflow_run": {
+      "id": 46474025618,
+      "repository_id": 1396571732,
+      "head_repository_id": 1396571732,
+      "head_branch": "main",
+      "head_sha": "d61b96d101e8b9be07989e75e850e83fc4e444af"
+    }
+  },
+  "research_artifact": {
+    "id": 15405726240,
+    "name": "unified-daily-shadows-2026-11-30",
+    "size_in_bytes": 82608,
+    "url": "https://api.github.com/repos/kylewish19/wshl-x-nhl-model/actions/artifacts/15405726240",
+    "archive_download_url": "https://api.github.com/repos/kylewish19/wshl-x-nhl-model/actions/artifacts/15405726240/zip",
+    "expired": false,
+    "created_at": "2026-11-30T17:43:37Z",
+    "expires_at": "2027-02-28T17:42:51Z",
+    "updated_at": "2026-11-30T17:43:37Z",
+    "digest": "sha256:a51b9718e27720677df88f4b9f5c52a3b984b453166e33f6e7eb2e694d8476e9",
+    "workflow_run": {
+      "id": 46476361318,
+      "repository_id": 1396571732,
+      "head_repository_id": 1396571732,
+      "head_branch": "main",
+      "head_sha": "4e13b2e4139296e77c6efaa114245eb2faa57293"
+    }
+  },
+  "core_recovery_proof": {
+    "date": "2026-11-30",
+    "source_run": 46474025618,
+    "source_job": 142043226654,
+    "source_commit": "d61b96d101e8b9be07989e75e850e83fc4e444af",
+    "source_artifact": 15403918053,
+    "source_digest": "sha256:86ee35ab0bdba0276a3ba5f2e3aa86ffc2cc9cf7c57f71aa391029c907076288",
+    "source_conclusion": "failure",
+    "failure": "HTTP 404 on final metadata check",
+    "core_created": "2026-11-30T17:31:19.841293+00:00",
+    "core_uploaded": "2026-11-30T17:31:20Z",
+    "cutoff": "2026-11-30T18:00:00+00:00",
+    "manifest_sha256": "42682b79a5cfda14a0aca18e203afbe1ef29cf462437ee184f9d8098f3b8eb8b",
+    "verified_csvs": {
+      "2026-11-30_top10.csv": "be7a7cb919be546e4d328694f07aa5dad5c00cfc207890bf087fc595e6685fd9",
+      "2026-11-30_core_candidates.csv": "5ff1cd36e7727d9df353f7d5f1b97867381ef6caaeab71a05642f3030a052f8e",
+      "2026-11-30_atg_consensus_shadow.csv": "7744fa6ef8f0442ab5a0086ddec7e4f909e983b76e8fec814cbe25bda1a674c1",
+      "2026-11-30_playable.csv": "94ad47d013976bf634fbea9820888c7fe5ee9b855c6201a359bd876befa7fdbd",
+      "2026-11-30_atg_predictions.csv": "d098cebbb004f8980ebfb895d7abcfd96f0c95ff09f415dcc3f5333818cfe1be",
+      "2026-11-30_atg_current_shadow.csv": "331e130d8fe5daf391612836d0b5c13e91bb2393b5a7bd9faddff16519311cee",
+      "2026-11-30_identity_excluded.csv": "44e021d57c1194268732b6d427df3aada543efdee97a2b0387ff3b55e6b99546",
+      "2026-11-30_goalie_v03_research.csv": "6993921219ef978c07ae2cc64964d98bff63fbc7821431eb75c7158b9c5c32b0",
+      "2026-11-30_goalie_predictions.csv": "1f8476320f0710214a2e4e70c3389ad88bb6b98b482aed2ac17c2bda179cb314",
+      "2026-11-30_playable_shadow_v0.3.csv": "e9bc95b5c95e50f194a99ad9981f1df5e770b7f980ab60e18cb94c8ca3914b71",
+      "2026-11-30_team_predictions.csv": "675fead4ee6342a6fd4bd39dcf230c8d6f17628545152219f6acf6ee9c22340b"
+    },
+    "verified_inputs": {
+      "team": "eb1a78887c2f78848be99603bcab72c800ec376fc18ccf26cba1258b6a31c09e",
+      "core": "4c1bdf9254619cf43afc29148f0e81d30ff85ca2abe0a80a5123ca8ab3054ff8",
+      "atg": "5e5894660b9a132024db803dcc3397b4857bad1e52bafce6f1f221aa3f97cd6b",
+      "goalie": "a85b73e3027c26ca6ec35ff0f429f74f2d1420357630101617a58b3fdc64c758",
+      "review": "6019cbf2588c2faa42a8a6e05c8c3b694e51af5e7bfbc7a5064080b7503d084b"
+    },
+    "original_predictions_regenerated": false
+  },
+  "research_manifest": {
+    "date": "2026-11-30",
+    "status": "PREGAME_PENDING_ARTIFACT_VERIFICATION",
+    "core_run_id": 46474025618,
+    "core_artifact_id": 15403918053,
+    "core_artifact_created_at": "2026-11-30T17:31:20Z",
+    "created_at_utc": "2026-11-30T17:43:36.227758+00:00",
+    "first_puck_utc": "2026-11-30 18:00:00+00:00",
+    "source_hashes": {
+      "candidates": "5ff1cd36e7727d9df353f7d5f1b97867381ef6caaeab71a05642f3030a052f8e",
+      "team": "80e69f19c27ba85c17ac0d373fbd769cdaab183da21abc90737e9f5b0f731fca",
+      "goalie": "1f8476320f0710214a2e4e70c3389ad88bb6b98b482aed2ac17c2bda179cb314",
+      "research": "6993921219ef978c07ae2cc64964d98bff63fbc7821431eb75c7158b9c5c32b0"
+    },
+    "output_hashes": {
+      "atg_strict_card.csv": "ba444f2cd78e249cdc61f437ba0e126d1ae5b329f803f6fb1558944041b8fe71",
+      "atg_fallback_guard_card.csv": "ba444f2cd78e249cdc61f437ba0e126d1ae5b329f803f6fb1558944041b8fe71",
+      "goalie_excluded.csv": "f579298b89f48f43e9d880bd5027ef6577960933b579244eb606f087bfe38fd3",
+      "totals_comparison.csv": "92842e1bbc9ebdff46bfdf37f175fb68edbb99ff7069ea1197c5d86a28739031",
+      "moneyline_comparison.csv": "b363f44e12ea6a78a54058ee2362c0b231a1321ea56dcb83f031ec8d3e3b860e",
+      "spread_comparison.csv": "16ed4d8b7a55b419f224ea23a65f6062502db2c82d11a7064ae8215ea49b18d9",
+      "goalie_consensus.csv": "7d756c06f471813f967cdcf964d506621eb8309ad03dc6401d1fa9c6e14d0758",
+      "goalie_comparison.csv": "c49851f4d09bc075002422cf1037125f6d2cc0690f70e03379f84eac00139d82",
+      "atg_strict_board.csv": "bf5ca1d6339ce9a38bcee759a938b7f761c40b678938eb9a7a385507e5a5882f",
+      "goalie_workload_comparison.csv": "d886fd639c42a67009101fb851979ea11215904c469c07097f28e4455e5e2a96",
+      "atg/probabilities.csv": "0b4b1ae248e74784e841248e515e2aba3aa3b1848e231a7d5e9772c7d3ce8ae6",
+      "atg/boosting_calibrated_paper_card.csv": "b6387eb11372608a948bbc29b51e7c857dcb18bad7a5283bb8ad824c30f07da4",
+      "atg/matched_prices.csv": "0fef15f4df1af92152f5861db1b0aaa52ab44977fb7e732c6bf0818df4156111",
+      "atg/excluded.csv": "a85d7bd686f705cffb26c65f36a12fb78dc1b44e9e8314b5d10630358e821f8b",
+      "atg/official_probability_paper_card.csv": "43ba9fa0d203da42a2b02a33985fce2f7c92a3476ec69d882bf2dbd0b5f3957d",
+      "atg/shot_probability_paper_card.csv": "8afad8de9f5b45af2b735103d7d65c76676389d94b9f789336478a911746c24e",
+      "atg/manifest.json": "fb9b5ef72c5365e99f8a96cc177c6f7d47cb2f32382f01d1324ab5ed01c30450",
+      "atg/audit/count_anomalies.csv": "7b8ee5e014ccd504637dabc3d29d629fd3d5121081bf7e74840ae16ace67c94b",
+      "atg/audit/audit.json": "3c48a5d684d69c9219c030fde548f1db01c64e8bc596fd5ff03f4dd3a95a91a4"
+    },
+    "totals_pairs": 6,
+    "matched_goalie_rows": 9,
+    "excluded_goalie_rows": 0,
+    "totals_qualifying": {
+      "analytic_control": 2,
+      "official_locked": 2,
+      "tie_only": 1
+    },
+    "goalie_qualifying": {
+      "v0_1": 6,
+      "v0_2": 3,
+      "v0_3": 2
+    },
+    "goalie_workload": {
+      "status": "FROZEN_RESEARCH",
+      "rows": 18,
+      "history": {
+        "archive_date": "2026-11-24",
+        "archive_hashes": {
+          "team": "8a64b279789ed438ee42df1f9ee2f43936405b5113c3ba5c2422eef6498e6a16",
+          "goalie": "b660defbe324f39cfc17868636ab95bcfbe962157f7d28deee2e1684b2e54a6c"
+        },
+        "additional_games": 44,
+        "games": 6989,
+        "last_date": "2026-11-29",
+        "prepared_hashes": {
+          "team": "df0ede73da9d3402d97270efdf3f907d0db38f5c399f096e12644fd726891c98",
+          "goalie": "13312639e548f6558e218532010f99b0adcc1b8828cc24e2d08e4d57e5332612"
+        }
+      },
+      "qualified": {
+        "poisson_empirical": 2,
+        "short_mixture_empirical": 2
+      }
+    },
+    "moneyline_pairs": 6,
+    "moneyline_qualifying": {
+      "direct_margin_ml": 2,
+      "market_shrink_50": 1,
+      "no_vig_control": 0,
+      "official_control": 2
+    },
+    "spread_pairs": 6,
+    "spread_qualifying": {
+      "analytic_control": 2,
+      "direct_final_score_classes": 3,
+      "official_locked": 2
+    },
+    "atg_strict_counts": {
+      "matched": 200,
+      "qualified": 0,
+      "fallback_guard": 0
+    },
+    "goalie_consensus_counts": {
+      "unanimous_direction": 6,
+      "unanimous_v03_gate": 1,
+      "unanimous_all_gates": 1
+    },
+    "margin_history_sha256": "8a64b279789ed438ee42df1f9ee2f43936405b5113c3ba5c2422eef6498e6a16",
+    "margin_bundle_sha256": "9c44fd3ac84779c38589495d6336a0d1a5233896c29b8555dbf388223dae0b80",
+    "margin_history_last_date": "2026-11-29",
+    "official_records_changed": false,
+    "note": "No new official picks; totals 5.5/6.5 only; analytic control isolates tie effect from Monte Carlo noise; goalie half-lines matched only; ATG nested lock. Live requires independent final artifact timestamp."
+  },
+  "qualifying_rows_from_verified_job_log": {
+    "atg/boosting_calibrated_paper_card.csv": [
+      "date,game,player_id,player_name,team,opponent,position,official_probability,model_basis,is_defense,prior_gp,rest_days,shots_r5,shots_r20,toi_r5,toi_r20,goals_r20,pp_goals_r20,career_shooting_shrunk,opponent_sa_r20,opponent_ga_r20,team_sf_r20,baseline_probability,shot_probability,boosting_probability,boosting_calibrated,odds_american,implied_probability,official_probability_edge,official_probability_ev,official_probability_qualifies,shot_probability_edge,shot_probability_ev,shot_probability_qualifies,boosting_calibrated_edge,boosting_calibrated_ev,boosting_calibrated_qualifies"
+    ],
+    "atg/official_probability_paper_card.csv": [
+      "date,game,player_id,player_name,team,opponent,position,official_probability,model_basis,is_defense,prior_gp,rest_days,shots_r5,shots_r20,toi_r5,toi_r20,goals_r20,pp_goals_r20,career_shooting_shrunk,opponent_sa_r20,opponent_ga_r20,team_sf_r20,baseline_probability,shot_probability,boosting_probability,boosting_calibrated,odds_american,implied_probability,official_probability_edge,official_probability_ev,official_probability_qualifies,shot_probability_edge,shot_probability_ev,shot_probability_qualifies,boosting_calibrated_edge,boosting_calibrated_ev,boosting_calibrated_qualifies",
+      "2026-11-30,MTL@UTA,8485594,Yegor Borikov,UTA,MTL,F,0.27388485346355973,limited_history_fallback_reconstruction,0,1,2.0,3.0,3.0,708.0,708.0,1.0,0.0,0.12264150943396226,28.2,2.9,29.0,0.24421625854427456,0.21602273835371144,0.11298909032906658,0.13523960554941672,600,0.14285714285714285,0.13102771060641688,0.9171939742449182,True,0.07316559549656859,0.5121591684759801,True,-0.00761753730772613,-0.053322761154082965,False",
+      "2026-11-30,OTT@NSH,8478173,Hayden Hodgson,OTT,NSH,F,0.16811078928573764,limited_history_fallback_reconstruction,0,30,2.0,0.2,0.35,310.4,358.4,0.05,0.0,0.10869565217391304,29.95,2.8,27.7,0.10751895174323622,0.08527966456793318,0.04731222833562502,0.056619244353733805,1000,0.09090909090909091,0.07720169837664673,0.849218682143114,True,-0.005629426341157734,-0.0619236897527351,False,-0.034289846555357106,-0.3771883121089281,False",
+      "2026-11-30,CBJ@PIT,8482451,Mikael Pyyhtia,CBJ,PIT,F,0.2037548007121871,limited_history_fallback_reconstruction,0,74,3.0,0.6,0.65,483.2,628.05,0.1,0.0,0.10087719298245613,26.9,3.75,26.75,0.13497770688925873,0.08942925920792244,0.061354828858829834,0.07352455930033885,700,0.125,0.0787548007121871,0.6300384056974968,True,-0.03557074079207756,-0.2845659263366205,False,-0.051475440699661146,-0.41180352559728917,False",
+      "2026-11-30,CAR@NYR,8476873,Mark Jankowski,CAR,NYR,F,0.3302453862766951,limited_history_fallback_reconstruction,0,251,2.0,1.4,2.15,686.0,843.5,0.5,0.1,0.1598240469208211,27.35,2.95,33.85,0.3263199607511324,0.26436697857954033,0.16119931354863673,0.1919657226165882,300,0.25,0.08024538627669509,0.32098154510678034,True,0.014366978579540335,0.05746791431816134,False,-0.0580342773834118,-0.2321371095336472,False",
+      "2026-11-30,CHI@WPG,8484390,Roman Kantserov,CHI,WPG,F,0.39195643774032063,limited_history_fallback_reconstruction,0,27,1.0,2.2,1.7,1015.2,1094.8,0.6,0.2,0.21354166666666666,27.9,3.2,23.85,0.3671361709729187,0.2985682645460445,0.20332574005741497,0.24070014050358024,220,0.3125,0.07945643774032063,0.254260600769026,True,-0.013931735453955485,-0.04458155345265746,False,-0.07179985949641976,-0.22975955038854323,False"
+    ],
+    "atg/shot_probability_paper_card.csv": [
+      "date,game,player_id,player_name,team,opponent,position,official_probability,model_basis,is_defense,prior_gp,rest_days,shots_r5,shots_r20,toi_r5,toi_r20,goals_r20,pp_goals_r20,career_shooting_shrunk,opponent_sa_r20,opponent_ga_r20,team_sf_r20,baseline_probability,shot_probability,boosting_probability,boosting_calibrated,odds_american,implied_probability,official_probability_edge,official_probability_ev,official_probability_qualifies,shot_probability_edge,shot_probability_ev,shot_probability_qualifies,boosting_calibrated_edge,boosting_calibrated_ev,boosting_calibrated_qualifies",
+      "2026-11-30,MTL@UTA,8485594,Yegor Borikov,UTA,MTL,F,0.27388485346355973,limited_history_fallback_reconstruction,0,1,2.0,3.0,3.0,708.0,708.0,1.0,0.0,0.12264150943396226,28.2,2.9,29.0,0.24421625854427456,0.21602273835371144,0.11298909032906658,0.13523960554941672,600,0.14285714285714285,0.13102771060641688,0.9171939742449182,True,0.07316559549656859,0.5121591684759801,True,-0.00761753730772613,-0.053322761154082965,False"
+    ],
+    "atg_fallback_guard_card.csv": [
+      "date,game,player_id,player_name,team,model_basis,odds_american,official_probability,shot_probability,boosting_calibrated,official_probability_qualifies,shot_probability_qualifies,boosting_calibrated_qualifies,qualifies,probability,consensus_edge,consensus_ev,fallback_guard_qualifies"
+    ],
+    "atg_strict_board.csv": [
+      "date,game,player_id,player_name,team,model_basis,odds_american,official_probability,shot_probability,boosting_calibrated,official_probability_qualifies,shot_probability_qualifies,boosting_calibrated_qualifies,qualifies,probability,consensus_edge,consensus_ev,fallback_guard_qualifies"
+    ],
+    "atg_strict_card.csv": [
+      "date,game,player_id,player_name,team,model_basis,odds_american,official_probability,shot_probability,boosting_calibrated,official_probability_qualifies,shot_probability_qualifies,boosting_calibrated_qualifies,qualifies,probability,consensus_edge,consensus_ev,fallback_guard_qualifies"
+    ],
+    "goalie_comparison.csv": [
+      "date,game,goalie_name,team,line,goalie_id,model,over_probability,expected_saves,selection,probability,odds_american,edge,expected_roi,qualifies",
+      "2026-11-30,CAR@NYR,Brandon Bussi,CAR,21.5,8483548,v0_1,0.5507232772771153,22.26568035343626,Over,0.5507232772771153,-102,0.04577278222761039,0.09064805892134609,True",
+      "2026-11-30,CAR@NYR,Joonas Korpisalo,NYR,26.5,8476914,v0_1,0.38964811748200723,25.247798816130867,Under,0.6103518825179928,-106,0.09578877572187627,0.18615554527081613,True",
+      "2026-11-30,CBJ@PIT,Cam Talbot,CBJ,24.5,8475660,v0_2,0.5852362546916697,26.530645212589697,Over,0.5852362546916697,-114,0.05252597431783801,0.09860139038611693,True",
+      "2026-11-30,CBJ@PIT,Cam Talbot,CBJ,24.5,8475660,v0_3,0.5808,26.36810119187762,Over,0.5808,-114,0.04808971962616826,0.09027368421052628,True",
+      "2026-11-30,CHI@WPG,Stuart Skinner,WPG,19.5,8479973,v0_1,0.8076515723034375,23.772852112249637,Over,0.8076515723034375,-120,0.2621970268488921,0.48069454922296884,True",
+      "2026-11-30,CHI@WPG,Stuart Skinner,WPG,19.5,8479973,v0_2,0.6670812173677303,22.63997982159049,Over,0.6670812173677303,-120,0.12162667191318488,0.22298223184083898,True",
+      "2026-11-30,CHI@WPG,Stuart Skinner,WPG,19.5,8479973,v0_3,0.63715,22.00786662915411,Over,0.63715,-120,0.09169545454545458,0.16810833333333353,True",
+      "2026-11-30,MTL@UTA,Jacob Fowler,MTL,25.5,8484170,v0_1,0.3388754962617223,23.62160019358702,Under,0.6611245037382777,-125,0.10556894818272211,0.1900241067288999,True",
+      "2026-11-30,MTL@UTA,Jacob Fowler,MTL,25.5,8484170,v0_2,0.3750776670142433,23.79666577797533,Under,0.6249223329857567,-125,0.06936677743020114,0.1248601993743621,True",
+      "2026-11-30,OTT@NSH,Juuse Saros,NSH,23.5,8477424,v0_1,0.6295560268633298,25.31094382360818,Over,0.6295560268633298,-119,0.08617703142953981,0.15859470489974137,True",
+      "2026-11-30,PHI@TOR,Anthony Stolarz,TOR,22.5,8476932,v0_1,0.697831235288184,25.22174938256518,Over,0.697831235288184,-130,0.13261384398383624,0.2346244932021717,True"
+    ],
+    "goalie_consensus.csv": [
+      "date,game,goalie_id,line,goalie_name,team,selection,over_probability,probability,odds_american,unanimous_direction,unanimous_v03_gate,unanimous_all_gates",
+      "2026-11-30,CAR@NYR,8483548,21.5,Brandon Bussi,CAR,Over,0.5240378219569527,0.5240378219569527,-102.0,True,False,False",
+      "2026-11-30,CBJ@PIT,8483703,22.5,Sergei Murashov,PIT,Over,0.5612173684581206,0.5612173684581206,-122.0,True,False,False",
+      "2026-11-30,CHI@WPG,8479973,19.5,Stuart Skinner,WPG,Over,0.7039609298903894,0.7039609298903894,-120.0,True,True,True",
+      "2026-11-30,MTL@UTA,8484170,25.5,Jacob Fowler,MTL,Under,0.38716772109198855,0.6128322789080114,-125.0,True,False,False",
+      "2026-11-30,OTT@NSH,8476999,22.5,Linus Ullmark,OTT,Over,0.5599948809767462,0.5599948809767462,-125.0,True,False,False",
+      "2026-11-30,OTT@NSH,8477424,23.5,Juuse Saros,NSH,Over,0.5830601112636513,0.5830601112636513,-119.0,True,False,False"
+    ],
+    "goalie_workload_comparison.csv": [
+      "date,game,goalie_id,goalie_name,team,line,model,over_probability,expected_saves,expected_shots,short_risk,selection,probability,odds_american,edge,expected_roi,qualifies",
+      "2026-11-30,OTT@NSH,8477424,Juuse Saros,NSH,23.5,poisson_empirical,0.602515243902439,25.15714103454484,27.8430151926117,0.05769864734696783,Over,0.602515243902439,-119,0.059136248468649066,0.10883057491289216,True",
+      "2026-11-30,OTT@NSH,8477424,Juuse Saros,NSH,23.5,short_mixture_empirical,0.609105228041495,25.203161124668775,27.91649567575343,0.05769864734696783,Over,0.609105228041495,-119,0.06572623260770505,0.1209583608494742,True",
+      "2026-11-30,CHI@WPG,8479973,Stuart Skinner,WPG,19.5,poisson_empirical,0.6512957317073171,21.93331847395748,24.26978358997786,0.04473246785602873,Over,0.6512957317073171,-120,0.10584118625277172,0.19404217479674823,True",
+      "2026-11-30,CHI@WPG,8479973,Stuart Skinner,WPG,19.5,short_mixture_empirical,0.6453212946427507,21.888388746228333,24.213161619270174,0.04473246785602873,Over,0.6453212946427507,-120,0.09986674918820526,0.18308904017837624,True"
+    ],
+    "moneyline_comparison.csv": [
+      "date,game,team,selection,model,probability,odds_american,edge,expected_roi,qualifies",
+      "2026-11-30,CBJ@PIT,PIT,Pittsburgh Penguins,direct_margin_ml,0.6302810105804577,-120,0.0848264651259123,0.15551518606417258,True",
+      "2026-11-30,CHI@WPG,CHI,Chicago Blackhawks,official_control,0.41579999999999995,220,0.10329999999999995,0.33055999999999996,True",
+      "2026-11-30,CHI@WPG,CHI,Chicago Blackhawks,market_shrink_50,0.35730239043824696,220,0.044802390438246964,0.14336764940239033,True",
+      "2026-11-30,MTL@UTA,UTA,Utah Mammoth,direct_margin_ml,0.6465481585589022,-110,0.1227386347493784,0.23431921179426807,True",
+      "2026-11-30,OTT@NSH,NSH,Nashville Predators,official_control,0.498075,115,0.032958720930232555,0.07086124999999988,True"
+    ],
+    "spread_comparison.csv": [
+      "date,game,team,selection,line,model,probability,odds_american,edge,expected_roi,qualifies",
+      "2026-11-30,CAR@NYR,NYR,New York Rangers,1.5,official_locked,0.6516,-158,0.03919689922480618,0.06400506329113931,True",
+      "2026-11-30,CAR@NYR,NYR,New York Rangers,1.5,analytic_control,0.6519836537940786,-158,0.039580553018884856,0.06463153594222959,True",
+      "2026-11-30,CBJ@PIT,PIT,Pittsburgh Penguins,-1.5,direct_final_score_classes,0.422188152520721,198,0.08661768272206327,0.2581206945117487,True",
+      "2026-11-30,CHI@WPG,CHI,Chicago Blackhawks,1.5,official_locked,0.65525,-112,0.12694811320754718,0.24029464285714286,True",
+      "2026-11-30,CHI@WPG,CHI,Chicago Blackhawks,1.5,analytic_control,0.6571637289767881,-112,0.12886184218433527,0.24391705842034894,True",
+      "2026-11-30,CHI@WPG,CHI,Chicago Blackhawks,1.5,direct_final_score_classes,0.5593493122537325,-112,0.0310474254612797,0.05876834105170792,True",
+      "2026-11-30,MTL@UTA,UTA,Utah Mammoth,-1.5,direct_final_score_classes,0.45104921369174994,220,0.13854921369174994,0.44335748381359985,True"
+    ],
+    "totals_comparison.csv": [
+      "date,game,line,selection,model,probability,odds_american,edge,expected_roi,qualifies",
+      "2026-11-30,CAR@NYR,6.5,Under,official_locked,0.6193,-138,0.03946806722689067,0.06806811594202888,True",
+      "2026-11-30,CAR@NYR,6.5,Under,analytic_control,0.6202302265467624,-138,0.040398293773653116,0.06967241969659033,True",
+      "2026-11-30,OTT@NSH,5.5,Over,official_locked,0.5895,-124,0.03592857142857142,0.06490322580645169,True",
+      "2026-11-30,OTT@NSH,5.5,Over,analytic_control,0.5868288378506152,-124,0.033257409279186634,0.060077900633369374,True",
+      "2026-11-30,OTT@NSH,5.5,Over,tie_only,0.5868288378506152,-124,0.033257409279186634,0.060077900633369374,True"
+    ]
+  },
+  "original_predictions_regenerated": false,
+  "canonical_records_changed": false,
+  "recovery_attempts": [
+    {
+      "run": 46476045469,
+      "issue": "duplicate step name: skipped replay upload shadowed successful live upload"
+    },
+    {
+      "run": 46476205703,
+      "issue": "GitHub CLI refused terminal escape sequences in source job log"
+    },
+    {
+      "run": 46476361318,
+      "result": "success"
+    }
+  ],
+  "future_core_retry_commit": "f769c7a62754b412d46f242f7dd99196e742ac28",
+  "note": "Original core workflow conclusion remains failure solely because final metadata lookup returned HTTP 404; verified exact bytes and source job steps. Research workflow path is dated recovery workflow, ZIP has research/ directory plus recovery_proof.json. Existing grader's success/path guards need a narrow reviewed recovery adapter, not a blanket override. Grade only after all games final; no prospective ledger publication yet."
+}
