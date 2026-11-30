@@ -1,0 +1,51 @@
+name: Workload and Moneyline Retrospective Smoke
+on:
+  push:
+    paths:
+      - '.github/workflows/workload-moneyline-smoke.yml'
+      - 'scripts/smoke_workload_moneyline.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Verify and download original artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,os,subprocess,zipfile
+          from pathlib import Path
+          records=[(15073700466,45723015990,'nhl-core-slate-2026-11-25','core25'),(15122245729,45828937854,'nov25-frozen-grading','grade25'),(15268253295,46158907536,'nhl-core-slate-2026-11-28','core28'),(15336766943,46328115667,'nhl-postgame-live-2026-11-28','grade28'),(15069296241,45713367700,'nhl-resume-refresh-2026-11-24','archive'),(15069647695,45716648252,'team-market-shadow-2026-11-25','margin')]
+          prefix='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
+          for aid,run,name,dest in records:
+              a=json.loads(subprocess.check_output(['gh','api',prefix+'artifacts/'+str(aid)]))
+              r=json.loads(subprocess.check_output(['gh','api',prefix+'runs/'+str(run)]))
+              assert a['workflow_run']['id']==run and a['name']==name and not a['expired'] and r['conclusion']=='success' and r['head_branch']=='main'
+              data=subprocess.check_output(['gh','api',prefix+'artifacts/'+str(aid)+'/zip'])
+              assert 'sha256:'+hashlib.sha256(data).hexdigest()==a['digest']
+              zipfile.ZipFile(io.BytesIO(data)).extractall(Path('inputs')/dest)
+              print('VERIFIED',aid,dest)
+          PY
+      - run: |
+          BUNDLE=$(find inputs/margin -name models.joblib -print -quit)
+          test -f "$BUNDLE"
+          python scripts/smoke_workload_moneyline.py --root inputs --archive inputs/archive --margin "$BUNDLE" --out research_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workload-moneyline-retrospective-smoke
+          path: research_output/
+          retention-days: 90
+          if-no-files-found: error
