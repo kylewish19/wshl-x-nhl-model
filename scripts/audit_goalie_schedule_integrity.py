@@ -75,7 +75,7 @@ def main():
     g=normalize(pd.read_parquet(gp));t=normalize(pd.read_parquet(tp))
     ag=g[g.season.eq("20262027")];at=t[t.season.eq("20262027")]
     require(len(ag)==len(at)==770,"Unexpected original current cohort")
-    days=pd.date_range("2026-10-01","2026-11-24")
+    days=pd.date_range("2026-09-01","2026-11-24")
     with ThreadPoolExecutor(max_workers=6) as pool:
         boards=list(pool.map(lambda d:schedule(d.date().isoformat()),days))
     matches={}
@@ -89,6 +89,7 @@ def main():
     with ThreadPoolExecutor(max_workers=8) as pool:results=list(pool.map(fetch,matches.values()))
     fg,ft,fa=[normalize(pd.DataFrame([row for result in results for row in result[i]])) for i in range(3)]
     require(len(fg)==len(ft)==2*len(matches),"Incomplete NHL starter coverage")
+    require(set(matches)==set(at.game_id),"Archive and fresh schedule game coverage disagree")
     require(not fa.duplicated(["game_id","goalie_id"]).any(),"Duplicate appearance")
     missing_g,diff_g=compare(ag,fg,["game_id","team"],["date","goalie_id","opponent","is_home","starter_flag","saves","shots_against","toi_seconds"])
     missing_t,diff_t=compare(at,ft,["game_id","team"],["date","opponent","is_home","goals_for","goals_against","shots_for","shots_against"])
