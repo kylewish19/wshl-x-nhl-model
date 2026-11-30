@@ -1,0 +1,31 @@
+name: Historical NHL venue schedule audit
+on:
+  push:
+    paths:
+      - '.github/workflows/historical-venue-audit.yml'
+      - 'scripts/audit_historical_venues.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - name: Restore verified original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/restore_frozen_inputs.py --key team_goalie --dest archive
+      - run: python scripts/audit_historical_venues.py --archive archive --out venue_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-venue-audit-nov29
+          path: venue_output/
+          retention-days: 90
+          if-no-files-found: error
