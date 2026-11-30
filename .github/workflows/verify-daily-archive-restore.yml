@@ -1,0 +1,39 @@
+name: Verify daily historical input restore
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-daily-archive-restore.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore all original daily model inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for key in team_goalie skater_history atg_bundle margin_bundle; do
+            python scripts/restore_frozen_inputs.py --key "$key" --dest "$RUNNER_TEMP/nhl-restore/$key"
+          done
+          test -f "$RUNNER_TEMP/nhl-restore/skater_history/skater_games.parquet"
+          test -f "$RUNNER_TEMP/nhl-restore/atg_bundle/atg_game_shadow.joblib"
+      - name: Verify optional authenticated private fallback
+        env:
+          NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+        run: |
+          if [ -z "$NHL_PRIVATE_ARCHIVE_READ_TOKEN" ]; then
+            echo "PRIVATE_FALLBACK_TOKEN_NOT_CONFIGURED"
+          else
+            for key in team_goalie skater_history atg_bundle margin_bundle; do
+              python scripts/restore_frozen_inputs.py --key "$key" --dest "$RUNNER_TEMP/nhl-private-restore/$key" --source private
+            done
+            echo "CROSS_REPOSITORY_PRIVATE_FALLBACK_VERIFIED"
+          fi
+      - name: Remove restored data
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/nhl-restore" "$RUNNER_TEMP/nhl-private-restore"
