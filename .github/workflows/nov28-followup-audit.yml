@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/nov28-followup-audit.yml'
+      - 'scripts/audit_nov28_followup.py'
 permissions:
   contents: read
   actions: read
