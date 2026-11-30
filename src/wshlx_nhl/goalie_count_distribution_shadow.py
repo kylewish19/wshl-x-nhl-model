@@ -11,11 +11,11 @@ GRID=np.arange(0,81)
 MODELS=("single_empirical","single_nb","constant_empirical_mixture","learned_empirical_mixture","learned_nb_mixture")
 
 def empirical_pmf(mu,res):
-    # Round the translated calibration residuals to counts, with endpoint tails.
+    # Round the translated calibration residuals to counts (half ties down), with endpoint tails.
     mu=np.asarray(mu,float);res=np.asarray(res,float)
     if not len(res) or not np.isfinite(res).all() or not np.isfinite(mu).all():raise ValueError("Invalid residual distribution")
     r=np.sort(res)
-    cdf=np.searchsorted(r,GRID[:-1][None,:]+.5-mu[:,None],side="left")/len(r)
+    cdf=np.searchsorted(r,GRID[:-1][None,:]+.5-mu[:,None],side="right")/len(r)
     return np.diff(np.c_[np.zeros(len(mu)),cdf,np.ones(len(mu))],axis=1)
 
 def nb_pmf(mu,alpha):
