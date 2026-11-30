@@ -1,0 +1,32 @@
+name: Historical venue identity source probe
+on:
+  push:
+    paths:
+      - '.github/workflows/venue-identity-probe.yml'
+      - 'scripts/probe_venue_identity.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-venue-audit-nov29
+          run-id: 46334266534
+          github-token: ${{ github.token }}
+          path: schedule
+      - run: python scripts/probe_venue_identity.py --schedule schedule --out identity_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-venue-identity-nov29
+          path: identity_output/
+          retention-days: 90
+          if-no-files-found: error
