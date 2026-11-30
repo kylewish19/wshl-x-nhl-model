@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "reviewed": true,
+  "source_note": "User FanDuel screenshot board; NHL.com Nov30 projected lineups https://www.nhl.com/news/nhl-lineup-projections-2026-27-season reviewed (OTT/NSH only at retrieval; listed ATG players match projection, no listed confirmed scratches). Six matchups and dated prior-day lineup/injury coverage reviewed https://bettorscoutingreport.com/nhl/lines-stats ; only aggregate coverage, other five games' exact scratches and PP units not independently confirmed. Daily Faceoff https://www.dailyfaceoff.com/starting-goalies/2026-11-30 and https://daily.hockey/starting-goalies/2026-11-30 reviewed: Fowler confirmed per Daily Faceoff, Ullmark/Saros/Korpisalo/Talbot/Stolarz/Skinner projected; Bussi and Murashov have conflicting projections across sources. Per locked policy retain exact supplied goalie lines, nonstarter void; three missing lines excluded. CHI second night back-to-back per schedule. Neutral adjustments, no unvalidated injury or travel coefficients; current prior-game data refreshed by runner. No external prices used. No definite listed scratch established, unresolved identities excluded by runner. Power-play roles and final lineup statuses incomplete; pregame projections only.",
+  "scratches": [],
+  "corrections": [
+    {
+      "game": "CAR@NYR",
+      "player_name": "Will Cuylle",
+      "snapshot_name": "William Cuylle"
+    }
+  ]
+}
