@@ -25,6 +25,8 @@ def goalie(core,graded,starts,date):
     g=pd.read_csv(core/(date+"_goalie_predictions.csv"))
     r=pd.read_csv(core/(date+"_goalie_v03_research.csv"))
     k=["date","game","goalie_id","team","line"]
+    for frame in (g,r,starts,graded):
+        frame["goalie_id"]=pd.to_numeric(frame.goalie_id,errors="raise").astype("int64")
     d=g.merge(r[k+["v0_3_expected_shots","v0_3_expected_save_pct","v0_3_expected_saves"]],on=k,validate="one_to_one")
     d=d.merge(starts[["date","game","goalie_id","team","shots_against","saves","toi_seconds"]],on=k[:-1],how="left",validate="one_to_one")
     z=graded[graded.model.eq("v0_2")][k+["saves","result"]]
