@@ -11,6 +11,7 @@ from build_goalie_features import parse_boxscore
 from train_atg_game_shadow import parse_game
 from run_atg_pregame import schedule
 from grade_daily_shadow import outcomes,verify
+from wshlx_nhl.moneyline_prospective import rows as ml_rows,append as ml_append,COLUMNS as ML_COLUMNS
 
 CARDS={"top10":"TOP10_PROBABILITY","playable":"PLAYABLE_PRICE","playable_shadow_v0.3":"PLAYABLE_PRICE_SHADOW_V0_3"}
 KEYS=["date","game","market","selection","line"]
@@ -118,7 +119,7 @@ def main():
     ap.add_argument("--review",action="store_true")
     a=ap.parse_args();date=a.date;root=Path(a.core_dir);out=Path(a.out)
     require(not out.exists() or not any(out.iterdir()),"Refuse overwrite")
-    ledger_paths=[Path("data/results")/n for n in ("season_summary.csv","prospective_shadow_ledger.csv","goalie_consensus_ledger.csv","atg_basis_ledger.csv")]
+    ledger_paths=[Path("data/results")/n for n in ("season_summary.csv","prospective_shadow_ledger.csv","goalie_consensus_ledger.csv","atg_basis_ledger.csv","moneyline_prospective_game_cohort.csv","2026-11-29_moneyline_calibration_game_cohort.csv")]
     prior_hashes={str(p):digest(p) for p in ledger_paths if p.exists()}
     prior=pd.read_csv("data/results/season_summary.csv")
     require(prior.date.eq(date).any()==a.review,"Use review only for already graded dates")
@@ -162,6 +163,14 @@ def main():
     else:
         season_update(prior,date,stats).to_csv(official/"proposed_season_summary.csv",index=False,float_format="%.4f")
     f.to_csv(official/"final_scores.csv",index=False)
+    if not a.review:
+        mp=Path("data/results/moneyline_prospective_game_cohort.csv")
+        prior_ml=pd.read_csv(mp) if mp.exists() else pd.DataFrame(columns=ML_COLUMNS)
+        historical_ml=pd.read_csv("data/results/2026-11-29_moneyline_calibration_game_cohort.csv")
+        new_ml=ml_rows(c,f,cm,m,TEAM_NAMES)
+        new_ml.to_csv(official/"moneyline_game_cohort.csv",index=False)
+        ml_append(prior_ml,new_ml,historical_ml).to_csv(official/"proposed_moneyline_prospective_game_cohort.csv",index=False)
+        print("MONEYLINE_COHORT",len(new_ml))
     research_status="NOT_SUPPLIED";research_source=None
     if a.research_dir:
         rm=json.loads(Path(a.research_metadata).read_text());rroot=Path(a.research_dir)
