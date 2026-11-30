@@ -1,8 +1,5 @@
 name: Unified Daily NHL Shadows
 on:
-  push:
-    paths:
-      - '.github/workflows/daily-shadows.yml'
   workflow_run:
     workflows: ['Reusable Official NHL Core Slate']
     types: [completed]
@@ -27,7 +24,7 @@ permissions:
   actions: read
 jobs:
   compare:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -94,34 +91,16 @@ jobs:
           run-id: ${{ steps.request.outputs.run }}
           github-token: ${{ github.token }}
           path: data/research/unified_core_input
-      - uses: actions/download-artifact@v4
+      - name: Restore pinned research inputs
         if: steps.request.outputs.skip == 'false'
-        with:
-          name: atg-game-shadow-2026-11-25
-          run-id: 45713698148
-          github-token: ${{ github.token }}
-          path: data/research/atg_archive_input
-      - uses: actions/download-artifact@v4
-        if: steps.request.outputs.skip == 'false'
-        with:
-          name: atg-archive-audit-2026-11-25
-          run-id: 45714769216
-          github-token: ${{ github.token }}
-          path: data/research/atg_frozen_bundle
-      - uses: actions/download-artifact@v4
-        if: steps.request.outputs.skip == 'false'
-        with:
-          name: nhl-resume-refresh-2026-11-24
-          run-id: 45713367700
-          github-token: ${{ github.token }}
-          path: data/research/margin_history
-      - uses: actions/download-artifact@v4
-        if: steps.request.outputs.skip == 'false'
-        with:
-          name: team-market-shadow-2026-11-25
-          run-id: 45716648252
-          github-token: ${{ github.token }}
-          path: data/research/margin_bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+        run: |
+          python scripts/restore_frozen_inputs.py --key skater_history --dest data/research/atg_archive_input
+          python scripts/restore_frozen_inputs.py --key atg_bundle --dest data/research/atg_frozen_bundle
+          python scripts/restore_frozen_inputs.py --key team_goalie --dest data/research/margin_history
+          python scripts/restore_frozen_inputs.py --key margin_bundle --dest data/research/margin_bundle
       - name: Build unified paper comparison
         if: steps.request.outputs.skip == 'false'
         env:
