@@ -62,7 +62,9 @@ def fit(train,cal):
         res[k]={"shots":np.asarray(z.shots_against-sh),"saves":np.asarray(z.saves-sh*sv)}
     return dict(fits=fits,rate=rate,risk=risk,calibrator=calibrator,residuals=res,train_end=str(train.date.max().date()),cal_end=str(cal.date.max().date()))
 
-def predict(bundle,x):
+def predict(bundle,x,lines=None):
+    lines=LINES if lines is None else sorted(set(float(l) for l in lines))
+    if not lines or any(not np.isfinite(l) or l<0 or l%1!=.5 for l in lines):raise ValueError('Unsupported save line')
     if pd.Timestamp(bundle["cal_end"])>=x.date.min():raise ValueError("Test overlaps calibration")
     rate=bundle["rate"].predict_proba(x[FEATURES])[:,1]
     risk=bundle["calibrator"].predict_proba(logit(bundle["risk"].predict_proba(x[FEATURES])[:,1]))[:,1]
@@ -70,11 +72,11 @@ def predict(bundle,x):
     for k,m in bundle["fits"].items():
         sh=m.predict(x[FEATURES]);sv=sh*rate;r=bundle["residuals"][k]
         # Same conditional empirical residual distribution used for means and O/U.
-        components[k]={"shots":np.maximum(0,sh+r["shots"].mean()),"saves":np.maximum(0,sv+r["saves"].mean()),"prob":{l:residual_cdf(r["saves"],sv,l) for l in LINES}}
+        components[k]={"shots":np.maximum(0,sh+r["shots"].mean()),"saves":np.maximum(0,sv+r["saves"].mean()),"prob":{l:residual_cdf(r["saves"],sv,l) for l in lines}}
     out={}
     for name,k in zip(NAMES[:2],["poisson","boosted"]):out[name]=components[k]
     s,f=components["short"],components["full"]
-    out[NAMES[2]]={"shots":risk*s["shots"]+(1-risk)*f["shots"],"saves":risk*s["saves"]+(1-risk)*f["saves"],"prob":{l:risk*s["prob"][l]+(1-risk)*f["prob"][l] for l in LINES}}
+    out[NAMES[2]]={"shots":risk*s["shots"]+(1-risk)*f["shots"],"saves":risk*s["saves"]+(1-risk)*f["saves"],"prob":{l:risk*s["prob"][l]+(1-risk)*f["prob"][l] for l in lines}}
     return out,risk
 
 def benchmark(d):
