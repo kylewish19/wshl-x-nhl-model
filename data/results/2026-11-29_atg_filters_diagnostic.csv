@@ -1,0 +1,16 @@
+date,model,qualified,wins,losses,voids,profit,roi
+combined,official,15,3,11,1,11.2,0.7999999999999999
+combined,fallback_only,10,2,7,1,14.0,1.5555555555555556
+combined,anchor_only,5,1,4,0,-2.8,-0.5599999999999999
+combined,strict_all,0,0,0,0,0.0,
+combined,fallback_requires_both_challengers,5,1,4,0,-2.8,-0.5599999999999999
+2026-11-25,official,6,2,4,0,17.0,2.8333333333333335
+2026-11-25,fallback_only,5,2,3,0,18.0,3.6
+2026-11-25,anchor_only,1,0,1,0,-1.0,-1.0
+2026-11-25,strict_all,0,0,0,0,0.0,
+2026-11-25,fallback_requires_both_challengers,1,0,1,0,-1.0,-1.0
+2026-11-28,official,9,1,7,1,-5.8,-0.725
+2026-11-28,fallback_only,5,0,4,1,-4.0,-1.0
+2026-11-28,anchor_only,4,1,3,0,-1.7999999999999998,-0.44999999999999996
+2026-11-28,strict_all,0,0,0,0,0.0,
+2026-11-28,fallback_requires_both_challengers,4,1,3,0,-1.7999999999999998,-0.44999999999999996
