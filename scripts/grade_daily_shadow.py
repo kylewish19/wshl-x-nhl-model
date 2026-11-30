@@ -5,6 +5,7 @@ import pandas as pd
 from run_atg_pregame import digest
 from grade_atg_pregame import load_lock
 from wshlx_nhl.atg_grading import grade_matched
+from wshlx_nhl.atg_strict_consensus import grade_strict
 from wshlx_nhl.daily_shadow_grading import grade_totals,grade_goalies,cumulative
 from wshlx_nhl.margin_consensus_shadow import grade_spreads,grade_consensus
 from wshlx_nhl.atg_basis_grading import basis_summary,update_basis_ledger,cumulative_basis
@@ -104,7 +105,14 @@ def main():
         if not a.replay:cl=pd.concat([cl,cs],ignore_index=True)
         if cl.duplicated(["date","model"]).any():raise ValueError("Duplicate consensus ledger")
         extras.append(("goalie_consensus_ledger",cl))
-    summary=pd.concat([ts,gs,ats,ss],ignore_index=True)
+    strict_summary=ts.iloc[:0].copy()
+    if "atg_strict_counts" in m:
+        b=pd.read_csv(root/"atg_strict_board.csv")
+        counts=m["atg_strict_counts"]
+        if len(b)!=counts["matched"] or int(b.qualifies.sum())!=counts["qualified"]:raise ValueError("Strict ATG count mismatch")
+        sd,strict_summary=grade_strict(b,ad)
+        extras.append(("atg_strict_graded",sd))
+    summary=pd.concat([ts,gs,ats,ss,strict_summary],ignore_index=True)
     summary.insert(0,"date",m["date"]);summary.insert(1,"cohort",cohort);summary.insert(2,"source_run_id",artifact["workflow_run"]["id"])
     ledger_path=a.ledger or ("data/results/prospective_shadow_ledger.csv" if not a.replay else None)
     ledger=pd.read_csv(ledger_path) if ledger_path else summary.iloc[:0].copy()
@@ -112,6 +120,8 @@ def main():
     if not a.replay:ledger=pd.concat([ledger,summary],ignore_index=True)
     if not ledger.empty and not ledger.cohort.eq("CLEAN_SHADOW_PREGAME").all():raise ValueError("Nonprospective row in ledger")
     aggregate=cumulative(ledger)
+    if "atg_strict_counts" in m:
+        extras.append(("atg_strict_consensus_ledger",ledger[ledger.market.eq("atg_consensus")].copy()))
     out.mkdir(parents=True,exist_ok=True)
     for name,frame in [("totals_graded",td),("goalies_graded",gd),("atg_graded",ad),("summary",summary),("prospective_ledger",ledger),("cumulative",aggregate)]+extras:
         frame.to_csv(out/(name+".csv"),index=False)
