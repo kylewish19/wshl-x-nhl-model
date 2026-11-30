@@ -10,6 +10,7 @@ from run_atg_pregame import schedule
 from wshlx_nhl.margin_consensus_shadow import pregame_margin_features,spread_board,goalie_consensus
 from run_atg_pregame import digest,live_cutoff
 from wshlx_nhl.daily_shadow import totals_board,goalie_board
+from wshlx_nhl.atg_strict_consensus import strict_board
 
 def source_file(root,name):
     hits=list(root.rglob(name))
@@ -78,6 +79,9 @@ def main():
     cmd=[sys.executable,"scripts/run_atg_pregame.py","--history",a.history,"--bundle",a.bundle,"--candidates",str(files["candidates"]),"--target-date",date,"--out-dir",str(out/"atg")]
     if a.replay:cmd.append("--replay")
     subprocess.run(cmd,check=True)
+    strict=strict_board(pd.read_csv(out/"atg/matched_prices.csv"))
+    strict.to_csv(out/"atg_strict_board.csv",index=False)
+    strict[strict.qualifies].sort_values(["probability","consensus_ev"],ascending=False).to_csv(out/"atg_strict_card.csv",index=False)
     now=pd.Timestamp.now(tz="UTC")
     if first is not None and now>=first:raise ValueError("Missed pregame deadline")
     manifest={"date":date,"status":"RETROSPECTIVE_SMOKE_ONLY" if a.replay else "PREGAME_PENDING_ARTIFACT_VERIFICATION","core_run_id":meta["workflow_run"]["id"],"core_artifact_id":meta["id"],"core_artifact_created_at":meta["created_at"],"created_at_utc":now.isoformat(),"first_puck_utc":str(first) if first is not None else None,
@@ -85,6 +89,7 @@ def main():
               "totals_pairs":int(len(t)/6),"matched_goalie_rows":int(len(g)/3),"excluded_goalie_rows":len(e),
               "totals_qualifying":t.groupby("model").qualifies.sum().astype(int).to_dict(),"goalie_qualifying":g.groupby("model").qualifies.sum().astype(int).to_dict(),
               "spread_pairs":int(len(spreads)/6),"spread_qualifying":spreads.groupby("model").qualifies.sum().astype(int).to_dict(),
+              "atg_strict_counts":{"matched":len(strict),"qualified":int(strict.qualifies.sum())},
               "goalie_consensus_counts":{k:int(consensus[k].sum()) for k in ["unanimous_direction","unanimous_v03_gate","unanimous_all_gates"]},
               "margin_history_sha256":digest(a.team_history),"margin_bundle_sha256":digest(a.margin_bundle),"margin_history_last_date":str(pd.to_datetime(history.date).max().date()),
               "official_records_changed":False,"note":"No new official picks; totals 5.5/6.5 only; analytic control isolates tie effect from Monte Carlo noise; goalie half-lines matched only; ATG nested lock. Live requires independent final artifact timestamp."}
