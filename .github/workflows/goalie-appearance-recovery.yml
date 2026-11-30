@@ -1,0 +1,32 @@
+name: Goalie Appearance History Recovery
+on:
+  push:
+    paths:
+      - '.github/workflows/goalie-appearance-recovery.yml'
+      - 'scripts/recover_goalie_appearances.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-resume-refresh-2026-11-24
+          run-id: 45713367700
+          github-token: ${{ github.token }}
+          path: archive
+      - run: python scripts/recover_goalie_appearances.py --archive archive --out appearance_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goalie-appearance-history-nov29
+          path: appearance_output/
+          retention-days: 90
+          if-no-files-found: error
