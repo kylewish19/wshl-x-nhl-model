@@ -82,6 +82,7 @@ def main():
     strict=strict_board(pd.read_csv(out/"atg/matched_prices.csv"))
     strict.to_csv(out/"atg_strict_board.csv",index=False)
     strict[strict.qualifies].sort_values(["probability","consensus_ev"],ascending=False).to_csv(out/"atg_strict_card.csv",index=False)
+    strict[strict.fallback_guard_qualifies].sort_values("official_probability",ascending=False).to_csv(out/"atg_fallback_guard_card.csv",index=False)
     now=pd.Timestamp.now(tz="UTC")
     if first is not None and now>=first:raise ValueError("Missed pregame deadline")
     manifest={"date":date,"status":"RETROSPECTIVE_SMOKE_ONLY" if a.replay else "PREGAME_PENDING_ARTIFACT_VERIFICATION","core_run_id":meta["workflow_run"]["id"],"core_artifact_id":meta["id"],"core_artifact_created_at":meta["created_at"],"created_at_utc":now.isoformat(),"first_puck_utc":str(first) if first is not None else None,
@@ -89,7 +90,7 @@ def main():
               "totals_pairs":int(len(t)/6),"matched_goalie_rows":int(len(g)/3),"excluded_goalie_rows":len(e),
               "totals_qualifying":t.groupby("model").qualifies.sum().astype(int).to_dict(),"goalie_qualifying":g.groupby("model").qualifies.sum().astype(int).to_dict(),
               "spread_pairs":int(len(spreads)/6),"spread_qualifying":spreads.groupby("model").qualifies.sum().astype(int).to_dict(),
-              "atg_strict_counts":{"matched":len(strict),"qualified":int(strict.qualifies.sum())},
+              "atg_strict_counts":{"matched":len(strict),"qualified":int(strict.qualifies.sum()),"fallback_guard":int(strict.fallback_guard_qualifies.sum())},
               "goalie_consensus_counts":{k:int(consensus[k].sum()) for k in ["unanimous_direction","unanimous_v03_gate","unanimous_all_gates"]},
               "margin_history_sha256":digest(a.team_history),"margin_bundle_sha256":digest(a.margin_bundle),"margin_history_last_date":str(pd.to_datetime(history.date).max().date()),
               "official_records_changed":False,"note":"No new official picks; totals 5.5/6.5 only; analytic control isolates tie effect from Monte Carlo noise; goalie half-lines matched only; ATG nested lock. Live requires independent final artifact timestamp."}
