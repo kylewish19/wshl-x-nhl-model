@@ -17,7 +17,7 @@ def build(rows):
     output=[]
     for (_,team),x in d.groupby(["season","team"],sort=False):
         x=x.copy().reset_index(drop=True)
-        ts=x.start_utc.astype("int64").to_numpy()
+        ts=x.start_utc.to_numpy(dtype="datetime64[ns]").astype("int64")
         if (np.diff(ts)<=0).any():raise ValueError("Non-increasing team schedule")
         expected=x.game_id.shift()
         if not (expected.eq(x.prior_game_id)|(expected.isna()&x.prior_game_id.isna())).all():raise ValueError("Broken lag identity")
