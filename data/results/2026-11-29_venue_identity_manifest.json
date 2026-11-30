@@ -1,0 +1,28 @@
+{
+  "status": "VENUE_IDENTITY_FEASIBILITY_ONLY",
+  "sample_games": 102,
+  "venue_names": 57,
+  "fields": {
+    "landing": {
+      "venue_named": 102,
+      "city_named": 102,
+      "venue_id_present": 0,
+      "timezone_present": 102,
+      "coordinate_fields_present": 0,
+      "same_venue_name": 102
+    },
+    "boxscore": {
+      "venue_named": 102,
+      "city_named": 102,
+      "venue_id_present": 0,
+      "timezone_present": 0,
+      "coordinate_fields_present": 0,
+      "same_venue_name": 102
+    }
+  },
+  "run_id": 46334439275,
+  "artifact": {
+    "id": 15339387220,
+    "digest": "sha256:18871756d96da76d3645571765b7e43b2996493ce9538dd297dca3f92bf1756a"
+  }
+}
