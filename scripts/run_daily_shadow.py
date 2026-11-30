@@ -11,6 +11,7 @@ from wshlx_nhl.margin_consensus_shadow import pregame_margin_features,spread_boa
 from run_atg_pregame import digest,live_cutoff
 from wshlx_nhl.daily_shadow import totals_board,goalie_board
 from wshlx_nhl.atg_strict_consensus import strict_board
+from wshlx_nhl.moneyline_shadow import board as moneyline_board
 
 def source_file(root,name):
     hits=list(root.rglob(name))
@@ -70,6 +71,8 @@ def main():
         raise ValueError("Frozen margin bundle hash mismatch")
     margin=joblib.load(a.margin_bundle)["margin_class"]
     spreads=spread_board(c,json.loads(files["team"].read_text())["team_goal_means"],features,margin,TEAM_NAMES)
+    ml=moneyline_board(c,features,margin,TEAM_NAMES)
+    ml.to_csv(out/"moneyline_comparison.csv",index=False)
     consensus=goalie_consensus(g)
     spreads.to_csv(out/"spread_comparison.csv",index=False)
     consensus.to_csv(out/"goalie_consensus.csv",index=False)
@@ -89,6 +92,7 @@ def main():
               "source_hashes":{k:digest(v) for k,v in files.items()},"output_hashes":{str(p.relative_to(out)):digest(p) for p in out.rglob("*") if p.is_file()},
               "totals_pairs":int(len(t)/6),"matched_goalie_rows":int(len(g)/3),"excluded_goalie_rows":len(e),
               "totals_qualifying":t.groupby("model").qualifies.sum().astype(int).to_dict(),"goalie_qualifying":g.groupby("model").qualifies.sum().astype(int).to_dict(),
+              "moneyline_pairs":int(len(ml)/8),"moneyline_qualifying":ml.groupby("model").qualifies.sum().astype(int).to_dict(),
               "spread_pairs":int(len(spreads)/6),"spread_qualifying":spreads.groupby("model").qualifies.sum().astype(int).to_dict(),
               "atg_strict_counts":{"matched":len(strict),"qualified":int(strict.qualifies.sum()),"fallback_guard":int(strict.fallback_guard_qualifies.sum())},
               "goalie_consensus_counts":{k:int(consensus[k].sum()) for k in ["unanimous_direction","unanimous_v03_gate","unanimous_all_gates"]},
