@@ -1,0 +1,130 @@
+name: Nov30 frozen pregame recovery
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-11-30-frozen-recovery.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-2026-11-30-frozen-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Authenticate exact frozen source and failed verification step
+        run: |
+          python - <<'PY'
+          import hashlib,json,subprocess,sys
+          from datetime import datetime,timezone
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from restore_frozen_inputs import restore_bytes
+          repo='kylewish19/wshl-x-nhl-model'
+          run=46474025618; aid=15403918053; jid=142043226654
+          sha='d61b96d101e8b9be07989e75e850e83fc4e444af'
+          zip_digest='sha256:86ee35ab0bdba0276a3ba5f2e3aa86ffc2cc9cf7c57f71aa391029c907076288'
+          date='2026-11-30'; cutoff='2026-11-30T18:00:00+00:00'
+          def raw(p):return subprocess.check_output(['gh','api',f'repos/{repo}/actions/{p}'])
+          def api(p):return json.loads(raw(p))
+          def dt(x):return datetime.fromisoformat(x.replace('Z','+00:00'))
+          r=api(f'runs/{run}')
+          assert r['id']==run and r['conclusion']=='failure' and r['head_branch']=='main' and r['head_sha']==sha and r['path']=='.github/workflows/core-slate.yml'
+          jobs=api(f'runs/{run}/jobs')['jobs']
+          j=next(x for x in jobs if x['id']==jid)
+          st={x['name']:x['conclusion'] for x in j['steps']}
+          for k in ['Run pytest -q','Restore pinned team and goalie historical inputs','Execute reusable core','Run actions/upload-artifact@v4']:assert st[k]=='success',k
+          assert st['Verify independent official upload cutoff']=='failure'
+          logs=raw(f'jobs/{jid}/logs').decode()
+          assert 'gh: Not Found (HTTP 404)' in logs
+          aa=[x for x in api(f'runs/{run}/artifacts')['artifacts'] if x['name']=='nhl-core-slate-'+date]
+          assert len(aa)==1
+          a=aa[0]
+          assert a['id']==aid and a['workflow_run']['id']==run and a['digest']==zip_digest and not a['expired']
+          assert dt(a['created_at'])<dt(cutoff)
+          old=api('artifacts?name=unified-daily-shadows-'+date)['artifacts']
+          assert not old,'Research artifact already exists'
+          restore_bytes(raw(f'artifacts/{aid}/zip'),dict(key='nov30_frozen_core',size_bytes=45700,zip_digest=zip_digest,members={}),Path('frozen_core'))
+          p=list(Path('frozen_core').rglob(date+'_lock_manifest.json'));assert len(p)==1
+          m=json.loads(p[0].read_text())
+          assert m['date']==date and m['version']=='v0.2.0' and m['status']=='PREGAME_PENDING_ARTIFACT_VERIFICATION'
+          assert dt(m['created_utc'])<=dt(a['created_at'])<dt(m['first_puck_utc'])==dt(cutoff)
+          assert m['history_cutoff']=='2026-11-29' and m['research_error'] is None
+          def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          files=list(Path('frozen_core').rglob('*.csv'))
+          assert {x.name for x in files}==set(m['hashes'])
+          for x in files:assert digest(x)==m['hashes'][x.name],x.name
+          mapping={'team':f'data/inputs/{date}_team_board.csv','core':f'data/odds/{date}_core_FanDuel.csv','atg':f'data/inputs/{date}_atg_board.csv','goalie':f'data/odds/{date}_goalie_saves_FanDuel.csv','review':f'data/context/{date}_core_review.json'}
+          assert set(mapping)==set(m['input_hashes'])
+          for k,path in mapping.items():assert digest(Path(path))==m['input_hashes'][k],k
+          Path('core_artifact.json').write_text(json.dumps(a))
+          proof=dict(date=date,source_run=run,source_job=jid,source_commit=sha,source_artifact=aid,source_digest=zip_digest,source_conclusion='failure',failure='HTTP 404 on final metadata check',core_created=m['created_utc'],core_uploaded=a['created_at'],cutoff=cutoff,manifest_sha256=digest(p[0]),verified_csvs=m['hashes'],verified_inputs=m['input_hashes'],original_predictions_regenerated=False)
+          Path('recovery_proof.json').write_text(json.dumps(proof,indent=2))
+          print('VERIFIED FROZEN CORE',json.dumps(proof))
+          assert datetime.now(timezone.utc)<dt(cutoff),'Research deadline missed; do not generate live research'
+          PY
+      - name: Restore pinned original research inputs
+        run: |
+          python scripts/restore_frozen_inputs.py --key skater_history --dest data/research/atg_archive_input
+          python scripts/restore_frozen_inputs.py --key atg_bundle --dest data/research/atg_frozen_bundle
+          python scripts/restore_frozen_inputs.py --key team_goalie --dest data/research/margin_history
+          python scripts/restore_frozen_inputs.py --key margin_bundle --dest data/research/margin_bundle
+      - name: Run unchanged unified pregame research
+        run: |
+          HISTORY=$(find data/research/margin_history -name '2026-11-24_team_games.parquet' -print -quit)
+          BUNDLE=$(find data/research/margin_bundle -name 'models.joblib' -print -quit)
+          test -f "$HISTORY" && test -f "$BUNDLE"
+          python scripts/run_daily_shadow.py --target-date 2026-11-30 --core-dir frozen_core --source-metadata core_artifact.json --history data/research/atg_archive_input/skater_games.parquet --bundle data/research/atg_frozen_bundle/atg_game_shadow.joblib --team-history "$HISTORY" --margin-bundle "$BUNDLE" --out research
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          for p in sorted(Path('research').rglob('*.csv')):
+              d=pd.read_csv(p)
+              if 'qualifies' in d.columns:d=d[d.qualifies.astype(str).str.lower().eq('true')]
+              elif 'unanimous_direction' in d.columns:pass
+              elif 'card' not in p.name:continue
+              print('===',str(p),'===')
+              print(d.to_csv(index=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: unified-daily-shadows-2026-11-30
+          path: |
+            research/
+            recovery_proof.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Independently verify recovery upload cutoff
+        env:
+          ARTIFACT: ${{ steps.upload.outputs.artifact-id }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,time
+          from datetime import datetime
+          from pathlib import Path
+          r=os.environ['GITHUB_RUN_ID']; aid=int(os.environ['ARTIFACT'])
+          for i in range(12):
+              p=subprocess.run(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{r}/artifacts"],capture_output=True)
+              if p.returncode==0:
+                  aa=[x for x in json.loads(p.stdout)['artifacts'] if x['id']==aid]
+                  if len(aa)==1:break
+              time.sleep(5)
+          else:raise RuntimeError('Research metadata unavailable')
+          a=aa[0];m=json.loads(Path('research/manifest.json').read_text())
+          dt=lambda s:datetime.fromisoformat(s.replace('Z','+00:00'))
+          assert a['name']=='unified-daily-shadows-2026-11-30' and a['workflow_run']['id']==int(r)
+          assert dt(m['created_at_utc'])<=dt(a['created_at'])<dt(m['first_puck_utc'])
+          print('CLEAN RESEARCH UPLOAD',a['id'],a['created_at'],a['digest'])
+          PY
