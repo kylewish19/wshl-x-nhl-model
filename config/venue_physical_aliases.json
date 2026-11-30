@@ -1,22 +1,46 @@
 {
   "aliases": {
-    "Amalie Arena": {"physical": "Benchmark International Arena", "source": "https://www.nhl.com/lightning/news/topic/press-releases/vinik-sports-group-benchmark-international-announce-multi-year-naming-rights-partnership"},
-    "FLA Live Arena": {"physical": "Amerant Bank Arena", "source": "https://www.nhl.com/panthers/news/florida-panthers-announce-arena-naming-rights-agreement-with-amerant-bank"},
-    "STAPLES Center": {"physical": "Crypto.com Arena", "source": "https://www.nhl.com/kings/news/aeg-crypto-com-announce-new-naming-rights-agreement-for-venue-formerly-328030866"},
-    "PNC Arena": {"physical": "Lenovo Center", "source": "https://www.nhl.com/hurricanes/news/lenovo-and-carolina-hurricanes-agree-to-multi-year-arena-naming-rights-agreement"},
-    "Xcel Energy Center": {"physical": "Grand Casino Arena", "source": "https://www.nhl.com/wild/news/minnesota-sports-entertainment-and-grand-casino-announce-arena-naming-rights-partnership-063025"},
-    "Wells Fargo Center": {"physical": "Xfinity Mobile Arena", "source": "https://www.reuters.com/sports/home-76ers-flyers-be-renamed-xfinity-mobile-arena-2025-05-06/"}
+    "Amalie Arena": {
+      "physical": "Benchmark International Arena",
+      "source": "https://www.nhl.com/lightning/news/topic/press-releases/vinik-sports-group-benchmark-international-announce-multi-year-naming-rights-partnership"
+    },
+    "FLA Live Arena": {
+      "physical": "Amerant Bank Arena",
+      "source": "https://www.nhl.com/panthers/news/florida-panthers-announce-arena-naming-rights-agreement-with-amerant-bank"
+    },
+    "STAPLES Center": {
+      "physical": "Crypto.com Arena",
+      "source": "https://www.nhl.com/kings/news/aeg-crypto-com-announce-new-naming-rights-agreement-for-venue-formerly-328030866"
+    },
+    "PNC Arena": {
+      "physical": "Lenovo Center",
+      "source": "https://www.nhl.com/hurricanes/news/lenovo-and-carolina-hurricanes-agree-to-multi-year-arena-naming-rights-agreement"
+    },
+    "Xcel Energy Center": {
+      "physical": "Grand Casino Arena",
+      "source": "https://www.nhl.com/wild/news/minnesota-sports-entertainment-and-grand-casino-announce-arena-naming-rights-partnership-063025"
+    },
+    "Wells Fargo Center": {
+      "physical": "Xfinity Mobile Arena",
+      "source": "https://www.reuters.com/sports/home-76ers-flyers-be-renamed-xfinity-mobile-arena-2025-05-06/"
+    }
   },
   "title_overrides": {
     "Centre Bell": "Bell Centre",
     "Commonwealth Stadium, Edmonton": "Commonwealth Stadium (Edmonton)",
     "Gila River Arena": "Desert Diamond Arena",
-    "Nissan Stadium": "Nissan Stadium",
+    "Nissan Stadium": "Nissan Stadium (Nashville)",
     "O2 Czech Republic": "O2 Arena (Prague)",
     "Nokia Arena": "Nokia Arena (Tampere)",
     "SAP Center at San Jose": "SAP Center",
     "Princess Auto Stadium": "Princess Auto Stadium",
     "Veikkaus Arena": "Helsinki Halli"
   },
-  "notes": "Explicit aliases are same physical buildings, not team-based substitutions. Coordinate page titles are lookup candidates requiring exact returned entity checks; source inventory preserves historical game venue label."
+  "notes": "Explicit aliases are same physical buildings, not team-based substitutions. Coordinate page titles are lookup candidates requiring exact returned entity checks; source inventory preserves historical game venue label.",
+  "historical_location_sources": {
+    "Nissan Stadium": [
+      "https://www.nashville.gov/departments/sports-authority/nissan-stadium",
+      "https://www.tennesseetitans.com/news/nissan-stadium-to-host-outdoor-hockey-in-nhl-stadium-series-matchup"
+    ]
+  }
 }
