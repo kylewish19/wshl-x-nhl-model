@@ -6,6 +6,7 @@ from run_atg_pregame import digest
 from grade_atg_pregame import load_lock
 from wshlx_nhl.atg_grading import grade_matched
 from wshlx_nhl.atg_strict_consensus import grade_strict
+from wshlx_nhl.moneyline_shadow import grade as grade_moneyline
 from wshlx_nhl.daily_shadow_grading import grade_totals,grade_goalies,cumulative
 from wshlx_nhl.margin_consensus_shadow import grade_spreads,grade_consensus
 from wshlx_nhl.atg_basis_grading import basis_summary,update_basis_ledger,cumulative_basis
@@ -112,7 +113,15 @@ def main():
         if len(b)!=counts["matched"] or int(b.qualifies.sum())!=counts["qualified"] or int(b.fallback_guard_qualifies.sum())!=counts["fallback_guard"]:raise ValueError("Strict ATG count mismatch")
         sd,strict_summary=grade_strict(b,ad)
         extras.append(("atg_strict_graded",sd))
-    summary=pd.concat([ts,gs,ats,ss,strict_summary],ignore_index=True)
+    ms=ts.iloc[:0].copy()
+    if "moneyline_pairs" in m:
+        b=pd.read_csv(root/"moneyline_comparison.csv")
+        if len(b)!=8*m["moneyline_pairs"] or not b.date.eq(m["date"]).all():raise ValueError("Moneyline lock coverage")
+        for name,count in m["moneyline_qualifying"].items():
+            if int(b.loc[b.model.eq(name),"qualifies"].sum())!=count:raise ValueError("Moneyline gate mismatch")
+        md,ms=grade_moneyline(b,finals)
+        extras.append(("moneyline_graded",md))
+    summary=pd.concat([ts,gs,ats,ss,strict_summary,ms],ignore_index=True)
     summary.insert(0,"date",m["date"]);summary.insert(1,"cohort",cohort);summary.insert(2,"source_run_id",artifact["workflow_run"]["id"])
     ledger_path=a.ledger or ("data/results/prospective_shadow_ledger.csv" if not a.replay else None)
     ledger=pd.read_csv(ledger_path) if ledger_path else summary.iloc[:0].copy()
