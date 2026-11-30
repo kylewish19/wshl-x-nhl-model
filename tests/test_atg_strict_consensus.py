@@ -32,3 +32,14 @@ def test_zero_qualifiers():
     b=strict_board(p)
     _,s=grade_strict(b,p.assign(result="LOSS",target=0,goals=0))
     assert s.iloc[0].paper_count==0 and s.iloc[0].paper_profit_units==0
+
+def test_fallback_guard_is_separate():
+    p=sample()
+    p["model_basis"]=["limited_history_fallback_reconstruction","transition_ml_anchor","limited_history_fallback_reconstruction"]
+    p.loc[2,"shot_probability"]=.29
+    p=price_comparison(p.drop(columns="odds_american"),p[["date","game","player_id","odds_american"]])
+    b=strict_board(p)
+    assert b.qualifies.tolist()==[True,False,False]
+    assert b.fallback_guard_qualifies.tolist()==[True,True,False]
+    _,s=grade_strict(b,p.assign(result=["WIN","LOSS","LOSS"],target=[1,0,0],goals=[1,0,0]))
+    assert s.iloc[1].paper_count==2 and s.iloc[1].paper_profit_units==1.5
