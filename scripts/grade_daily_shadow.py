@@ -121,7 +121,16 @@ def main():
             if int(b.loc[b.model.eq(name),"qualifies"].sum())!=count:raise ValueError("Moneyline gate mismatch")
         md,ms=grade_moneyline(b,finals)
         extras.append(("moneyline_graded",md))
-    summary=pd.concat([ts,gs,ats,ss,strict_summary,ms],ignore_index=True)
+    ws=ts.iloc[:0].copy()
+    if m.get("goalie_workload",{}).get("status")=="FROZEN_RESEARCH":
+        b=pd.read_csv(root/"goalie_workload_comparison.csv",dtype={"goalie_id":str})
+        wm=m["goalie_workload"]
+        if len(b)!=wm["rows"] or not b.date.eq(m["date"]).all():raise ValueError("Workload lock coverage")
+        for name,count in wm["qualified"].items():
+            if int(b.loc[b.model.eq(name),"qualifies"].sum())!=count:raise ValueError("Workload gate mismatch")
+        wd,ws=grade_goalies(b,starts,finals)
+        extras.append(("goalie_workload_graded",wd))
+    summary=pd.concat([ts,gs,ats,ss,strict_summary,ms,ws],ignore_index=True)
     summary.insert(0,"date",m["date"]);summary.insert(1,"cohort",cohort);summary.insert(2,"source_run_id",artifact["workflow_run"]["id"])
     ledger_path=a.ledger or ("data/results/prospective_shadow_ledger.csv" if not a.replay else None)
     ledger=pd.read_csv(ledger_path) if ledger_path else summary.iloc[:0].copy()
