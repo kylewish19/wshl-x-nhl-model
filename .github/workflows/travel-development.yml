@@ -1,0 +1,40 @@
+name: NHL travel development ablation
+on:
+  push:
+    paths:
+      - '.github/workflows/travel-development.yml'
+      - 'scripts/benchmark_travel_development.py'
+      - 'src/wshlx_nhl/travel_development.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Restore verified inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/restore_frozen_inputs.py --key team_goalie --dest archive
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15340085729/zip" > travel.zip
+          echo 'cc5fa5c04eebe973a94a5649c4250860cfbbeff4b7a2c993ffbf6f8461aa12ff  travel.zip' | sha256sum -c -
+          unzip -q travel.zip -d travel
+      - run: python scripts/benchmark_travel_development.py --archive archive --travel travel --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: travel-development-nov29
+          path: output/
+          retention-days: 90
+          if-no-files-found: error
