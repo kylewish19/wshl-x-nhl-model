@@ -1,0 +1,34 @@
+name: Goalie Schedule Integrity Audit
+on:
+  push:
+    paths:
+      - '.github/workflows/goalie-schedule-integrity.yml'
+      - 'scripts/audit_goalie_schedule_integrity.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-resume-refresh-2026-11-24
+          run-id: 45713367700
+          github-token: ${{ github.token }}
+          path: archive
+      - run: python scripts/audit_goalie_schedule_integrity.py --archive archive --out audit_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goalie-schedule-integrity-nov29
+          path: audit_output/
+          retention-days: 90
+          if-no-files-found: error
