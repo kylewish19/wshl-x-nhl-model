@@ -44,7 +44,8 @@ jobs:
           jobs=api(f'runs/{run}/jobs')['jobs']
           j=next(x for x in jobs if x['id']==jid)
           st={x['name']:x['conclusion'] for x in j['steps']}
-          for k in ['Run pytest -q','Restore pinned team and goalie historical inputs','Execute reusable core','Run actions/upload-artifact@v4']:assert st[k]=='success',k
+          for k in ['Run pytest -q','Restore pinned team and goalie historical inputs','Execute reusable core']:assert st[k]=='success',k
+          assert any(x['number']==11 and x['name']=='Run actions/upload-artifact@v4' and x['conclusion']=='success' for x in j['steps'])
           assert st['Verify independent official upload cutoff']=='failure'
           logs=raw(f'jobs/{jid}/logs').decode()
           assert 'gh: Not Found (HTTP 404)' in logs
