@@ -109,7 +109,7 @@ def main():
     if "atg_strict_counts" in m:
         b=pd.read_csv(root/"atg_strict_board.csv")
         counts=m["atg_strict_counts"]
-        if len(b)!=counts["matched"] or int(b.qualifies.sum())!=counts["qualified"]:raise ValueError("Strict ATG count mismatch")
+        if len(b)!=counts["matched"] or int(b.qualifies.sum())!=counts["qualified"] or int(b.fallback_guard_qualifies.sum())!=counts["fallback_guard"]:raise ValueError("Strict ATG count mismatch")
         sd,strict_summary=grade_strict(b,ad)
         extras.append(("atg_strict_graded",sd))
     summary=pd.concat([ts,gs,ats,ss,strict_summary],ignore_index=True)
@@ -122,6 +122,7 @@ def main():
     aggregate=cumulative(ledger)
     if "atg_strict_counts" in m:
         extras.append(("atg_strict_consensus_ledger",ledger[ledger.market.eq("atg_consensus")].copy()))
+        extras.append(("atg_fallback_guard_ledger",ledger[ledger.market.eq("atg_fallback_guard")].copy()))
     out.mkdir(parents=True,exist_ok=True)
     for name,frame in [("totals_graded",td),("goalies_graded",gd),("atg_graded",ad),("summary",summary),("prospective_ledger",ledger),("cumulative",aggregate)]+extras:
         frame.to_csv(out/(name+".csv"),index=False)
