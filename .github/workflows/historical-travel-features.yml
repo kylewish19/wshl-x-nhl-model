@@ -1,0 +1,37 @@
+name: Historical NHL cumulative travel features
+on:
+  push:
+    paths:
+      - '.github/workflows/historical-travel-features.yml'
+      - 'scripts/build_historical_travel_features.py'
+      - 'src/wshlx_nhl/travel_features.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Restore verified inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/restore_frozen_inputs.py --key team_goalie --dest archive
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15339886696/zip" > geo.zip
+          echo 'b349f10b92fe1d29aff2771258a1fe6b20f83996159669203a574c84dd54786d  geo.zip' | sha256sum -c -
+          unzip -q geo.zip -d geo
+      - run: python scripts/build_historical_travel_features.py --geo geo --archive archive --out travel_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-travel-features-nov29
+          path: travel_output/
+          retention-days: 90
+          if-no-files-found: error
