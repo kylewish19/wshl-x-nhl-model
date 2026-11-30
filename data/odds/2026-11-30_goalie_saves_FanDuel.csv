@@ -1,0 +1,10 @@
+date,game,goalie_name,team,opponent,is_home,line,over_odds,under_odds
+2026-11-30,OTT@NSH,Linus Ullmark,OTT,NSH,0,22.5,-125,-106
+2026-11-30,OTT@NSH,Juuse Saros,NSH,OTT,1,23.5,-119,-112
+2026-11-30,CAR@NYR,Brandon Bussi,CAR,NYR,0,21.5,-102,-130
+2026-11-30,CAR@NYR,Joonas Korpisalo,NYR,CAR,1,26.5,-125,-106
+2026-11-30,CBJ@PIT,Sergei Murashov,PIT,CBJ,1,22.5,-122,-108
+2026-11-30,CBJ@PIT,Cam Talbot,CBJ,PIT,0,24.5,-114,-114
+2026-11-30,PHI@TOR,Anthony Stolarz,TOR,PHI,1,22.5,-130,-102
+2026-11-30,CHI@WPG,Stuart Skinner,WPG,CHI,1,19.5,-120,-110
+2026-11-30,MTL@UTA,Jacob Fowler,MTL,UTA,0,25.5,-104,-125
