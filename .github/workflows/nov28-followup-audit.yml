@@ -1,0 +1,46 @@
+name: November 28 followup diagnostic
+on:
+  push:
+    paths:
+      - '.github/workflows/nov28-followup-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Verify and download frozen artifact bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p audit_inputs
+          python - <<'PY'
+          import json,subprocess,hashlib,os,zipfile,io
+          from pathlib import Path
+          for aid,run,name,dest in [(15073700466,45723015990,'nhl-core-slate-2026-11-25','core25'),(15122245729,45828937854,'nov25-frozen-grading','grade25'),(15268253295,46158907536,'nhl-core-slate-2026-11-28','core28'),(15336766943,46328115667,'nhl-postgame-live-2026-11-28','grade28')]:
+              prefix='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
+              a=json.loads(subprocess.check_output(['gh','api',prefix+'artifacts/'+str(aid)]))
+              r=json.loads(subprocess.check_output(['gh','api',prefix+'runs/'+str(run)]))
+              assert a['workflow_run']['id']==run and a['name']==name and not a['expired'] and r['conclusion']=='success' and r['head_branch']=='main'
+              data=subprocess.check_output(['gh','api',prefix+'artifacts/'+str(aid)+'/zip'])
+              assert 'sha256:'+hashlib.sha256(data).hexdigest()==a['digest']
+              if dest.startswith('core'):
+                  assert a['created_at']<('2026-11-26T00:00:00Z' if dest=='core25' else '2026-11-28T21:00:00Z')
+              zipfile.ZipFile(io.BytesIO(data)).extractall(Path('audit_inputs')/dest)
+              print('VERIFIED',aid,dest)
+          PY
+      - run: python scripts/audit_nov28_followup.py --root audit_inputs --out audit_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nov28-followup-audit
+          path: audit_output/
+          retention-days: 90
+          if-no-files-found: error
