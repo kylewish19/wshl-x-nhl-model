@@ -124,6 +124,13 @@ jobs:
           assert created<=uploaded<first, "LATE_LOCK; never count this artifact as clean"
           print("CLEAN OFFICIAL UPLOAD",a["id"],a["created_at"])
           PY
+      - name: Preserve exact daily core state privately
+        if: steps.request.outputs.mode == 'live'
+        continue-on-error: true
+        env:
+          TARGET: ${{ steps.request.outputs.date }}
+          NHL_PRIVATE_ARCHIVE_WRITE_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_WRITE_TOKEN }}
+        run: python scripts/archive_daily_state.py --date "$TARGET" --core core_output
       - uses: actions/upload-artifact@v4
         if: steps.request.outputs.mode == 'replay'
         with:
