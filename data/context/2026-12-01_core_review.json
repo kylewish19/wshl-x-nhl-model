@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-01",
+  "reviewed": true,
+  "source_note": "FanDuel screenshots exclusively for prices. All nine matchups and scheduled starts checked https://www.nhl-schedules.com/season/2026-2027/12/01/ (first 19:00 ET). Daily Faceoff https://www.dailyfaceoff.com/starting-goalies/2026-12-01 and https://fantasyteamadvice.com/nhl/starting-lineups reviewed: submitted goalies align with confirmed/likely names; Florida Markstrom expected, no supplied price. Hellebuyck, Ellis, Daccord and Kuemper likely rather than confirmed on DFO. NHL official Dec1 Vancouver-Washington and Colorado-Boston previews and status report reviewed: https://www.nhl.com/news/vancouver-canucks-washington-capitals-game-preview-december-1-2026 ; https://www.nhl.com/news/colorado-avalanche-boston-bruins-game-preview-december-1-2026 ; https://www.nhl.com/news/nhl-status-report-news-and-notes-december-1-2026 . Defenseman Elias Pettersson game-time decision (not injured forward of same name), retain as projected and apply DNP settlement. No confirmed listed scratch established in reviewed sources; final scratches/PP roles not exhaustively verified across all nine teams pairs. Missing Florida goalie price excluded, no outside prices. Neutral team context adjustments; no untested injury/fatigue coefficients. All final games through Nov30 refreshed by runner; no Dec1 outcomes allowed.",
+  "scratches": [],
+  "corrections": [
+    {
+      "game": "VAN@WSH",
+      "player_name": "Elias Nils Pettersson #25",
+      "snapshot_name": "Elias Pettersson",
+      "position": "D"
+    },
+    {
+      "game": "CGY@DET",
+      "player_name": "Matt Coronato",
+      "snapshot_name": "Matthew Coronato"
+    },
+    {
+      "game": "CGY@DET",
+      "player_name": "Jake Middleton",
+      "snapshot_name": "Jacob Middleton"
+    }
+  ]
+}
