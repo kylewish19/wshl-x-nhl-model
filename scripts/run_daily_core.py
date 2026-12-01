@@ -225,6 +225,11 @@ def main():
     cutoff()
     report=parity(out,a.replay_core,date) if replay else None
     manifest={"date":date,"version":"v0.2.0","status":"RETROSPECTIVE_SMOKE_ONLY" if replay else "PREGAME_PENDING_ARTIFACT_VERIFICATION","created_utc":pd.Timestamp.now(tz="UTC").isoformat(),"first_puck_utc":str(first) if first is not None else None,"history_cutoff":hmeta["last_date"],"history":hmeta,"source_run":45713367700,"input_hashes":pre["input_hashes"],"hashes":{p.name:digest(p) for p in out.glob(date+"_*.csv")},"research_error":research_error,"replay_parity":report}
+    if not replay:
+        from archive_daily_state import inventory
+        state=inventory(work,paths,date,hmeta,research_error)
+        op("state_manifest.json").write_text(json.dumps(state,indent=2,sort_keys=True)+"\n")
+        manifest["state_manifest_sha256"]=digest(op("state_manifest.json"))
     op("lock_manifest.json").write_text(json.dumps(manifest,indent=2))
     for kind in ("top10","playable","playable_shadow_v0.3"):
         print("=== "+kind.upper()+" ===");print(op(kind+".csv").read_text(),end="")
