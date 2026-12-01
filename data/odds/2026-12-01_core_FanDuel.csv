@@ -1,0 +1,55 @@
+date,game,market,selection,line,odds_american
+2026-12-01,FLA@NYI,spread,Florida Panthers,-1.5,186
+2026-12-01,FLA@NYI,spread,New York Islanders,1.5,-235
+2026-12-01,FLA@NYI,moneyline,Florida Panthers,,-134
+2026-12-01,FLA@NYI,moneyline,New York Islanders,,112
+2026-12-01,FLA@NYI,total,Over,5.5,-118
+2026-12-01,FLA@NYI,total,Under,5.5,-104
+2026-12-01,CGY@DET,spread,Calgary Flames,1.5,-210
+2026-12-01,CGY@DET,spread,Detroit Red Wings,-1.5,168
+2026-12-01,CGY@DET,moneyline,Calgary Flames,,120
+2026-12-01,CGY@DET,moneyline,Detroit Red Wings,,-144
+2026-12-01,CGY@DET,total,Over,5.5,-120
+2026-12-01,CGY@DET,total,Under,5.5,-102
+2026-12-01,VAN@WSH,spread,Vancouver Canucks,1.5,124
+2026-12-01,VAN@WSH,spread,Washington Capitals,-1.5,-152
+2026-12-01,VAN@WSH,moneyline,Vancouver Canucks,,290
+2026-12-01,VAN@WSH,moneyline,Washington Capitals,,-375
+2026-12-01,VAN@WSH,total,Over,6.5,-144
+2026-12-01,VAN@WSH,total,Under,6.5,118
+2026-12-01,SJS@NJD,spread,San Jose Sharks,1.5,-106
+2026-12-01,SJS@NJD,spread,New Jersey Devils,-1.5,-114
+2026-12-01,SJS@NJD,moneyline,San Jose Sharks,,225
+2026-12-01,SJS@NJD,moneyline,New Jersey Devils,,-280
+2026-12-01,SJS@NJD,total,Over,6.5,-110
+2026-12-01,SJS@NJD,total,Under,6.5,-110
+2026-12-01,BUF@EDM,spread,Buffalo Sabres,1.5,-220
+2026-12-01,BUF@EDM,spread,Edmonton Oilers,-1.5,176
+2026-12-01,BUF@EDM,moneyline,Buffalo Sabres,,118
+2026-12-01,BUF@EDM,moneyline,Edmonton Oilers,,-142
+2026-12-01,BUF@EDM,total,Over,6.5,-104
+2026-12-01,BUF@EDM,total,Under,6.5,-118
+2026-12-01,COL@BOS,spread,Colorado Avalanche,-1.5,205
+2026-12-01,COL@BOS,spread,Boston Bruins,1.5,-260
+2026-12-01,COL@BOS,moneyline,Colorado Avalanche,,-120
+2026-12-01,COL@BOS,moneyline,Boston Bruins,,100
+2026-12-01,COL@BOS,total,Over,5.5,-130
+2026-12-01,COL@BOS,total,Under,5.5,106
+2026-12-01,DAL@SEA,spread,Dallas Stars,-1.5,134
+2026-12-01,DAL@SEA,spread,Seattle Kraken,1.5,-164
+2026-12-01,DAL@SEA,moneyline,Dallas Stars,,-194
+2026-12-01,DAL@SEA,moneyline,Seattle Kraken,,160
+2026-12-01,DAL@SEA,total,Over,5.5,-130
+2026-12-01,DAL@SEA,total,Under,5.5,106
+2026-12-01,MIN@ANA,spread,Minnesota Wild,-1.5,148
+2026-12-01,MIN@ANA,spread,Anaheim Ducks,1.5,-188
+2026-12-01,MIN@ANA,moneyline,Minnesota Wild,,-164
+2026-12-01,MIN@ANA,moneyline,Anaheim Ducks,,136
+2026-12-01,MIN@ANA,total,Over,6.5,-104
+2026-12-01,MIN@ANA,total,Under,6.5,-118
+2026-12-01,VGK@LAK,spread,Vegas Golden Knights,-1.5,190
+2026-12-01,VGK@LAK,spread,Los Angeles Kings,1.5,-240
+2026-12-01,VGK@LAK,moneyline,Vegas Golden Knights,,-126
+2026-12-01,VGK@LAK,moneyline,Los Angeles Kings,,105
+2026-12-01,VGK@LAK,total,Over,6.5,114
+2026-12-01,VGK@LAK,total,Under,6.5,-140
