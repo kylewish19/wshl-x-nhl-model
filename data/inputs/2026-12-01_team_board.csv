@@ -1,0 +1,10 @@
+date,game,away,home,away_spread,home_spread,total_line,away_context_adjustment,home_context_adjustment
+2026-12-01,FLA@NYI,FLA,NYI,-1.5,1.5,5.5,0,0
+2026-12-01,CGY@DET,CGY,DET,1.5,-1.5,5.5,0,0
+2026-12-01,VAN@WSH,VAN,WSH,1.5,-1.5,6.5,0,0
+2026-12-01,SJS@NJD,SJS,NJD,1.5,-1.5,6.5,0,0
+2026-12-01,BUF@EDM,BUF,EDM,1.5,-1.5,6.5,0,0
+2026-12-01,COL@BOS,COL,BOS,-1.5,1.5,5.5,0,0
+2026-12-01,DAL@SEA,DAL,SEA,-1.5,1.5,5.5,0,0
+2026-12-01,MIN@ANA,MIN,ANA,-1.5,1.5,6.5,0,0
+2026-12-01,VGK@LAK,VGK,LAK,-1.5,1.5,6.5,0,0
