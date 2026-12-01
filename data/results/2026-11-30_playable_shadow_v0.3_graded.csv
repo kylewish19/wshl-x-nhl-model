@@ -1,0 +1,4 @@
+date,game,market,selection,line,odds_american,model_probability,calibrated_probability,result,profit_units,actual,notes
+2026-11-30,CHI@WPG,spread,Chicago Blackhawks,1.5,-112,0.65525,0.621190216292161,WIN,0.8928571428571429,CHI 3-2 WPG,
+2026-11-30,CAR@NYR,total,Under,6.5,-138,0.6193,0.6193,WIN,0.7246376811594203,CAR 5-0 NYR,
+2026-11-30,OTT@NSH,total,Over,5.5,-124,0.5895,0.5895,LOSS,-1.0,OTT 3-2 NSH,

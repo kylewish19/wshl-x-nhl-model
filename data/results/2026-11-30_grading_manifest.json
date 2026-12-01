@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-30",
+  "status": "PENDING_LEDGER_REVIEW",
+  "source_core_run": 46474025618,
+  "source_core_artifact": 15403918053,
+  "core_lock_hash": "42682b79a5cfda14a0aca18e203afbe1ef29cf462437ee184f9d8098f3b8eb8b",
+  "games": 6,
+  "official": {
+    "top10": {
+      "wins": 8,
+      "losses": 2,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0.8,
+      "expected_wins": 6.632078550353487,
+      "brier": 0.17881935174826605,
+      "profit_units": 2.553864734299517,
+      "roi": 0.2553864734299517
+    },
+    "playable": {
+      "wins": 5,
+      "losses": 8,
+      "voids": 1,
+      "pushes": 0,
+      "hit_rate": 0.38461538461538464,
+      "expected_wins": 6.50660628323792,
+      "brier": 0.2517044855575344,
+      "profit_units": -0.38250517598343636,
+      "roi": -0.02942347507564895
+    },
+    "playable_shadow_v0.3": {
+      "wins": 2,
+      "losses": 1,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0.6666666666666666,
+      "expected_wins": 1.829990216292161,
+      "brier": 0.21197986407759328,
+      "profit_units": 0.6174948240165632,
+      "roi": 0.20583160800552106
+    }
+  },
+  "blend_top10": {
+    "wins": 3,
+    "losses": 6,
+    "voids": 1,
+    "pushes": 0,
+    "hit_rate": 0.3333333333333333,
+    "expected_wins": 3.493068757152248,
+    "brier": 0.23728825655280175,
+    "profit_units": -0.7,
+    "roi": -0.07777777777777778
+  },
+  "atg_consensus": {
+    "wins": 0,
+    "losses": 0,
+    "voids": 0,
+    "pushes": 0,
+    "hit_rate": null,
+    "expected_wins": 0.0,
+    "brier": null,
+    "profit_units": 0.0,
+    "roi": null
+  },
+  "research_status": "PROPOSED_LEDGER_REVIEW",
+  "research_source": {
+    "run_id": 46476361318,
+    "artifact_id": 15405726240,
+    "lock_hash": "7d236129e6380515fcaed7587ef07b3a672e7965817705c40993291661dbb2bc"
+  },
+  "canonical_records_changed": false,
+  "prior_ledger_hashes": {
+    "data/results/season_summary.csv": "c07e03ce5f4d6544c183057a9c8f83a28bca9b7e0a184d0a5b95f431e3cd2852",
+    "data/results/prospective_shadow_ledger.csv": "84c8d12408e081c00af667b84a7f8d340c33e4615014bfc5aed0d52b314a977c",
+    "data/results/goalie_consensus_ledger.csv": "db374932bb8daa81633055644a8c019a06cb4f6edddcf28c8153b6dd9d6cd673",
+    "data/results/atg_basis_ledger.csv": "0f4e115ce50bf86cb3342648c461269b5448dbc64d78636b511d3b63a79c0f85",
+    "data/results/2026-11-29_moneyline_calibration_game_cohort.csv": "b37e21d03a630e12ce8a53df8db9b0cde1cd4f4a7d34ea320b9d57f865a7ff06"
+  },
+  "prior_season_sha256": "c07e03ce5f4d6544c183057a9c8f83a28bca9b7e0a184d0a5b95f431e3cd2852",
+  "outcome_hashes": {
+    "skaters.parquet": "0187696df8a08e410ca6633ea3b58ec9414637264f0835ecfe90012a572b7c02",
+    "teams.parquet": "57304f93a1b3e3636e5128267d1fc4f4fa85c612eba33ee60d82fe12a9c8db4e",
+    "goalies.parquet": "fbe6a1668cb2fbe2d172d7aefdcaa96724534a67dec586dfa6f36a62abab2b04"
+  },
+  "output_hashes": {
+    "official/proposed_moneyline_prospective_game_cohort.csv": "e7cc5d079f57f9cf618c2158c92069aa9e1d977d30bac1295ff99f4be376a906",
+    "official/atg_consensus_graded.csv": "a50f477fe386f8cf68176ae114eb736dc53c48a1c58a263a53cd10e3ba3d5a3a",
+    "official/proposed_season_summary.csv": "21802d19846642ee776f60e43383396e9c4e358318d813a3d82042fa96561323",
+    "official/atg_blend_top10_graded.csv": "5ab199924cfa5ba224db33243bc93753fe4ff527cd9b19d07630b0e3f1e56bcd",
+    "official/final_scores.csv": "fc6e4cf6fc10b041f8cadd2ebe79a0915598ab57bd64bdbab1bc43c199fdec3f",
+    "official/2026-11-30_playable_graded.csv": "53698148e3956668a766613be0e2cfa7649226a49e75743a01b8200bf93dfe9c",
+    "official/2026-11-30_top10_graded.csv": "7e8130340494c65014b27ebc6241c739637ed570faaf86adf2cb13d49d5db180",
+    "official/moneyline_game_cohort.csv": "e7cc5d079f57f9cf618c2158c92069aa9e1d977d30bac1295ff99f4be376a906",
+    "official/2026-11-30_playable_shadow_v0.3_graded.csv": "e008a6a72aca75133ef259aafaae7da69e24ff9d0c84b07ad5f8e7e30abeae16",
+    "research/atg_graded.csv": "b9487841fef2093b984454a35e926d28b6cb8f7f88b08f818612dea7fc487d77",
+    "research/moneyline_graded.csv": "245442318cf8c56f1110e0c6463996d211a6271aac970bc47a0f45afc8d95483",
+    "research/atg_strict_consensus_ledger.csv": "9399c3a24de2dabe93a6a37e4af3cea170dd67f7ece56884ed3e5b5e0bf6e100",
+    "research/totals_graded.csv": "a5d16bce9e6efc97da8aef621afca4a9f572fb310120fa8355b1fd7c5496baac",
+    "research/goalies_graded.csv": "9a962b4a80ab9c83e308528fbf646d620a4c14a16802db0522e2135855122b0f",
+    "research/cumulative.csv": "f238f862ff7950c9e687e7797e9b70a7246b9ea02c8626624efdfa91bfe0962e",
+    "research/spreads_graded.csv": "dca9c65369fbc917ac8affd6682f34d8b338519b98e56d22039a92bc1f9aba6f",
+    "research/goalie_consensus_ledger.csv": "3e2ea41121fccf68ee5310672717ef28f6522ee1c59b94b420c6baff8613a8ba",
+    "research/goalie_consensus_graded.csv": "532cb3b93958f27f4931a18eb4a5c7426c9366db6ae55b64b08ed78e8adf782d",
+    "research/atg_fallback_guard_ledger.csv": "1deb79ec3b6f375b936785c32578bac748b49635132778ae117a89dc86187ffb",
+    "research/atg_basis_summary.csv": "05b0fc512127a9f7f6fe3e9a68c4aaef726bd5800ad287017f99fbd51bfcef55",
+    "research/goalie_consensus_summary.csv": "e133eb193a7119945f09448650b78e975d7c8f3eac579335d6da589ead0c23a7",
+    "research/atg_basis_ledger.csv": "b96a2a7953582fe8d2df304c980744a8e91da07a6e24796d0b7334b3851e0cee",
+    "research/goalie_workload_graded.csv": "4a0331ee285c95ce08da50bb2d5606e22ec176bedfc02b711215dc0438f39739",
+    "research/atg_basis_cumulative.csv": "c77dd4c65da5f07de037af92541f28d9daf6f0529bd8c9f349e32c217925f515",
+    "research/manifest.json": "11feb1276bd86f0270083a994343638105f2b977ce9f9128fa5b4f6bf0a80da3",
+    "research/prospective_ledger.csv": "3db915359c08ef9db8ddf3760bb93b196bd245e2394a4811d53dc2f5c6aad5ca",
+    "research/atg_strict_graded.csv": "4ed9315e7ad446c32a937df15f48c59a89f681f8d307dfd99a01df84902a8cce",
+    "research/atg_basis_graded.csv": "01ec1ee5c9d7b36d7d090957a98a8c8760082fb4b6f50fe483fb4a9cc664fdde",
+    "research/summary.csv": "2528a5c96aeb57e43abe42415b38783fba0ac4d2a5eed3fb4e0b3fd02d0d7694"
+  }
+}

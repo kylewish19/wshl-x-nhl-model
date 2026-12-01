@@ -1,0 +1,40 @@
+[
+  {
+    "date": "2026-11-29",
+    "games": 2,
+    "team_rows": 4,
+    "goalie_starts": 4,
+    "skater_rows": 72,
+    "game_ids": [
+      2026020428,
+      2026020429
+    ],
+    "sha256": {
+      "team_games.parquet": "70941f75968bcc13e1bd7ff8f2c7cb6c8d97778c00a10e509b2dce8fbf1d7cdc",
+      "goalie_starts.parquet": "6451ca17b3a3913cf3b155cb4aaf9c4919ec61362b690dc410f7f193b6db9b80",
+      "skater_games.parquet": "5399cbed3d97195e094509abc03cb914228ac30ee5eec4359bc15efb759f5682"
+    },
+    "cohort": "HISTORY_ONLY_NO_RETROACTIVE_PICKS"
+  },
+  {
+    "date": "2026-11-30",
+    "games": 6,
+    "team_rows": 12,
+    "goalie_starts": 12,
+    "skater_rows": 216,
+    "game_ids": [
+      2026020430,
+      2026020431,
+      2026020432,
+      2026020433,
+      2026020434,
+      2026020435
+    ],
+    "sha256": {
+      "team_games.parquet": "57304f93a1b3e3636e5128267d1fc4f4fa85c612eba33ee60d82fe12a9c8db4e",
+      "goalie_starts.parquet": "fbe6a1668cb2fbe2d172d7aefdcaa96724534a67dec586dfa6f36a62abab2b04",
+      "skater_games.parquet": "0187696df8a08e410ca6633ea3b58ec9414637264f0835ecfe90012a572b7c02"
+    },
+    "cohort": "POSTGAME_HISTORY"
+  }
+]
