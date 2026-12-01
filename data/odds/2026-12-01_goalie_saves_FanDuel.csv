@@ -1,0 +1,18 @@
+date,game,goalie_name,team,opponent,is_home,line,over_odds,under_odds
+2026-12-01,FLA@NYI,Ilya Sorokin,NYI,FLA,1,24.5,-112,-118
+2026-12-01,CGY@DET,Daniil Tarasov,DET,CGY,1,23.5,-112,-118
+2026-12-01,CGY@DET,Devin Cooley,CGY,DET,0,24.5,-132,100
+2026-12-01,VAN@WSH,Kevin Lankinen,VAN,WSH,0,25.5,-118,-112
+2026-12-01,VAN@WSH,Logan Thompson,WSH,VAN,1,20.5,-114,-114
+2026-12-01,SJS@NJD,Yaroslav Askarov,SJS,NJD,0,28.5,-108,-122
+2026-12-01,SJS@NJD,Connor Hellebuyck,NJD,SJS,1,22.5,102,-136
+2026-12-01,BUF@EDM,Devon Levi,EDM,BUF,1,21.5,-130,-102
+2026-12-01,BUF@EDM,Colten Ellis,BUF,EDM,0,23.5,-102,-130
+2026-12-01,COL@BOS,Jeremy Swayman,BOS,COL,1,25.5,-112,-118
+2026-12-01,COL@BOS,Mackenzie Blackwood,COL,BOS,0,22.5,-128,-104
+2026-12-01,DAL@SEA,Jake Oettinger,DAL,SEA,0,21.5,-125,-106
+2026-12-01,DAL@SEA,Joey Daccord,SEA,DAL,1,22.5,-108,-122
+2026-12-01,MIN@ANA,Laurent Brossoit,ANA,MIN,1,23.5,-114,-114
+2026-12-01,MIN@ANA,Jesper Wallstedt,MIN,ANA,0,24.5,-128,-104
+2026-12-01,VGK@LAK,Carter Hart,VGK,LAK,0,23.5,-110,-120
+2026-12-01,VGK@LAK,Darcy Kuemper,LAK,VGK,1,23.5,-130,-102
