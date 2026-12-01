@@ -1,0 +1,130 @@
+name: Nov30 verified recovery grading and Sunday data
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-11-30-recovery-grade.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-nov30-recovery-grade
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Verify only the two independently recovered immutable artifacts
+        run: |
+          python - <<'PY'
+          import json,sys,subprocess
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from restore_frozen_inputs import restore_bytes
+          from grade_daily_core import verify_core,digest
+          from grade_daily_shadow import verify
+          repo='kylewish19/wshl-x-nhl-model'
+          q=json.loads(Path('data/model_runs/2026-11-30_recovery_summary.json').read_text())
+          date='2026-11-30'
+          assert q['date']==date and not q['original_predictions_regenerated'] and not q['canonical_records_changed']
+          def raw(p):return subprocess.check_output(['gh','api',f'repos/{repo}/actions/{p}'])
+          def api(p):return json.loads(raw(p))
+          for kind,run,aid,sha,conclusion,path,zipdigest,size in [
+              ('core',46474025618,15403918053,'d61b96d101e8b9be07989e75e850e83fc4e444af','failure','.github/workflows/core-slate.yml','sha256:86ee35ab0bdba0276a3ba5f2e3aa86ffc2cc9cf7c57f71aa391029c907076288',45700),
+              ('research',46476361318,15405726240,'4e13b2e4139296e77c6efaa114245eb2faa57293','success','.github/workflows/2026-11-30-frozen-recovery.yml','sha256:a51b9718e27720677df88f4b9f5c52a3b984b453166e33f6e7eb2e694d8476e9',82608)]:
+              r=api(f'runs/{run}')
+              assert r['id']==run and r['conclusion']==conclusion and r['head_branch']=='main' and r['head_sha']==sha and r['path']==path
+              expected=q[kind+'_artifact']
+              a=[x for x in api(f'runs/{run}/artifacts')['artifacts'] if x['name']==expected['name']]
+              assert len(a)==1
+              a=a[0]
+              assert a['id']==aid and a['workflow_run']['id']==run and a['digest']==zipdigest and not a['expired'] and a['created_at']==expected['created_at']
+              restore_bytes(raw(f'artifacts/{aid}/zip'),dict(key=kind,size_bytes=size,zip_digest=zipdigest,members={}),Path(kind))
+              Path(kind+'_meta.json').write_text(json.dumps(a))
+          proof=json.loads(Path('research/recovery_proof.json').read_text())
+          assert proof==q['core_recovery_proof'] and not proof['original_predictions_regenerated']
+          assert proof['source_run']==46474025618 and proof['source_artifact']==15403918053 and proof['failure']=='HTTP 404 on final metadata check'
+          jobs=api('runs/46474025618/jobs')['jobs']
+          j=next(x for x in jobs if x['id']==142043226654)
+          for n in ('Run pytest -q','Restore pinned team and goalie historical inputs','Execute reusable core'):
+              assert any(s['name']==n and s['conclusion']=='success' for s in j['steps'])
+          assert any(s['number']==11 and s['name']=='Run actions/upload-artifact@v4' and s['conclusion']=='success' for s in j['steps'])
+          assert any(s['name']=='Verify independent official upload cutoff' and s['conclusion']=='failure' for s in j['steps'])
+          logs=subprocess.check_output(['gh','api','--allow-escape-sequences',f'repos/{repo}/actions/jobs/142043226654/logs'])
+          assert b'gh: Not Found (HTTP 404)' in logs
+          m=verify_core(Path('core'),date,json.loads(Path('core_meta.json').read_text()))
+          assert m['hashes']==proof['verified_csvs'] and m['input_hashes']==proof['verified_inputs']
+          assert digest(next(Path('core').rglob(date+'_lock_manifest.json')))==proof['manifest_sha256']
+          r,_,_=verify(Path('research/research'),json.loads(Path('research_meta.json').read_text()),False)
+          assert r==q['research_manifest']
+          print('Verified exact original artifact bytes, recovery proof and pregame timing; no new predictions')
+          PY
+      - name: Grade frozen November 30 predictions only
+        run: python scripts/grade_daily_core.py --date 2026-11-30 --core-dir core --core-metadata core_meta.json --research-dir research/research --research-metadata research_meta.json --out grading
+      - name: Print compact grading rows and proposed ledger additions
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          for p in sorted(Path('grading/official').glob('*.csv')):
+              d=pd.read_csv(p)
+              if p.name.startswith('proposed_') and 'date' in d:d=d[d.date.isin(['2026-11-30','CUMULATIVE'])]
+              print('=== FILE '+str(p.relative_to('grading'))+' ===')
+              print(d.to_csv(index=False))
+          for p in sorted(Path('grading/research').glob('*.csv')):
+              d=pd.read_csv(p)
+              if 'ledger' in p.name and 'date' in d:d=d[d.date.eq('2026-11-30')]
+              elif p.name=='atg_graded.csv':continue
+              elif p.name in ('atg_basis_graded.csv','atg_strict_graded.csv'):continue
+              print('=== FILE '+str(p.relative_to('grading'))+' ===')
+              print(d.to_csv(index=False))
+          print('=== END FILES ===')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nov30-verified-postgame-grade
+          path: |
+            grading/official/
+            grading/research/
+            grading/manifest.json
+          retention-days: 90
+      - name: Recover all Sunday and Monday team, starter and skater history
+        run: |
+          python - <<'PY'
+          import sys,json
+          from pathlib import Path
+          import pandas as pd
+          sys.path.insert(0,'scripts')
+          from grade_daily_core import fetch_outcomes,digest
+          from grade_daily_shadow import outcomes
+          from run_atg_pregame import schedule
+          out=Path('backfill');out.mkdir()
+          summary=[]
+          for date in ['2026-11-29','2026-11-30']:
+              slate=schedule(date)
+              games={g['awayTeam']['abbrev']+'@'+g['homeTeam']['abbrev'] for g in slate if g.get('gameScheduleState')!='PPD'}
+              assert games and len(games)==len(slate)
+              t,g,s=fetch_outcomes(date,games)
+              f,_,_=outcomes(t,g,s,date,games)
+              dd=out/date;dd.mkdir()
+              for n,d in [('team_games',t),('goalie_starts',g),('skater_games',s)]:d.to_parquet(dd/(n+'.parquet'),index=False)
+              row=dict(date=date,games=len(f),team_rows=len(t),goalie_starts=len(g),skater_rows=len(s),game_ids=sorted(f.game_id.astype(int).tolist()),sha256={p.name:digest(p) for p in dd.iterdir()},cohort='HISTORY_ONLY_NO_RETROACTIVE_PICKS' if date.endswith('29') else 'POSTGAME_HISTORY')
+              summary.append(row)
+              print('=== HISTORICAL FINALS '+date+' ===');print(f.to_csv(index=False))
+          (out/'manifest.json').write_text(json.dumps(summary,indent=2))
+          print('=== BACKFILL MANIFEST ===');print(json.dumps(summary,indent=2));print('=== END BACKFILL ===')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nov29-nov30-history-coverage
+          path: backfill/manifest.json
+          retention-days: 90
