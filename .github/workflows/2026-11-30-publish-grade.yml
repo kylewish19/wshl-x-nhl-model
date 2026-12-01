@@ -1,0 +1,88 @@
+name: Publish reviewed Nov30 grading
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-11-30-publish-grade.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nhl-postgame-ledger-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Authenticate grading ZIP and every output; preserve all previous rows
+        run: |
+          python - <<'PY'
+          import json,subprocess,sys,csv,io,hashlib
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from restore_frozen_inputs import restore_bytes
+          root=Path('data/results')
+          repo='kylewish19/wshl-x-nhl-model'
+          run=46736507768; aid=15534148862
+          def raw(p):return subprocess.check_output(['gh','api',f'repos/{repo}/actions/{p}'])
+          r=json.loads(raw(f'runs/{run}'))
+          assert r['conclusion']=='success' and r['head_branch']=='main' and r['head_sha']=='e9b9fd91d433f0e73dca2c8fc0e7c669823505ae' and r['path']=='.github/workflows/2026-11-30-recovery-grade.yml'
+          aa=[a for a in json.loads(raw(f'runs/{run}/artifacts'))['artifacts'] if a['name']=='nov30-verified-postgame-grade']
+          assert len(aa)==1
+          a=aa[0];z='sha256:97bda51dc69d80312ef14e855094a0a941bf247b51704366e9800a48d853c32b'
+          assert a['id']==aid and a['digest']==z and not a['expired'] and a['workflow_run']['id']==run
+          restore_bytes(raw(f'artifacts/{aid}/zip'),dict(key='reviewed_grade',size_bytes=109580,zip_digest=z,members={}),Path('grade'))
+          m=json.loads(Path('grade/manifest.json').read_text())
+          assert m['date']=='2026-11-30' and m['status']=='PENDING_LEDGER_REVIEW' and not m['canonical_records_changed']
+          assert m['source_core_run']==46474025618 and m['source_core_artifact']==15403918053 and m['research_source']['artifact_id']==15405726240
+          assert m['official']['top10']['wins']==8 and m['official']['top10']['losses']==2 and m['official']['playable']['wins']==5 and m['official']['playable']['losses']==8 and m['official']['playable']['voids']==1 and m['official']['playable_shadow_v0.3']['wins']==2
+          digest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          for n,h in m['output_hashes'].items():assert digest(Path('grade')/n)==h,n
+          for n,h in m['prior_ledger_hashes'].items():assert digest(n)==h,'Prior ledger changed: '+n
+          def read(p):
+              with Path(p).open(newline='') as f:return list(csv.DictReader(f))
+          def equal(a,b):
+              if a==b:return True
+              try:return abs(float(a)-float(b))<=1e-12*max(1,abs(float(a)))
+              except (TypeError,ValueError):return False
+          mapping={'official/proposed_season_summary.csv':'season_summary.csv','research/prospective_ledger.csv':'prospective_shadow_ledger.csv','research/goalie_consensus_ledger.csv':'goalie_consensus_ledger.csv','research/atg_basis_ledger.csv':'atg_basis_ledger.csv','official/proposed_moneyline_prospective_game_cohort.csv':'moneyline_prospective_game_cohort.csv'}
+          for src,dst in mapping.items():
+              p=root/dst; new=read(Path('grade')/src)
+              if p.exists():
+                  old=[r for r in read(p) if r.get('date')!='CUMULATIVE']
+                  rest=[r for r in new if r.get('date') not in ('CUMULATIVE','2026-11-30')]
+                  assert len(old)==len(rest) and all(set(x)<=set(y) and all(equal(v,y[k]) for k,v in x.items()) for x,y in zip(old,rest)),dst
+                  assert not any(r.get('date')=='2026-11-30' for r in old),dst
+              else:assert dst=='moneyline_prospective_game_cohort.csv' and len(new)==6
+          # All exact artifact output bytes have been verified. Do not regenerate any pick or ledger.
+          for src,dst in mapping.items():(root/dst).write_bytes((Path('grade')/src).read_bytes())
+          daily={'official/2026-11-30_top10_graded.csv':'2026-11-30_top10_graded.csv','official/2026-11-30_playable_graded.csv':'2026-11-30_playable_graded.csv','official/2026-11-30_playable_shadow_v0.3_graded.csv':'2026-11-30_playable_shadow_v0.3_graded.csv','official/atg_blend_top10_graded.csv':'2026-11-30_atg_blend_top10_graded.csv','official/atg_consensus_graded.csv':'2026-11-30_atg_consensus_graded.csv','official/final_scores.csv':'2026-11-30_final_scores.csv','official/moneyline_game_cohort.csv':'2026-11-30_moneyline_game_cohort.csv','research/summary.csv':'2026-11-30_research_summary.csv','research/goalie_consensus_summary.csv':'2026-11-30_research_goalie_consensus_summary.csv','research/goalie_consensus_graded.csv':'2026-11-30_research_goalie_consensus_graded.csv','research/atg_basis_summary.csv':'2026-11-30_research_atg_basis_summary.csv','research/goalies_graded.csv':'2026-11-30_research_goalies_graded.csv','research/goalie_workload_graded.csv':'2026-11-30_research_goalie_workload_graded.csv','research/totals_graded.csv':'2026-11-30_research_totals_graded.csv','research/spreads_graded.csv':'2026-11-30_research_spreads_graded.csv','research/moneyline_graded.csv':'2026-11-30_research_moneyline_graded.csv','research/atg_graded.csv':'2026-11-30_research_atg_graded.csv','research/atg_strict_graded.csv':'2026-11-30_research_atg_strict_graded.csv','manifest.json':'2026-11-30_grading_manifest.json'}
+          for src,dst in daily.items():
+              p=root/dst
+              assert not p.exists(),dst
+              p.write_bytes((Path('grade')/src).read_bytes())
+          # Coverage-only artifact, not an archive of raw stats.
+          a2=[a for a in json.loads(raw(f'runs/{run}/artifacts'))['artifacts'] if a['name']=='nov29-nov30-history-coverage']
+          assert len(a2)==1 and a2[0]['id']==15533894782 and a2[0]['digest']=='sha256:314143efa427c023b78276260bb8c34312a35c9b284b846ead13ec76952ed738'
+          restore_bytes(raw('artifacts/15533894782/zip'),dict(key='coverage',size_bytes=640,zip_digest=a2[0]['digest'],members={}),Path('coverage'))
+          p=root/'2026-11-29_30_history_coverage.json';assert not p.exists()
+          p.write_bytes(Path('coverage/manifest.json').read_bytes())
+          handoff=Path('HANDOFF_CURRENT_STATE.md')
+          handoff.write_text(handoff.read_text()+'''\n\n## 2026-12-01 — November 30 grading and Sunday recovery\n- Verified grading run 46736507768, artifact 15534148862, original core and research ZIP digests and all grading output hashes checked. Prior canonical ledgers verified before publication; no model changes or retrospective picks. Top10 8–2; official playable 5–8 with one void, -0.382505u; price shadow 2–1 +0.617495u. Cumulative Top10 83–56; playable 75–125 -34.5382u; price shadow 7–8 -2.0942u. Goalie strict unanimous all gates 0–1 -1u, direction-only 5–1. Supplementals remain excluded.\n- Sunday Nov29 two games (MIN@CHI, VAN@BOS) and Monday Nov30 six games reconciled: 16 team rows, 16 starter rows, 288 skater rows. Sunday is history only; no retroactive predictions. Coverage artifact 15533894782; no raw player data published. Current daily history runner refetches all completed games strictly before target. Private data archive refresh is separate.\n- Lessons: consensus is not a guarantee (Skinner 13 saves), preserve data snapshots and inspect shot-volume errors; official ATG fallback still fragile, all official ATG qualifiers used fallback and one was void, 1–3 settled at 0u; no promotion based on a single slate. Preserve existing thresholds.\n''')
+          print('Verified and staged exact reviewed grading outputs, prior ledgers preserved')
+          PY
+      - name: Commit reviewed records atomically
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/results HANDOFF_CURRENT_STATE.md
+          git commit -m "Publish verified Nov30 grading and Nov29-30 coverage"
+          git push origin HEAD:main
