@@ -7,6 +7,7 @@ from grade_atg_pregame import load_lock
 from wshlx_nhl.atg_grading import grade_matched
 from wshlx_nhl.atg_strict_consensus import grade_strict
 from wshlx_nhl.moneyline_shadow import grade as grade_moneyline
+from wshlx_nhl.binary_market_controls import grade_board as grade_binary, coverage as binary_coverage
 from wshlx_nhl.daily_shadow_grading import grade_totals,grade_goalies,cumulative
 from wshlx_nhl.margin_consensus_shadow import grade_spreads,grade_consensus
 from wshlx_nhl.atg_basis_grading import basis_summary,update_basis_ledger,cumulative_basis
@@ -130,7 +131,15 @@ def main():
             if int(b.loc[b.model.eq(name),"qualifies"].sum())!=count:raise ValueError("Workload gate mismatch")
         wd,ws=grade_goalies(b,starts,finals)
         extras.append(("goalie_workload_graded",wd))
-    summary=pd.concat([ts,gs,ats,ss,strict_summary,ms,ws],ignore_index=True)
+    bs_control=ts.iloc[:0].copy()
+    if m.get("binary_market_controls",{}).get("status")=="FROZEN_RESEARCH":
+        name="binary_market_comparison.csv"
+        if name not in m["output_hashes"]:raise ValueError("Missing frozen binary hash")
+        b=pd.read_csv(root/name,dtype={"identity":str},keep_default_na=False)
+        if not b.date.eq(m["date"]).all() or binary_coverage(b)!=m["binary_market_controls"]["coverage"]:raise ValueError("Binary market lock coverage")
+        bd_control,bs_control=grade_binary(b,starts,finals)
+        extras.append(("binary_market_graded",bd_control))
+    summary=pd.concat([ts,gs,ats,ss,strict_summary,ms,ws,bs_control],ignore_index=True)
     summary.insert(0,"date",m["date"]);summary.insert(1,"cohort",cohort);summary.insert(2,"source_run_id",artifact["workflow_run"]["id"])
     ledger_path=a.ledger or ("data/results/prospective_shadow_ledger.csv" if not a.replay else None)
     ledger=pd.read_csv(ledger_path) if ledger_path else summary.iloc[:0].copy()
