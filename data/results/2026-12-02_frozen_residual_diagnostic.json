@@ -1,0 +1,421 @@
+{
+  "sources": [
+    {
+      "date": "2026-11-28",
+      "core_artifact": 15268253295,
+      "research_artifact": 15268692187,
+      "listed_goalies": 25,
+      "final_games": 13
+    },
+    {
+      "date": "2026-11-30",
+      "core_artifact": 15403918053,
+      "research_artifact": 15405726240,
+      "listed_goalies": 9,
+      "final_games": 6
+    },
+    {
+      "date": "2026-12-01",
+      "core_artifact": 15538578705,
+      "research_artifact": 15538343890,
+      "listed_goalies": 17,
+      "final_games": 9
+    }
+  ],
+  "goalie_by_date": [
+    {
+      "date": "2026-11-28",
+      "model": "v0_1",
+      "n": 23,
+      "mean_save_error": -1.4549206347756962,
+      "save_mae": 5.670046027837836,
+      "mean_shot_error": null,
+      "shot_mae": null,
+      "mean_shot_component": null,
+      "mean_rate_component": null,
+      "overpredicted_saves": 10
+    },
+    {
+      "date": "2026-11-28",
+      "model": "v0_2",
+      "n": 23,
+      "mean_save_error": -0.6689326146090265,
+      "save_mae": 5.653685653774293,
+      "mean_shot_error": -0.6478083100520817,
+      "shot_mae": 5.8976231671597015,
+      "mean_shot_component": -0.5969928507276252,
+      "mean_rate_component": -0.07193976388140153,
+      "overpredicted_saves": 9
+    },
+    {
+      "date": "2026-11-28",
+      "model": "v0_3",
+      "n": 23,
+      "mean_save_error": -1.3870888740982759,
+      "save_mae": 5.531540105031775,
+      "mean_shot_error": -1.4066539160437848,
+      "shot_mae": 5.708114103874573,
+      "mean_shot_component": -1.2740033284958154,
+      "mean_rate_component": -0.11308554560246079,
+      "overpredicted_saves": 8
+    },
+    {
+      "date": "2026-11-30",
+      "model": "poisson_empirical",
+      "n": 9,
+      "mean_save_error": 0.09078049967994378,
+      "save_mae": 4.40934535756695,
+      "mean_shot_error": 0.12583150367083462,
+      "shot_mae": 4.71524768176452,
+      "mean_shot_component": 0.10619440883855417,
+      "mean_rate_component": -0.015413909158611282,
+      "overpredicted_saves": 4
+    },
+    {
+      "date": "2026-11-30",
+      "model": "short_mixture_empirical",
+      "n": 9,
+      "mean_save_error": 0.10340164647176033,
+      "save_mae": 4.4102390028363025,
+      "mean_shot_error": 0.1444131270467367,
+      "shot_mae": 4.715670229787828,
+      "mean_shot_component": 0.1230189054647549,
+      "mean_rate_component": -0.019617258992994775,
+      "overpredicted_saves": 4
+    },
+    {
+      "date": "2026-11-30",
+      "model": "v0_1",
+      "n": 9,
+      "mean_save_error": 0.4084057851184062,
+      "save_mae": 4.741263926766792,
+      "mean_shot_error": null,
+      "shot_mae": null,
+      "mean_shot_component": null,
+      "mean_rate_component": null,
+      "overpredicted_saves": 4
+    },
+    {
+      "date": "2026-11-30",
+      "model": "v0_2",
+      "n": 9,
+      "mean_save_error": 0.6984353487203521,
+      "save_mae": 4.2828026394354595,
+      "mean_shot_error": 0.7253183206004566,
+      "shot_mae": 4.492692328789079,
+      "mean_shot_component": 0.6636481798292628,
+      "mean_rate_component": 0.03478716889108963,
+      "overpredicted_saves": 4
+    },
+    {
+      "date": "2026-11-30",
+      "model": "v0_3",
+      "n": 9,
+      "mean_save_error": 0.5961210488107329,
+      "save_mae": 4.301907910510037,
+      "mean_shot_error": 0.6457584686325011,
+      "shot_mae": 4.514320581728324,
+      "mean_shot_component": 0.5913452953295475,
+      "mean_rate_component": 0.0047757534811854185,
+      "overpredicted_saves": 4
+    },
+    {
+      "date": "2026-12-01",
+      "model": "poisson_empirical",
+      "n": 17,
+      "mean_save_error": 0.684683638946583,
+      "save_mae": 4.765151121187114,
+      "mean_shot_error": 0.6351130183289747,
+      "shot_mae": 4.860878228771641,
+      "mean_shot_component": 0.5741308836245308,
+      "mean_rate_component": 0.11055275532205201,
+      "overpredicted_saves": 10
+    },
+    {
+      "date": "2026-12-01",
+      "model": "short_mixture_empirical",
+      "n": 17,
+      "mean_save_error": 0.6804712122042126,
+      "save_mae": 4.766687104739525,
+      "mean_shot_error": 0.632771275038399,
+      "shot_mae": 4.8439177611483,
+      "mean_shot_component": 0.5741150897605043,
+      "mean_rate_component": 0.10635612244370798,
+      "overpredicted_saves": 10
+    },
+    {
+      "date": "2026-12-01",
+      "model": "v0_1",
+      "n": 17,
+      "mean_save_error": 1.4959888315871197,
+      "save_mae": 4.8175230095610235,
+      "mean_shot_error": null,
+      "shot_mae": null,
+      "mean_shot_component": null,
+      "mean_rate_component": null,
+      "overpredicted_saves": 10
+    },
+    {
+      "date": "2026-12-01",
+      "model": "v0_2",
+      "n": 17,
+      "mean_save_error": 1.4920734221763146,
+      "save_mae": 5.328968928856902,
+      "mean_shot_error": 1.4505223227223163,
+      "shot_mae": 5.554510615645107,
+      "mean_shot_component": 1.3128267140498768,
+      "mean_rate_component": 0.17924670812643725,
+      "overpredicted_saves": 10
+    },
+    {
+      "date": "2026-12-01",
+      "model": "v0_3",
+      "n": 17,
+      "mean_save_error": 0.725327257298131,
+      "save_mae": 4.895364582792335,
+      "mean_shot_error": 0.6590473607630275,
+      "shot_mae": 5.074350530068915,
+      "mean_shot_component": 0.599098844454953,
+      "mean_rate_component": 0.12622841284317818,
+      "overpredicted_saves": 9
+    }
+  ],
+  "goalie_overall": [
+    {
+      "model": "poisson_empirical",
+      "n": 26,
+      "mean_save_error": 0.4791017830465925,
+      "save_mae": 4.641987587626288,
+      "mean_shot_error": 0.4588232632550031,
+      "shot_mae": 4.810467654807638,
+      "mean_shot_component": 0.4121528731216927,
+      "mean_rate_component": 0.06694890992489934,
+      "overpredicted_saves": 14
+    },
+    {
+      "model": "short_mixture_empirical",
+      "n": 26,
+      "mean_save_error": 0.4807163625275945,
+      "save_mae": 4.643301223311486,
+      "mean_shot_error": 0.4637242238105159,
+      "shot_mae": 4.7995243849081355,
+      "mean_shot_component": 0.4179664105812064,
+      "mean_rate_component": 0.0627499519463878,
+      "overpredicted_saves": 14
+    },
+    {
+      "model": "v0_1",
+      "n": 49,
+      "mean_save_error": -0.08889208973049612,
+      "save_mae": 5.203680104973647,
+      "mean_shot_error": null,
+      "shot_mae": null,
+      "mean_shot_component": null,
+      "mean_rate_component": null,
+      "overpredicted_saves": 24
+    },
+    {
+      "model": "v0_2",
+      "n": 49,
+      "mean_save_error": 0.33195339141781444,
+      "save_mae": 5.289233991475411,
+      "mean_shot_error": 0.33239088245889004,
+      "shot_mae": 5.5205355973416665,
+      "mean_shot_component": 0.29714392225665076,
+      "mean_rate_component": 0.03480946916116336,
+      "overpredicted_saves": 23
+    },
+    {
+      "model": "v0_3",
+      "n": 49,
+      "mean_save_error": -0.2899467610386841,
+      "save_mae": 5.084975337097773,
+      "mean_shot_error": -0.313008341190675,
+      "shot_mae": 5.268968747670238,
+      "mean_shot_component": -0.2815365008510942,
+      "mean_rate_component": -0.008410260187589806,
+      "overpredicted_saves": 21
+    }
+  ],
+  "goalie_residual_correlation": {
+    "poisson_empirical": {
+      "poisson_empirical": 1,
+      "short_mixture_empirical": 1,
+      "v0_1": 0.9569,
+      "v0_2": 0.9903,
+      "v0_3": 0.9898
+    },
+    "short_mixture_empirical": {
+      "poisson_empirical": 1,
+      "short_mixture_empirical": 1,
+      "v0_1": 0.9557,
+      "v0_2": 0.9899,
+      "v0_3": 0.9892
+    },
+    "v0_1": {
+      "poisson_empirical": 0.9569,
+      "short_mixture_empirical": 0.9557,
+      "v0_1": 1,
+      "v0_2": 0.956,
+      "v0_3": 0.949
+    },
+    "v0_2": {
+      "poisson_empirical": 0.9903,
+      "short_mixture_empirical": 0.9899,
+      "v0_1": 0.956,
+      "v0_2": 1,
+      "v0_3": 0.9912
+    },
+    "v0_3": {
+      "poisson_empirical": 0.9898,
+      "short_mixture_empirical": 0.9892,
+      "v0_1": 0.949,
+      "v0_2": 0.9912,
+      "v0_3": 1
+    }
+  },
+  "spread_by_date": [
+    {
+      "date": "2026-11-28",
+      "model": "analytic_control",
+      "n": 13,
+      "actual_cover": 0.7692307692307693,
+      "predicted_cover": 0.6851852878529157,
+      "mean_error": -0.08404548137785359,
+      "brier": 0.1714473242300757,
+      "qualifiers": 4,
+      "qualifier_wins": 4
+    },
+    {
+      "date": "2026-11-28",
+      "model": "direct_final_score_classes",
+      "n": 13,
+      "actual_cover": 0.7692307692307693,
+      "predicted_cover": 0.6189210305315755,
+      "mean_error": -0.15030973869919373,
+      "brier": 0.1826111371804868,
+      "qualifiers": 3,
+      "qualifier_wins": 3
+    },
+    {
+      "date": "2026-11-28",
+      "model": "official_locked",
+      "n": 13,
+      "actual_cover": 0.7692307692307693,
+      "predicted_cover": 0.6848961538461538,
+      "mean_error": -0.0843346153846154,
+      "brier": 0.17092561711538462,
+      "qualifiers": 4,
+      "qualifier_wins": 4
+    },
+    {
+      "date": "2026-11-30",
+      "model": "analytic_control",
+      "n": 6,
+      "actual_cover": 0.8333333333333334,
+      "predicted_cover": 0.6888310489346298,
+      "mean_error": -0.14450228439870363,
+      "brier": 0.14816969744200528,
+      "qualifiers": 2,
+      "qualifier_wins": 1
+    },
+    {
+      "date": "2026-11-30",
+      "model": "direct_final_score_classes",
+      "n": 6,
+      "actual_cover": 0.8333333333333334,
+      "predicted_cover": 0.5931388687926485,
+      "mean_error": -0.2401944645406849,
+      "brier": 0.19404983933737674,
+      "qualifiers": 1,
+      "qualifier_wins": 1
+    },
+    {
+      "date": "2026-11-30",
+      "model": "official_locked",
+      "n": 6,
+      "actual_cover": 0.8333333333333334,
+      "predicted_cover": 0.6880999999999999,
+      "mean_error": -0.14523333333333335,
+      "brier": 0.14854319833333335,
+      "qualifiers": 2,
+      "qualifier_wins": 1
+    },
+    {
+      "date": "2026-12-01",
+      "model": "analytic_control",
+      "n": 9,
+      "actual_cover": 0.4444444444444444,
+      "predicted_cover": 0.6765665119500237,
+      "mean_error": 0.2321220675055793,
+      "brier": 0.30225770351080006,
+      "qualifiers": 4,
+      "qualifier_wins": 0
+    },
+    {
+      "date": "2026-12-01",
+      "model": "direct_final_score_classes",
+      "n": 9,
+      "actual_cover": 0.4444444444444444,
+      "predicted_cover": 0.5978604631196154,
+      "mean_error": 0.15341601867517085,
+      "brier": 0.2622532324666007,
+      "qualifiers": 2,
+      "qualifier_wins": 1
+    },
+    {
+      "date": "2026-12-01",
+      "model": "official_locked",
+      "n": 9,
+      "actual_cover": 0.4444444444444444,
+      "predicted_cover": 0.6772166666666668,
+      "mean_error": 0.2327722222222222,
+      "brier": 0.30235487138888884,
+      "qualifiers": 4,
+      "qualifier_wins": 0
+    }
+  ],
+  "spread_overall": [
+    {
+      "model": "analytic_control",
+      "n": 28,
+      "actual_cover": 0.6785714285714286,
+      "predicted_cover": 0.6831962015444963,
+      "mean_error": 0.004624772973067697,
+      "brier": 0.20850545468715054,
+      "qualifiers": 10,
+      "qualifier_wins": 5
+    },
+    {
+      "model": "direct_final_score_classes",
+      "n": 28,
+      "actual_cover": 0.6785714285714286,
+      "predicted_cover": 0.6066268134908182,
+      "mean_error": -0.07194461508061033,
+      "brier": 0.21066153255607123,
+      "qualifiers": 6,
+      "qualifier_wins": 5
+    },
+    {
+      "model": "official_locked",
+      "n": 28,
+      "actual_cover": 0.6785714285714286,
+      "predicted_cover": 0.6831142857142858,
+      "mean_error": 0.004542857142857134,
+      "brier": 0.2083745019642857,
+      "qualifiers": 10,
+      "qualifier_wins": 5
+    }
+  ],
+  "limitations": [
+    "Selected observed slates; exploratory only, no fitting or selection of new thresholds",
+    "Outcomes re-fetched from NHL; no claim of exact original raw data parity",
+    "Goalie workload columns only available where original forecast artifact supplied them",
+    "+1.5 lines are not necessarily moneyline underdogs",
+    "Shared model errors are correlated and sample is small"
+  ],
+  "source_run": 46972967384,
+  "source_artifact": 15655906293,
+  "source_artifact_sha256": "d05a13b977f2d296e4df53a69169c7a81ef0185feeeaede80d041dd7babb2cb0",
+  "interpretation": "Error correlations include a shared actual-outcome term; they are not estimates of independent model innovations. Do not use agreement as multiplied confidence. Descriptive sample only."
+}
