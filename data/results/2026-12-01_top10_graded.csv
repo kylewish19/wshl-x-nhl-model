@@ -1,0 +1,11 @@
+date,game,market,selection,line,odds_american,model_probability,result,actual,notes
+2026-12-01,FLA@NYI,spread,New York Islanders,1.5,-235,0.75605,LOSS,FLA 6-3 NYI,
+2026-12-01,COL@BOS,spread,Boston Bruins,1.5,-260,0.70875,LOSS,COL 6-3 BOS,
+2026-12-01,DAL@SEA,spread,Seattle Kraken,1.5,-164,0.70675,LOSS,DAL 4-2 SEA,
+2026-12-01,VGK@LAK,spread,Los Angeles Kings,1.5,-240,0.6988,WIN,VGK 3-4 LAK,
+2026-12-01,CGY@DET,spread,Calgary Flames,1.5,-210,0.6820999999999999,WIN,CGY 3-1 DET,
+2026-12-01,MIN@ANA,spread,Anaheim Ducks,1.5,-188,0.6705,WIN,MIN 5-4 ANA,
+2026-12-01,BUF@EDM,spread,Buffalo Sabres,1.5,-220,0.66145,WIN,BUF 2-3 EDM,
+2026-12-01,COL@BOS,goalie_saves,Mackenzie Blackwood Over,22.5,-128,0.6597040304540751,LOSS,21 saves,
+2026-12-01,DAL@SEA,goalie_saves,Jake Oettinger Over,21.5,-125,0.6426446517019929,LOSS,14 saves,
+2026-12-01,VAN@WSH,moneyline,Washington Capitals,,-375,0.6272,WIN,VAN 0-3 WSH,
