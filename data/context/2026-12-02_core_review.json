@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-02",
+  "reviewed": true,
+  "source_note": "FanDuel screenshots only for prices. Schedule checked https://www.nhl-schedules.com/season/2026-2027/12/02/ (first puck 19:30 ET). https://www.dailyfaceoff.com/starting-goalies/2026-12-02 and https://fantasyteamadvice.com/nhl/starting-lineups checked; all six names match expected/confirmed goalie projections, Skinner expected; statuses may change. FTA Dec2 16:40 ET lists Otto Stenberg and Ross Johnston out, excluded. Logan Cooley and Danil But questionable, retain subject to DNP. Tyrel Bauer not shown in projected lines; not confirmed scratch, retain. Names from screenshots preserved, identity aliases below. Neutral team context; no untested injury adjustment. Final lineups not yet fully confirmed. Runner refreshes history strictly through Dec1.",
+  "scratches": [
+    "Otto Stenberg",
+    "Ross Johnston"
+  ],
+  "corrections": [
+    {
+      "game": "TBL@MTL",
+      "player_name": "Max Crozier",
+      "snapshot_name": "Maxwell Crozier"
+    },
+    {
+      "game": "PIT@STL",
+      "player_name": "Ben Kindel",
+      "snapshot_name": "Benjamin Kindel"
+    },
+    {
+      "game": "PIT@STL",
+      "player_name": "Tommy Novak",
+      "snapshot_name": "Thomas Novak"
+    },
+    {
+      "game": "WPG@UTA",
+      "player_name": "Zac Jones",
+      "snapshot_name": "Zachary Jones"
+    },
+    {
+      "game": "WPG@UTA",
+      "player_name": "Daniil But",
+      "snapshot_name": "Danil But"
+    },
+    {
+      "game": "WPG@UTA",
+      "player_name": "Dmitri Simashev",
+      "snapshot_name": "Dmitriy Simashev"
+    }
+  ]
+}
