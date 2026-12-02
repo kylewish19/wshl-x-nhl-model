@@ -1,0 +1,31 @@
+name: Frozen goalie and spread residual audit
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-02-residual-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - run: python scripts/audit_frozen_goalie_spread_residuals.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-residual-diagnostic-2026-12-02
+          path: |
+            diagnostic/report.json
+            diagnostic/goalie_residuals.csv
+            diagnostic/spread_residuals.csv
+          retention-days: 90
+          if-no-files-found: error
