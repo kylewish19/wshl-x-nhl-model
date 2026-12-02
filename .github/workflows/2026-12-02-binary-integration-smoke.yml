@@ -1,0 +1,71 @@
+name: Binary controls integration smoke
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-02-binary-integration-smoke.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Smoke-test frozen Dec1 input pairing and settlement only
+        run: |
+          python - <<'PY'
+          import sys,json
+          from pathlib import Path
+          import pandas as pd
+          sys.path.insert(0,'scripts')
+          from audit_frozen_goalie_spread_residuals import raw,api,restore
+          from grade_daily_core import verify_core,fetch_outcomes
+          from grade_daily_shadow import verify,outcomes
+          from assemble_core_slate import TEAM_NAMES
+          from wshlx_nhl.binary_market_controls import build_board,coverage,grade_board,validate
+          d='2026-12-01'
+          core=Path('smoke/core')
+          research=Path('smoke/research')
+          cm=api('artifacts/15538578705')
+          rm=api('artifacts/15538343890')
+          restore(46744082908,15538578705,67830,'38cbff12c0d2bd94d16f6f05223e12f7fb3ea3daff92a77abe5b3edb6b31b7ca',core,'2026-12-02T00:00:00Z')
+          restore(46744419747,15538343890,120761,'839cd03fb66ba0aad4f357faa2e6ccf5cd0d822ae6e1e062b5eaa10a9e726079',research,'2026-12-02T00:00:00Z')
+          verify_core(core,d,cm)
+          verify(research,rm,False)
+          c=pd.read_csv(core/f'{d}_core_candidates.csv')
+          g=pd.read_csv(core/f'{d}_goalie_predictions.csv',dtype={'goalie_id':str})
+          matched=pd.read_csv(research/'goalie_comparison.csv',dtype={'goalie_id':str})
+          b=build_board(c,g,matched,TEAM_NAMES)
+          b.to_csv('smoke/binary_market_comparison.csv',index=False)
+          b=pd.read_csv('smoke/binary_market_comparison.csv',dtype={'identity':str},keep_default_na=False)
+          validate(b)
+          t,st,s=fetch_outcomes(d,set(c.game))
+          finals,starts,skaters=outcomes(t,st,s,d,set(c.game))
+          graded,summary=grade_board(b,starts,finals)
+          assert len(b)==156 and len(summary)==6
+          assert summary.loc[summary.market.eq('goalie_saves_market_control'),'settled_rows'].eq(17).all()
+          assert summary.loc[summary.market.eq('spread_market_control'),'settled_rows'].eq(9).all()
+          assert summary.loc[summary.model.eq('no_vig_control'),'paper_count'].eq(0).all()
+          expected={('goalie_saves_market_control','official_control'):(0,6),('goalie_saves_market_control','market_shrink_50'):(0,0),('spread_market_control','official_control'):(0,4),('spread_market_control','market_shrink_50'):(0,2)}
+          for (market,model),(w,l) in expected.items():
+              r=summary[(summary.market==market)&(summary.model==model)].iloc[0]
+              assert r.paper_wins==w and r.paper_losses==l,(market,model,r.to_dict())
+          summary.to_csv('smoke/summary.csv',index=False)
+          print('RETROSPECTIVE_INTEGRATION_SMOKE_ONLY; no official or prospective ledger writes')
+          print(json.dumps(coverage(b),indent=2))
+          print(summary.to_csv(index=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binary-market-integration-smoke-only
+          path: smoke/summary.csv
+          retention-days: 90
+          if-no-files-found: error
