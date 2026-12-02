@@ -12,6 +12,7 @@ from run_atg_pregame import digest,live_cutoff
 from wshlx_nhl.daily_shadow import totals_board,goalie_board
 from wshlx_nhl.atg_strict_consensus import strict_board
 from wshlx_nhl.moneyline_shadow import board as moneyline_board
+from wshlx_nhl.binary_market_controls import build_board as binary_board, coverage as binary_coverage
 from goalie_workload_live import build as workload_board
 from run_daily_core import history as core_history
 
@@ -85,6 +86,14 @@ def main():
     except Exception as exc:
         (out/"goalie_workload_comparison.csv").unlink(missing_ok=True)
         workload_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
+    binary_meta={"status":"NOT_AVAILABLE"}
+    try:
+        bc=binary_board(c,pd.read_csv(files["goalie"],dtype={"goalie_id":str,"date":str}),g,TEAM_NAMES)
+        bc.to_csv(out/"binary_market_comparison.csv",index=False)
+        binary_meta={"status":"FROZEN_RESEARCH","coverage":binary_coverage(bc)}
+    except Exception as exc:
+        (out/"binary_market_comparison.csv").unlink(missing_ok=True)
+        binary_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
     consensus=goalie_consensus(g)
     spreads.to_csv(out/"spread_comparison.csv",index=False)
     consensus.to_csv(out/"goalie_consensus.csv",index=False)
@@ -105,6 +114,7 @@ def main():
               "totals_pairs":int(len(t)/6),"matched_goalie_rows":int(len(g)/3),"excluded_goalie_rows":len(e),
               "totals_qualifying":t.groupby("model").qualifies.sum().astype(int).to_dict(),"goalie_qualifying":g.groupby("model").qualifies.sum().astype(int).to_dict(),
               "goalie_workload":workload_meta,
+              "binary_market_controls":binary_meta,
               "moneyline_pairs":int(len(ml)/8),"moneyline_qualifying":ml.groupby("model").qualifies.sum().astype(int).to_dict(),
               "spread_pairs":int(len(spreads)/6),"spread_qualifying":spreads.groupby("model").qualifies.sum().astype(int).to_dict(),
               "atg_strict_counts":{"matched":len(strict),"qualified":int(strict.qualifies.sum()),"fallback_guard":int(strict.fallback_guard_qualifies.sum())},
