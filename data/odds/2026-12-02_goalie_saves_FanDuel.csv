@@ -1,0 +1,7 @@
+date,game,goalie_name,team,opponent,is_home,line,over_odds,under_odds
+2026-12-02,TBL@MTL,Jacob Fowler,MTL,TBL,1,22.5,-125,-106
+2026-12-02,TBL@MTL,Andrei Vasilevskiy,TBL,MTL,0,23.5,-130,-102
+2026-12-02,PIT@STL,Arturs Silovs,PIT,STL,0,23.5,-106,-125
+2026-12-02,PIT@STL,Joel Hofer,STL,PIT,1,24.5,-120,-110
+2026-12-02,WPG@UTA,Stuart Skinner,WPG,UTA,0,24.5,-108,-122
+2026-12-02,WPG@UTA,Karel Vejmelka,UTA,WPG,1,21.5,100,-132
