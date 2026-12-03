@@ -1,0 +1,73 @@
+date,game,market,selection,line,odds_american
+2026-12-03,SJS@NYR,spread,San Jose Sharks,1.5,-172
+2026-12-03,SJS@NYR,spread,New York Rangers,-1.5,138
+2026-12-03,SJS@NYR,moneyline,San Jose Sharks,,138
+2026-12-03,SJS@NYR,moneyline,New York Rangers,,-166
+2026-12-03,SJS@NYR,total,Over,6.5,100
+2026-12-03,SJS@NYR,total,Under,6.5,-122
+2026-12-03,NJD@OTT,spread,New Jersey Devils,1.5,-215
+2026-12-03,NJD@OTT,spread,Ottawa Senators,-1.5,172
+2026-12-03,NJD@OTT,moneyline,New Jersey Devils,,122
+2026-12-03,NJD@OTT,moneyline,Ottawa Senators,,-146
+2026-12-03,NJD@OTT,total,Over,5.5,-114
+2026-12-03,NJD@OTT,total,Under,5.5,-106
+2026-12-03,FLA@TOR,spread,Florida Panthers,-1.5,164
+2026-12-03,FLA@TOR,spread,Toronto Maple Leafs,1.5,-205
+2026-12-03,FLA@TOR,moneyline,Florida Panthers,,-156
+2026-12-03,FLA@TOR,moneyline,Toronto Maple Leafs,,130
+2026-12-03,FLA@TOR,total,Over,6.5,108
+2026-12-03,FLA@TOR,total,Under,6.5,-132
+2026-12-03,CBJ@CAR,spread,Columbus Blue Jackets,1.5,-105
+2026-12-03,CBJ@CAR,spread,Carolina Hurricanes,-1.5,-115
+2026-12-03,CBJ@CAR,moneyline,Columbus Blue Jackets,,235
+2026-12-03,CBJ@CAR,moneyline,Carolina Hurricanes,,-295
+2026-12-03,CBJ@CAR,total,Over,5.5,-134
+2026-12-03,CBJ@CAR,total,Under,5.5,110
+2026-12-03,COL@DET,spread,Colorado Avalanche,-1.5,176
+2026-12-03,COL@DET,spread,Detroit Red Wings,1.5,-220
+2026-12-03,COL@DET,moneyline,Colorado Avalanche,,-140
+2026-12-03,COL@DET,moneyline,Detroit Red Wings,,116
+2026-12-03,COL@DET,total,Over,5.5,-132
+2026-12-03,COL@DET,total,Under,5.5,108
+2026-12-03,NYI@PHI,spread,New York Islanders,-1.5,210
+2026-12-03,NYI@PHI,spread,Philadelphia Flyers,1.5,-265
+2026-12-03,NYI@PHI,moneyline,New York Islanders,,-114
+2026-12-03,NYI@PHI,moneyline,Philadelphia Flyers,,-105
+2026-12-03,NYI@PHI,total,Over,5.5,-122
+2026-12-03,NYI@PHI,total,Under,5.5,100
+2026-12-03,WSH@EDM,spread,Washington Capitals,1.5,-250
+2026-12-03,WSH@EDM,spread,Edmonton Oilers,-1.5,198
+2026-12-03,WSH@EDM,moneyline,Washington Capitals,,102
+2026-12-03,WSH@EDM,moneyline,Edmonton Oilers,,-122
+2026-12-03,WSH@EDM,total,Over,6.5,-108
+2026-12-03,WSH@EDM,total,Under,6.5,-112
+2026-12-03,BUF@CGY,spread,Buffalo Sabres,-1.5,158
+2026-12-03,BUF@CGY,spread,Calgary Flames,1.5,-196
+2026-12-03,BUF@CGY,moneyline,Buffalo Sabres,,-154
+2026-12-03,BUF@CGY,moneyline,Calgary Flames,,128
+2026-12-03,BUF@CGY,total,Over,6.5,102
+2026-12-03,BUF@CGY,total,Under,6.5,-124
+2026-12-03,CHI@NSH,spread,Chicago Blackhawks,1.5,-152
+2026-12-03,CHI@NSH,spread,Nashville Predators,-1.5,124
+2026-12-03,CHI@NSH,moneyline,Chicago Blackhawks,,172
+2026-12-03,CHI@NSH,moneyline,Nashville Predators,,-210
+2026-12-03,CHI@NSH,total,Over,5.5,-128
+2026-12-03,CHI@NSH,total,Under,5.5,104
+2026-12-03,UTA@VGK,spread,Utah Mammoth,1.5,-170
+2026-12-03,UTA@VGK,spread,Vegas Golden Knights,-1.5,138
+2026-12-03,UTA@VGK,moneyline,Utah Mammoth,,150
+2026-12-03,UTA@VGK,moneyline,Vegas Golden Knights,,-182
+2026-12-03,UTA@VGK,total,Over,6.5,-108
+2026-12-03,UTA@VGK,total,Under,6.5,-112
+2026-12-03,DAL@SEA,spread,Dallas Stars,-1.5,118
+2026-12-03,DAL@SEA,spread,Seattle Kraken,1.5,-144
+2026-12-03,DAL@SEA,moneyline,Dallas Stars,,-220
+2026-12-03,DAL@SEA,moneyline,Seattle Kraken,,180
+2026-12-03,DAL@SEA,total,Over,6.5,106
+2026-12-03,DAL@SEA,total,Under,6.5,-130
+2026-12-03,MIN@LAK,spread,Minnesota Wild,-1.5,168
+2026-12-03,MIN@LAK,spread,Los Angeles Kings,1.5,-210
+2026-12-03,MIN@LAK,moneyline,Minnesota Wild,,-150
+2026-12-03,MIN@LAK,moneyline,Los Angeles Kings,,125
+2026-12-03,MIN@LAK,total,Over,6.5,116
+2026-12-03,MIN@LAK,total,Under,6.5,-142
