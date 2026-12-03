@@ -1,0 +1,11 @@
+date,game,market,selection,line,odds_american,model_probability,result,actual,notes
+2026-12-02,TBL@MTL,spread,Tampa Bay Lightning,1.5,-225,0.7482,WIN,TBL 2-1 MTL,
+2026-12-02,WPG@UTA,spread,Winnipeg Jets,1.5,-240,0.6949000000000001,WIN,WPG 5-6 UTA,
+2026-12-02,PIT@STL,spread,Pittsburgh Penguins,1.5,-230,0.6853,WIN,PIT 3-2 STL,
+2026-12-02,TBL@MTL,total,Over,5.5,-122,0.59385,LOSS,TBL 2-1 MTL,
+2026-12-02,PIT@STL,goalie_saves,Joel Hofer Over,24.5,-120,0.5875773211903172,WIN,25 saves,
+2026-12-02,TBL@MTL,goalie_saves,Andrei Vasilevskiy Under,23.5,-102,0.545608912042296,WIN,21 saves,
+2026-12-02,PIT@STL,moneyline,St. Louis Blues,,-137,0.5451,LOSS,PIT 3-2 STL,
+2026-12-02,WPG@UTA,total,Under,6.5,-124,0.5392,LOSS,WPG 5-6 UTA,
+2026-12-02,WPG@UTA,moneyline,Utah Mammoth,,-134,0.5364,WIN,WPG 5-6 UTA,
+2026-12-02,PIT@STL,total,Under,6.5,-112,0.52195,WIN,PIT 3-2 STL,

@@ -1,0 +1,2 @@
+date,game,goalie_id,line,goalie_name,team,selection,over_probability,probability,odds_american,unanimous_direction,unanimous_v03_gate,unanimous_all_gates,actual_team,saves,target,result,profit
+2026-12-02,TBL@MTL,8476883,23.5,Andrei Vasilevskiy,TBL,Under,0.44205088187591945,0.5579491181240805,-102.0,True,True,False,TBL,21.0,1.0,WIN,0.9803921568627452

@@ -1,0 +1,7 @@
+date,game,market,selection,line,odds_american,model_probability,result,profit_units,actual,notes
+2026-12-02,WPG@UTA,anytime_goal,Yegor Borikov,0.5,550,0.23644071472272787,LOSS,-1.0,0 goals,
+2026-12-02,TBL@MTL,moneyline,Tampa Bay Lightning,,120,0.520725,WIN,1.2,TBL 2-1 MTL,
+2026-12-02,TBL@MTL,spread,Tampa Bay Lightning,1.5,-225,0.7482,WIN,0.4444444444444444,TBL 2-1 MTL,
+2026-12-02,TBL@MTL,total,Over,5.5,-122,0.59385,LOSS,-1.0,TBL 2-1 MTL,
+2026-12-02,TBL@MTL,goalie_saves,Andrei Vasilevskiy Under,23.5,-102,0.545608912042296,WIN,0.9803921568627451,21 saves,
+2026-12-02,PIT@STL,goalie_saves,Joel Hofer Over,24.5,-120,0.5875773211903172,WIN,0.8333333333333334,25 saves,
