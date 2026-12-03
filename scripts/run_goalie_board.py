@@ -116,7 +116,10 @@ def recent_goalie(starts: pd.DataFrame, goalie_id: str | None, target: pd.Timest
 
 def _name_key(name: str) -> str:
     raw = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode().casefold()
-    return re.sub(r"[^a-z0-9]", "", raw)
+    key = re.sub(r"[^a-z0-9]", "", raw)
+    # Verified full-name alias: NHL roster uses Nikke, FanDuel uses Niklas.
+    # Resolve against existing historical/roster IDs; never invent an ID.
+    return {"niklaskokko": "nikkekokko"}.get(key, key)
 
 
 def resolve_goalie(starts: pd.DataFrame, name: str, team: str) -> str | None:
