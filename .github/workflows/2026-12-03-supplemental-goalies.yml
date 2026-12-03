@@ -1,0 +1,170 @@
+name: Dec3 supplemental goalie pregame
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-03-supplemental-goalies.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-dec3-supplemental-goalies
+  cancel-in-progress: false
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Restore verified history
+        run: python scripts/restore_frozen_inputs.py --key team_goalie --dest archive
+      - name: Score supplemental board only with strictly prior verified inputs
+        run: |
+          python - <<'PY'
+          import sys,json,hashlib,subprocess
+          from pathlib import Path
+          import pandas as pd
+          sys.path.insert(0,'scripts')
+          from run_daily_core import history,call_main,digest
+          from run_atg_pregame import schedule
+          import run_goalie_board as g1
+          import run_goalie_v03_board as g3
+          from goalie_workload_live import build
+          from wshlx_nhl.daily_shadow import goalie_board
+          from wshlx_nhl.margin_consensus_shadow import goalie_consensus
+          from restore_frozen_inputs import restore_bytes
+          date='2026-12-03'
+          board=Path('data/odds/2026-12-03_goalie_saves_supplemental_FanDuel.csv')
+          b=pd.read_csv(board)
+          assert len(b)==1 and b.date.eq(date).all() and not b.duplicated(['game','team']).any()
+          orig=pd.read_csv('data/odds/2026-12-03_goalie_saves_FanDuel.csv')
+          assert not set(zip(b.game,b.team,b.goalie_name))&set(zip(orig.game,orig.team,orig.goalie_name))
+          assert b.iloc[0].goalie_name=='Jet Greaves' and b.iloc[0].game=='CBJ@CAR'
+          def cutoff():
+              games={g['awayTeam']['abbrev']+'@'+g['homeTeam']['abbrev']:g for g in schedule(date)}
+              z=[games[k] for k in b.game]
+              assert all(g['gameState'] in ('FUT','PRE') for g in z),'Supplemental matchup already started'
+              first=min(pd.Timestamp(g['startTimeUTC']) for g in z)
+              assert pd.Timestamp.now(tz='UTC')<first,'Supplemental cutoff missed'
+              return first
+          first=cutoff()
+          repo='kylewish19/wshl-x-nhl-model'
+          raw=lambda p:subprocess.check_output(['gh','api',f'repos/{repo}/actions/{p}'])
+          a=[x for x in json.loads(raw('runs/47228218494/artifacts'))['artifacts'] if x['id']==15785906711]
+          assert len(a)==1 and a[0]['digest']=='sha256:e06b5436899eb0eff7cbd4d5f285d87896b634452c0f2c663a34428208b8d585'
+          restore_bytes(raw('artifacts/15785906711/zip'),dict(key='dec3_core',size_bytes=87954,zip_digest=a[0]['digest'],members={}),Path('frozen_core'))
+          m=json.loads(next(Path('frozen_core').rglob(date+'_lock_manifest.json')).read_text())
+          assert m['date']==date and m['history_cutoff']=='2026-12-02'
+          assert digest(Path('data/odds/2026-12-03_goalie_saves_FanDuel.csv'))==m['input_hashes']['goalie']
+          work=Path('work');work.mkdir();out=Path('output');out.mkdir()
+          tp,gp,hm=history(Path('archive'),date,work,False)
+          assert hm['games']==7007 and hm['last_date']=='2026-12-02' and hm['archive_hashes']==m['history']['archive_hashes'] and hm['additional_games']==m['history']['additional_games']
+          exact_history=hm['prepared_hashes']==m['history']['prepared_hashes']
+          print('HISTORY BYTE PARITY',exact_history,hm['prepared_hashes'],m['history']['prepared_hashes'])
+          starts=pd.read_parquet(gp);teams=pd.read_parquet(tp)
+          assert pd.to_datetime(starts.date).lt(pd.Timestamp(date)).all()
+          # No live roster lookup: require a unique historical full-name identity.
+          def resolve(s,name,team):
+              ids=s.loc[s.goalie_name.fillna('').map(g1._name_key).eq(g1._name_key(name)),'goalie_id'].astype(str)
+              hits=set(ids[ids.str.fullmatch(r'\d+')])
+              return next(iter(hits)) if len(hits)==1 else None
+          g1.resolve_goalie=resolve
+          # Verify the original 24 lines without modifying their artifact. If the
+          # refetched prior-day data differs in bytes, require original prediction parity.
+          origpath=Path('data/odds/2026-12-03_goalie_saves_FanDuel.csv')
+          orig_o=next(Path('frozen_core').rglob(date+'_goalie_predictions.csv'))
+          orig_v=next(Path('frozen_core').rglob(date+'_goalie_v03_research.csv'))
+          for p in (orig_o,orig_v):assert digest(p)==m['hashes'][p.name]
+          prior_o=pd.read_csv(orig_o,dtype={'goalie_id':str})
+          prior_v=pd.read_csv(orig_v,dtype={'goalie_id':str})
+          oldresolve=resolve
+          idmap={(x.team,g1._name_key(x.goalie_name)):x.goalie_id for x in prior_o.itertuples()}
+          g1.resolve_goalie=lambda s,name,team:idmap.get((team,g1._name_key(name))) or oldresolve(s,name,team)
+          baseargs=dict(features=gp,team_games=tp,odds=origpath,target_date=date)
+          call_main(g1,{**baseargs,'predictions':work/'control_o.csv','metrics':work/'control_o.json','shadow_model':work/'control02.joblib','official_model':work/'control01.joblib'})
+          call_main(g3,{**baseargs,'predictions':work/'control_v.csv','metrics':work/'control_v.json','identity_board':work/'control_o.csv','model':work/'control03.joblib'})
+          import numpy as np
+          parity={}
+          for name,old,newpath,cols in [('official',prior_o,work/'control_o.csv',['v0_1_over_probability','v0_2_over_probability','v0_1_expected_saves','v0_2_expected_saves']),('v03',prior_v,work/'control_v.csv',['v0_3_over_probability','v0_3_expected_saves'])]:
+              new=pd.read_csv(newpath,dtype={'goalie_id':str})
+              keys=['date','game','goalie_id','line','over_odds','under_odds']
+              pd.testing.assert_frame_equal(old[keys],new[keys],check_dtype=False)
+              parity[name]={k:float((old[k]-new[k]).abs().max()) for k in cols}
+          print('ORIGINAL GOALIE CONTROL PARITY',json.dumps(parity))
+          # Separate supplemental forecast from the reconstituted strictly prior-day
+          # inputs; never assert byte identity if it is absent. No original picks replaced.
+          assert all(v <= (1e-4 if 'probability' in k else .001) for p in parity.values() for k,v in p.items()),'Original prediction parity not established'
+          # Check frozen workload benchmark as well as the three original models.
+          ra=[x for x in json.loads(raw('runs/47228424709/artifacts'))['artifacts'] if x['id']==15785537656]
+          assert len(ra)==1 and ra[0]['digest']=='sha256:f6c737aac3804958bc281a43c069d14fca7db7bc610478f2c569dc3aed0972dd'
+          restore_bytes(raw('artifacts/15785537656/zip'),dict(key='dec3_research',size_bytes=167147,zip_digest=ra[0]['digest'],members={}),Path('frozen_research'))
+          rp=next(Path('frozen_research').rglob('goalie_workload_comparison.csv'))
+          rm=json.loads((rp.parent/'manifest.json').read_text())
+          assert rm['core_artifact_id']==15785906711 and digest(rp)==rm['output_hashes'][rp.name]
+          oldw=pd.read_csv(rp,dtype={'goalie_id':str,'date':str})
+          neww=build(pd.read_csv(work/'control_o.csv',dtype={'goalie_id':str,'date':str}),starts,teams,date)
+          keys=['date','game','goalie_id','line','model']
+          oldw=oldw.sort_values(keys).reset_index(drop=True);neww=neww.sort_values(keys).reset_index(drop=True)
+          pd.testing.assert_frame_equal(oldw[keys],neww[keys],check_dtype=False)
+          parity['workload']={k:float((oldw[k]-neww[k]).abs().max()) for k in ['over_probability','expected_saves','expected_shots']}
+          print('WORKLOAD CONTROL PARITY',json.dumps(parity['workload']))
+          assert all(v <= (1e-4 if 'probability' in k else .001) for k,v in parity['workload'].items()),'Original workload parity not established'
+          g1.resolve_goalie=oldresolve
+          args=dict(features=gp,team_games=tp,odds=board,target_date=date)
+          call_main(g1,{**args,'predictions':out/'v01_v02.csv','metrics':out/'v01_v02_metrics.json','shadow_model':work/'v02.joblib','official_model':work/'v01.joblib'})
+          o=pd.read_csv(out/'v01_v02.csv',dtype={'goalie_id':str,'date':str})
+          assert len(o)==1 and o.goalie_id.str.fullmatch(r'\d+').all()
+          call_main(g3,{**args,'predictions':out/'v03.csv','metrics':out/'v03_metrics.json','identity_board':out/'v01_v02.csv','model':work/'v03.joblib'})
+          g,e=goalie_board(o,pd.read_csv(out/'v03.csv',dtype={'goalie_id':str,'date':str}))
+          assert len(g)==3 and e.empty
+          w=build(o,starts,teams,date)
+          assert len(w)==2
+          c=goalie_consensus(g)
+          from wshlx_nhl.binary_market_controls import controls
+          r=o.iloc[0]
+          mc=pd.DataFrame(controls(r.v0_2_over_probability,int(r.over_odds),int(r.under_odds),.04))
+          mc.to_csv(out/'market_controls.csv',index=False)
+          print('=== SUPPLEMENTAL MARKET CONTROLS ===');print(mc.to_csv(index=False))
+          for name,df in [('comparison',g),('workload',w),('consensus',c)]:
+              df.to_csv(out/(name+'.csv'),index=False)
+              print('=== SUPPLEMENTAL '+name.upper()+' ===')
+              print(df.to_csv(index=False))
+          assert cutoff()==first
+          assert pd.Timestamp(a[0]['created_at'])<first and pd.Timestamp(ra[0]['created_at'])<first
+          manifest=dict(date=date,cohort='SUPPLEMENTAL_MATCHUP_PREGAME_ONLY',source_core_artifact=15785906711,history=hm,original_history_byte_match=exact_history,original_control_prediction_parity=parity,input_sha256=digest(board),created_utc=pd.Timestamp.now(tz='UTC').isoformat(),first_puck_utc=str(first),original_cards_changed=False,hashes={p.name:digest(p) for p in out.iterdir()})
+          (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
+          print('SUPPLEMENTAL MANIFEST',json.dumps(manifest))
+          PY
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: dec3-supplemental-goalies
+          path: output/
+          retention-days: 90
+      - name: Verify supplemental upload before the matchup
+        env:
+          ARTIFACT: ${{ steps.upload.outputs.artifact-id }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,time,pandas as pd
+          from pathlib import Path
+          r=os.environ['GITHUB_RUN_ID'];aid=int(os.environ['ARTIFACT'])
+          for i in range(12):
+              p=subprocess.run(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{r}/artifacts"],capture_output=True)
+              if p.returncode==0:
+                  a=[x for x in json.loads(p.stdout)['artifacts'] if x['id']==aid]
+                  if len(a)==1:break
+              time.sleep(5)
+          else:raise RuntimeError('Artifact metadata unavailable')
+          m=json.loads(Path('output/manifest.json').read_text())
+          assert a[0]['name']=='dec3-supplemental-goalies' and a[0]['workflow_run']['id']==int(r)
+          assert pd.Timestamp(m['created_utc'])<=pd.Timestamp(a[0]['created_at'])<pd.Timestamp(m['first_puck_utc'])
+          print('VERIFIED SUPPLEMENTAL UPLOAD',aid,a[0]['created_at'],a[0]['digest'])
+          PY
