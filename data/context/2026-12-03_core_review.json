@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-03",
+  "reviewed": true,
+  "source_note": "Original FanDuel screenshots only for prices. Schedule https://www.nhl-schedules.com/season/2026-2027/12/03/ and https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026 first puck 19:00 ET. Daily Faceoff https://www.dailyfaceoff.com/starting-goalies/2026-12-03 reports 18/24 starters confirmed; CBJ Jet Greaves confirmed instead of screenshot Cam Talbot. Preserve original Talbot market for research and standard nonstarter void; do not treat as confirmed/actionable. Cossa unconfirmed; other projected statuses may change. NHL status report https://www.nhl.com/news/nhl-status-report-news-and-notes-december-2-2026 reviewed, Jesper Bratt absent from submitted board. No exhaustive scratch verification, do not invent exclusions. Identity validation and unresolved exclusion by runner. Neutral context adjustments; no same-day outcomes. Names preserved except snapshot aliases below.",
+  "scratches": [],
+  "corrections": [
+    {
+      "game": "BUF@CGY",
+      "player_name": "Matt Coronato",
+      "snapshot_name": "Matthew Coronato"
+    },
+    {
+      "game": "BUF@CGY",
+      "player_name": "Jake Middleton",
+      "snapshot_name": "Jacob Middleton"
+    },
+    {
+      "game": "UTA@VGK",
+      "player_name": "Daniil But",
+      "snapshot_name": "Danil But"
+    },
+    {
+      "game": "UTA@VGK",
+      "player_name": "Dmitri Simashev",
+      "snapshot_name": "Dmitriy Simashev"
+    },
+    {
+      "game": "UTA@VGK",
+      "player_name": "Zac Jones",
+      "snapshot_name": "Zachary Jones"
+    },
+    {
+      "game": "UTA@VGK",
+      "player_name": "Mitchell Marner",
+      "snapshot_name": "Mitch Marner"
+    },
+    {
+      "game": "FLA@TOR",
+      "player_name": "Nicholas Paul",
+      "snapshot_name": "Nick Paul"
+    },
+    {
+      "game": "NYI@PHI",
+      "player_name": "Tony DeAngelo",
+      "snapshot_name": "Anthony DeAngelo"
+    }
+  ]
+}
