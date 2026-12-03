@@ -35,3 +35,12 @@ def test_comparison_guard_rejects_mismatched_ids():
     other = base.assign(goalie_id="UNKNOWN::Darcy Kuemper")
     with pytest.raises(ValueError, match="identity comparison invalid"):
         validate_identity_board(other, base)
+
+
+def test_kokko_verified_alias(monkeypatch):
+    starts = pd.DataFrame({"goalie_name": ["Nikke Kokko"], "goalie_id": ["8483668"]})
+    monkeypatch.setattr(board, "roster_goalie_map", lambda t: {"Nikke Kokko": "8483668"})
+    assert board.resolve_goalie(starts, "Niklas Kokko", "SEA") == "8483668"
+    assert board.resolve_goalie(starts.iloc[:0], "Niklas Kokko", "SEA") == "8483668"
+    monkeypatch.setattr(board, "roster_goalie_map", lambda t: {})
+    assert board.resolve_goalie(starts.iloc[:0], "Niklas Kokko", "SEA") is None
