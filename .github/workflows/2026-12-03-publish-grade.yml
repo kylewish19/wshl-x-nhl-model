@@ -1,0 +1,92 @@
+name: Publish reviewed Dec3 grading
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-03-publish-grade.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nhl-postgame-ledger-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Authenticate grading ZIP and every output; preserve all previous rows
+        run: |
+          python - <<'PY'
+          import json,subprocess,sys,csv,io,hashlib
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from restore_frozen_inputs import restore_bytes
+          root=Path('data/results')
+          repo='kylewish19/wshl-x-nhl-model'
+          run=47597593496; aid=15966270079
+          def raw(p):return subprocess.check_output(['gh','api',f'repos/{repo}/actions/{p}'])
+          r=json.loads(raw(f'runs/{run}'))
+          assert r['conclusion']=='success' and r['head_branch']=='main' and r['head_sha']=='d6c1d9956dc13d1191b6e267f036cb3c3505ff3f' and r['path']=='.github/workflows/grade-core.yml'
+          aa=[a for a in json.loads(raw(f'runs/{run}/artifacts'))['artifacts'] if a['name']=='nhl-postgame-live-2026-12-03']
+          assert len(aa)==1
+          a=aa[0];z='sha256:900c8ad9894d0bd2636bdcd8d8e6aeae3064a135b2341d8dba270b054eaf9b62'
+          assert a['id']==aid and a['digest']==z and not a['expired'] and a['workflow_run']['id']==run
+          restore_bytes(raw(f'artifacts/{aid}/zip'),dict(key='reviewed_grade',size_bytes=218630,zip_digest=z,members={}),Path('grade'))
+          m=json.loads(Path('grade/manifest.json').read_text())
+          assert m['date']=='2026-12-03' and m['status']=='PENDING_LEDGER_REVIEW' and not m['canonical_records_changed']
+          assert m['source_core_run']==47228218494 and m['source_core_artifact']==15785906711 and m['research_source']['artifact_id']==15785537656
+          assert m['official']['top10']['wins']==4 and m['official']['top10']['losses']==6 and m['official']['playable']['wins']==15 and m['official']['playable']['losses']==16 and m['official']['playable']['voids']==0 and m['official']['playable_shadow_v0.3']['wins']==1
+          digest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          for n,h in m['output_hashes'].items():assert digest(Path('grade')/n)==h,n
+          for n,h in m['prior_ledger_hashes'].items():assert digest(n)==h,'Prior ledger changed: '+n
+          def read(p):
+              with Path(p).open(newline='') as f:return list(csv.DictReader(f))
+          def equal(a,b):
+              if a==b:return True
+              try:return abs(float(a)-float(b))<=1e-12*max(1,abs(float(a)))
+              except (TypeError,ValueError):return False
+          mapping={'official/proposed_season_summary.csv':'season_summary.csv','research/prospective_ledger.csv':'prospective_shadow_ledger.csv','research/goalie_consensus_ledger.csv':'goalie_consensus_ledger.csv','research/atg_basis_ledger.csv':'atg_basis_ledger.csv','official/proposed_moneyline_prospective_game_cohort.csv':'moneyline_prospective_game_cohort.csv'}
+          for src,dst in mapping.items():
+              p=root/dst; new=read(Path('grade')/src)
+              if p.exists():
+                  old=[r for r in read(p) if r.get('date')!='CUMULATIVE']
+                  rest=[r for r in new if r.get('date') not in ('CUMULATIVE','2026-12-03')]
+                  assert len(old)==len(rest) and all(set(x)<=set(y) and all(equal(v,y[k]) for k,v in x.items()) for x,y in zip(old,rest)),dst
+                  assert not any(r.get('date')=='2026-12-03' for r in old),dst
+              else:assert dst=='moneyline_prospective_game_cohort.csv' and len(new)==6
+          # All exact artifact output bytes have been verified. Do not regenerate any pick or ledger.
+          for src,dst in mapping.items():(root/dst).write_bytes((Path('grade')/src).read_bytes())
+          daily={'official/2026-12-03_top10_graded.csv':'2026-12-03_top10_graded.csv','official/2026-12-03_playable_graded.csv':'2026-12-03_playable_graded.csv','official/2026-12-03_playable_shadow_v0.3_graded.csv':'2026-12-03_playable_shadow_v0.3_graded.csv','official/atg_blend_top10_graded.csv':'2026-12-03_atg_blend_top10_graded.csv','official/atg_consensus_graded.csv':'2026-12-03_atg_consensus_graded.csv','official/final_scores.csv':'2026-12-03_final_scores.csv','official/moneyline_game_cohort.csv':'2026-12-03_moneyline_game_cohort.csv','research/summary.csv':'2026-12-03_research_summary.csv','research/goalie_consensus_summary.csv':'2026-12-03_research_goalie_consensus_summary.csv','research/goalie_consensus_graded.csv':'2026-12-03_research_goalie_consensus_graded.csv','research/atg_basis_summary.csv':'2026-12-03_research_atg_basis_summary.csv','research/binary_market_graded.csv':'2026-12-03_research_binary_market_graded.csv','research/goalies_graded.csv':'2026-12-03_research_goalies_graded.csv','research/goalie_workload_graded.csv':'2026-12-03_research_goalie_workload_graded.csv','research/totals_graded.csv':'2026-12-03_research_totals_graded.csv','research/spreads_graded.csv':'2026-12-03_research_spreads_graded.csv','research/moneyline_graded.csv':'2026-12-03_research_moneyline_graded.csv','research/atg_graded.csv':'2026-12-03_research_atg_graded.csv','research/atg_strict_graded.csv':'2026-12-03_research_atg_strict_graded.csv','manifest.json':'2026-12-03_grading_manifest.json'}
+          for src,dst in daily.items():
+              p=root/dst
+              assert not p.exists(),dst
+              p.write_bytes((Path('grade')/src).read_bytes())
+          handoff=Path('HANDOFF_CURRENT_STATE.md')
+          note="\n\n## 2026-12-05 — December 3 grading\n- Original core 47228218494 / 15785906711 and research 47228424709 / 15785537656 verified pregame; Kokko alias fix only, 118 tests. Grade 47597593496 / 15966270079: Top10 4–6, official 15–16 +1.385423u, shadow 1–2 -1.122807u. Strict goalie 2–0 +1.677193u, original v0.1 8–5 (1 void), v0.2 6–2, v0.3 7–1. ATG official 3–5 +1.4u, limited history 0–3, fallback guard 3–2 +4.4u, boosting 2–2 +9.9u. No model promotion. Supplemental Greaves rejected (original v0.3 probability parity drift 0.0021 vs .0001 allowed) despite exact history bytes. Personal eight pending private settlement. Dec4 missed, no retrospective picks. Dec5 separate late two-game research workflow 47598405363; do not merge partial cohort with official records; no earlier same-day outcomes used, pending validation. Exact private raw state storage still blocked.\n"
+          handoff.write_text(handoff.read_text()+note)
+          lessons=Path('logs/LESSONS.md')
+          lessons.write_text(lessons.read_text()+note)
+          for p in ['2026-12-03_top10_graded.csv','2026-12-03_playable_graded.csv','2026-12-03_research_goalie_consensus_graded.csv','2026-12-03_research_goalies_graded.csv']:
+              print('=== '+p+' ===')
+              print((root/p).read_text())
+          print('=== FINAL SCORES ===')
+          print((root/'2026-12-03_final_scores.csv').read_text())
+          print('=== CUMULATIVE ===')
+          print((root/'season_summary.csv').read_text().split('CUMULATIVE,',1)[-1])
+          print('Verified and staged exact reviewed grading outputs, prior ledgers preserved')
+          PY
+      - name: Commit reviewed records atomically
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/results HANDOFF_CURRENT_STATE.md logs/LESSONS.md
+          git commit -m "Publish verified December 3 grades and lessons"
+          git push origin HEAD:main
