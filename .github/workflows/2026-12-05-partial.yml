@@ -1,0 +1,100 @@
+name: Dec5 isolated partial late slate
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-05-partial.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-dec5-partial
+  cancel-in-progress: false
+jobs:
+  partial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Restore pinned historical inputs
+        run: |
+          python scripts/restore_frozen_inputs.py --key team_goalie --dest partial_inputs/team
+          python scripts/restore_frozen_inputs.py --key skater_history --dest partial_inputs/skater
+          python scripts/restore_frozen_inputs.py --key atg_bundle --dest partial_inputs/atg
+          python scripts/restore_frozen_inputs.py --key margin_bundle --dest partial_inputs/margin
+      - name: Run isolated core
+        run: python scripts/run_dec05_partial.py core --date 2026-12-05 --archive partial_inputs/team --out partial_core --data-root data/partial/2026-12-05
+      - uses: actions/upload-artifact@v4
+        id: core
+        with:
+          name: nhl-partial-core-2026-12-05
+          path: |
+            partial_core/*.csv
+            partial_core/*.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify core upload and execute partial research
+        env:
+          AID: ${{ steps.core.outputs.artifact-id }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,time,pandas as pd
+          from pathlib import Path
+          m=json.loads(Path('partial_core/2026-12-05_lock_manifest.json').read_text())
+          for i in range(12):
+              a=json.loads(subprocess.check_output(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts"]))['artifacts']
+              z=[x for x in a if x['id']==int(os.environ['AID'])]
+              if len(z)==1:break
+              time.sleep(5)
+          else:raise ValueError('No independent artifact metadata')
+          a=z[0]
+          assert a['name']=='nhl-partial-core-2026-12-05' and pd.Timestamp(m['created_utc'])<=pd.Timestamp(a['created_at'])<pd.Timestamp(m['first_puck_utc'])
+          assert m['cohort']=='PARTIAL_LATE_TWO_GAME_RESEARCH' and m['history_cutoff']=='2026-12-04'
+          Path('partial_core_metadata.json').write_text(json.dumps(a))
+          print('VERIFIED PARTIAL CORE',a['id'],a['created_at'])
+          PY
+          HISTORY=$(find partial_inputs/team -name '2026-11-24_team_games.parquet' -print -quit)
+          BUNDLE=$(find partial_inputs/margin -name 'models.joblib' -print -quit)
+          python scripts/run_dec05_partial_shadows.py --target-date 2026-12-05 --core-dir partial_core --source-metadata partial_core_metadata.json --history partial_inputs/skater/skater_games.parquet --bundle partial_inputs/atg/atg_game_shadow.joblib --team-history "$HISTORY" --margin-bundle "$BUNDLE" --out partial_shadow
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          for p in sorted(Path('partial_shadow').rglob('*.csv')):
+              if p.name in ('goalie_comparison.csv','goalie_workload_comparison.csv','goalie_consensus.csv','totals_comparison.csv','spread_comparison.csv','moneyline_comparison.csv','binary_market_comparison.csv','atg_strict_card.csv','atg_fallback_guard_card.csv','official_probability_paper_card.csv','shot_probability_paper_card.csv','boosting_calibrated_paper_card.csv'):
+                  f=pd.read_csv(p)
+                  if 'qualifies' in f and 'goalie' not in p.name:f=f[f.qualifies.eq(True)]
+                  print('=== '+str(p)+' ===')
+                  print(f.to_csv(index=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        id: research
+        with:
+          name: nhl-partial-shadows-2026-12-05
+          path: partial_shadow/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify research upload timestamp
+        env:
+          AID: ${{ steps.research.outputs.artifact-id }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,time,pandas as pd
+          from pathlib import Path
+          m=json.loads(Path('partial_shadow/manifest.json').read_text())
+          for i in range(12):
+              a=json.loads(subprocess.check_output(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts"]))['artifacts']
+              z=[x for x in a if x['id']==int(os.environ['AID'])]
+              if len(z)==1:break
+              time.sleep(5)
+          else:raise ValueError('No independent artifact metadata')
+          a=z[0]
+          assert a['name']=='nhl-partial-shadows-2026-12-05' and pd.Timestamp(m['created_at_utc'])<=pd.Timestamp(a['created_at'])<pd.Timestamp(m['first_puck_utc'])
+          print('VERIFIED PARTIAL RESEARCH',a['id'],a['created_at'])
+          PY
