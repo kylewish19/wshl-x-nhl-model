@@ -1,0 +1,5 @@
+date,game,goalie_name,team,opponent,is_home,line,over_odds,under_odds
+2026-12-05,UTA@LAK,Anton Forsberg,LAK,UTA,1,24.5,-104,-128
+2026-12-05,UTA@LAK,Karel Vejmelka,UTA,LAK,0,23.5,-132,100
+2026-12-05,DAL@VAN,Kevin Lankinen,VAN,DAL,1,22.5,-120,-110
+2026-12-05,DAL@VAN,Jake Oettinger,DAL,VAN,0,20.5,100,-132
