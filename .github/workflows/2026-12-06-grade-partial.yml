@@ -1,0 +1,28 @@
+name: Grade December 5 partial late slate
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-06-grade-partial.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - run: python scripts/grade_dec05_partial.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-partial-grade-2026-12-05
+          path: partial_grade/
+          retention-days: 90
+          if-no-files-found: error
