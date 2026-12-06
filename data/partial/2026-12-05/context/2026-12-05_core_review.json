@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-05",
+  "reviewed": true,
+  "source_note": "FanDuel screenshots; partial two-game late cohort only, schedule confirmed 10pm ET. Neutral team adjustments; final scratch and starter confirmation incomplete. No earlier Saturday outcomes permitted. Explicit aliases and defense position for Elias Nils Pettersson #25.",
+  "scratches": [],
+  "corrections": [
+    {
+      "game": "UTA@LAK",
+      "player_name": "Daniil But",
+      "snapshot_name": "Danil But"
+    },
+    {
+      "game": "UTA@LAK",
+      "player_name": "Dmitri Simashev",
+      "snapshot_name": "Dmitriy Simashev"
+    },
+    {
+      "game": "UTA@LAK",
+      "player_name": "Zac Jones",
+      "snapshot_name": "Zachary Jones"
+    },
+    {
+      "game": "DAL@VAN",
+      "player_name": "Elias Nils Pettersson #25",
+      "snapshot_name": "Elias Pettersson",
+      "position": "D"
+    }
+  ]
+}
