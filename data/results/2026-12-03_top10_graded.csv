@@ -1,0 +1,11 @@
+date,game,market,selection,line,odds_american,model_probability,result,actual,notes
+2026-12-03,FLA@TOR,spread,Toronto Maple Leafs,1.5,-205,0.7185,WIN,FLA 2-1 TOR,
+2026-12-03,NJD@OTT,spread,New Jersey Devils,1.5,-215,0.7152000000000001,WIN,NJD 5-1 OTT,
+2026-12-03,NYI@PHI,spread,Philadelphia Flyers,1.5,-265,0.71075,WIN,NYI 3-2 PHI,
+2026-12-03,BUF@CGY,spread,Calgary Flames,1.5,-196,0.7055,LOSS,BUF 4-0 CGY,
+2026-12-03,DAL@SEA,spread,Seattle Kraken,1.5,-144,0.70095,WIN,DAL 3-4 SEA,
+2026-12-03,UTA@VGK,spread,Utah Mammoth,1.5,-170,0.68475,LOSS,UTA 1-6 VGK,
+2026-12-03,CBJ@CAR,moneyline,Carolina Hurricanes,,-295,0.674475,LOSS,CBJ 3-2 CAR,
+2026-12-03,SJS@NYR,spread,San Jose Sharks,1.5,-172,0.66435,LOSS,SJS 3-10 NYR,
+2026-12-03,WSH@EDM,spread,Washington Capitals,1.5,-250,0.66415,LOSS,WSH 2-4 EDM,
+2026-12-03,MIN@LAK,spread,Los Angeles Kings,1.5,-210,0.6607,LOSS,MIN 5-3 LAK,

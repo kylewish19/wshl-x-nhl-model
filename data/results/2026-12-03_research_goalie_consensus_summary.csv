@@ -1,0 +1,4 @@
+date,cohort,source_run_id,market,model,matched_rows,settled_rows,void_rows,rows,goalscorer_rate,mean_probability,brier,log_loss,auc,paper_count,paper_wins,paper_losses,paper_voids,paper_profit_units,paper_roi,direction_wins,direction_losses,direction_voids
+2026-12-03,CLEAN_SHADOW_PREGAME,47228424709,goalie_consensus,unanimous_direction,11,11,0,11,0.6363636363636364,0.574930498495701,0.2168826904223651,0.6257784032380449,0.8214285714285714,0,0,0,0,0.0,,7,4,0
+2026-12-03,CLEAN_SHADOW_PREGAME,47228424709,goalie_consensus,unanimous_v03_gate,3,3,0,3,1.0,0.6063815761152218,0.15549377255353078,0.5009931535582263,,3,3,0,0,2.4464237516869094,0.8154745838956364,3,0,0
+2026-12-03,CLEAN_SHADOW_PREGAME,47228424709,goalie_consensus,unanimous_all_gates,2,2,0,2,1.0,0.6166950211620036,0.1474410687537887,0.48406262954271084,,2,2,0,0,1.6771929824561405,0.8385964912280702,2,0,0

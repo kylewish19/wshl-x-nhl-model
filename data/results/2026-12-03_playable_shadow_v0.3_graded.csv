@@ -1,0 +1,4 @@
+date,game,market,selection,line,odds_american,model_probability,calibrated_probability,result,profit_units,actual,notes
+2026-12-03,NJD@OTT,total,Over,5.5,-114,0.60845,0.60845,WIN,0.8771929824561403,NJD 5-1 OTT,
+2026-12-03,SJS@NYR,total,Under,6.5,-122,0.60125,0.60125,LOSS,-1.0,SJS 3-10 NYR,
+2026-12-03,DAL@SEA,total,Under,6.5,-130,0.59835,0.59835,LOSS,-1.0,DAL 3-4 SEA,

@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-03",
+  "status": "PENDING_LEDGER_REVIEW",
+  "source_core_run": 47228218494,
+  "source_core_artifact": 15785906711,
+  "core_lock_hash": "69320d37be084779942c11f1a0f70b157794aa642c31df9986e534077f435cad",
+  "games": 12,
+  "official": {
+    "top10": {
+      "wins": 4,
+      "losses": 6,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0.4,
+      "expected_wins": 6.899325,
+      "brier": 0.30739597281250003,
+      "profit_units": -3.97527590787097,
+      "roi": -0.397527590787097
+    },
+    "playable": {
+      "wins": 15,
+      "losses": 16,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0.4838709677419355,
+      "expected_wins": 16.11916542308534,
+      "brier": 0.23151893508805116,
+      "profit_units": 1.3854229349431542,
+      "roi": 0.044691062417521105
+    },
+    "playable_shadow_v0.3": {
+      "wins": 1,
+      "losses": 2,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0.3333333333333333,
+      "expected_wins": 1.8080500000000002,
+      "brier": 0.2909452291666667,
+      "profit_units": -1.1228070175438596,
+      "roi": -0.3742690058479532
+    }
+  },
+  "blend_top10": {
+    "wins": 6,
+    "losses": 4,
+    "voids": 0,
+    "pushes": 0,
+    "hit_rate": 0.6,
+    "expected_wins": 4.324739336930826,
+    "brier": 0.264345037722335,
+    "profit_units": 5.0,
+    "roi": 0.5
+  },
+  "atg_consensus": {
+    "wins": 0,
+    "losses": 0,
+    "voids": 0,
+    "pushes": 0,
+    "hit_rate": null,
+    "expected_wins": 0.0,
+    "brier": null,
+    "profit_units": 0.0,
+    "roi": null
+  },
+  "research_status": "PROPOSED_LEDGER_REVIEW",
+  "research_source": {
+    "run_id": 47228424709,
+    "artifact_id": 15785537656,
+    "lock_hash": "016a171bfedcd6bae3acb6c63bd36f8908c59d97669e263a3607be9d45bc1e1b"
+  },
+  "canonical_records_changed": false,
+  "prior_ledger_hashes": {
+    "data/results/season_summary.csv": "bb3b3d29b7ae4431ce445c59e2e4f02b622c9eacaeb47c92c6354d6bc5f7f509",
+    "data/results/prospective_shadow_ledger.csv": "579ed5a3599dd5bd71006ae3dd0fdf79565eeba63b9aa665e2b76beacb4c6a78",
+    "data/results/goalie_consensus_ledger.csv": "2011492330fbf03b9bcc125fa04297f73d8d8884b0a77a01f360a969ba510129",
+    "data/results/atg_basis_ledger.csv": "08dc83acd4b819ec2b8e341e4eed8c7fbcb670162245e2399d6b6ae7e69b0cb1",
+    "data/results/moneyline_prospective_game_cohort.csv": "0b95377411b18d24dc3a85eca72897c1adc91363b147a1ccb4f7a80d85306c2e",
+    "data/results/2026-11-29_moneyline_calibration_game_cohort.csv": "b37e21d03a630e12ce8a53df8db9b0cde1cd4f4a7d34ea320b9d57f865a7ff06"
+  },
+  "prior_season_sha256": "bb3b3d29b7ae4431ce445c59e2e4f02b622c9eacaeb47c92c6354d6bc5f7f509",
+  "outcome_hashes": {
+    "skaters.parquet": "cde41fb16a7d47f3e80a8c2ae8c2a8ec838df50fe60908ba2a68ae8e264afa16",
+    "teams.parquet": "7a3cf1a33cc445e2246830ff2b8a57a12c882e3f75405dee5887d7b240d9262b",
+    "goalies.parquet": "c47c780c1eea0bc6d8ad11dbc4ce22a6f054b60af3a6fdbfa1b4e76d945fcc1e"
+  },
+  "output_hashes": {
+    "official/proposed_moneyline_prospective_game_cohort.csv": "cd54c5f23a0ccdaee402cbba1f3d7dec2d956c41e361c1905f99d37eef47be6f",
+    "official/atg_consensus_graded.csv": "a50f477fe386f8cf68176ae114eb736dc53c48a1c58a263a53cd10e3ba3d5a3a",
+    "official/proposed_season_summary.csv": "1ef8a84b7c979f903296039097363ef6935ea24e3d3d7a74b6192cbf22c7f4cd",
+    "official/atg_blend_top10_graded.csv": "23b2bf2d08537f1e74808b904050d2e91d388f70b44f8e8dc15f2edf70f905e1",
+    "official/2026-12-03_playable_shadow_v0.3_graded.csv": "2d699cb8925d8fcb8d05947ce29c494ff8d75eca51e23f90eaa691b45e074dc9",
+    "official/2026-12-03_top10_graded.csv": "c5b3953ceacb65aaee45359b15a03fccc573ce2fd109c75fa1f6c5433a72700f",
+    "official/final_scores.csv": "d5d6b0ce975e5ab5591ea565b670e2eb12b776287ade9f97b24358208ee6b51d",
+    "official/2026-12-03_playable_graded.csv": "bd8457d960945affdf6d0703754d57b147a9a68f12461e99b69e623e026ec42c",
+    "official/moneyline_game_cohort.csv": "09aae745c696c8b6f3d62eac7329931d873af9c94272271f3179d2687c843b7d",
+    "research/atg_graded.csv": "889cc7dc7b9567e737513d9b86abfdf5c97f65fee314cb9c3abd9fd14a72b60e",
+    "research/moneyline_graded.csv": "ba1960cc053f4ba96e0821dad6a7433a74a5abaf5dcf0a1fdf64c2c747d36502",
+    "research/atg_strict_consensus_ledger.csv": "5bb2c329bbceefa6e1303a0e60c37ac62e2152189a2242e77e939b45ba337120",
+    "research/totals_graded.csv": "893222b4e9a19f09dfd18a9a60e732ed7129bd3689923396477fd138d7531432",
+    "research/goalies_graded.csv": "7fbd3900bd457e5791cf40a8aa6adef982373a45040a73169554453bb51f4782",
+    "research/cumulative.csv": "715d4ae9d95f181e12f89b8e8ab4ddf84834e3d2ab1258fdbac6a66773f3557e",
+    "research/spreads_graded.csv": "21e6b93621ce83fb97ba9f472d079ef7e0078de9284f6a98cf4636080fd4f157",
+    "research/goalie_consensus_ledger.csv": "94d865df9d372c426912dad2081d432f6872555cb82626810c0c10db2e040e66",
+    "research/goalie_consensus_graded.csv": "6cd1778c16ab559d97f2951ddca6c1da109344100c4c588225dc9727853990a3",
+    "research/atg_fallback_guard_ledger.csv": "1d233b240b11669b3b80e0dc50c6247c4602e974ef6706b9552944e4e10296e0",
+    "research/binary_market_graded.csv": "a826ba61227160d52842180209b62667165e208dfe6cb3ac563ea7cea5a7f426",
+    "research/atg_basis_summary.csv": "b28104337508caa76c2682834edeacf0bce4b1ed0ffaef0b863a99431e11f79b",
+    "research/goalie_consensus_summary.csv": "715f893d082a539b827abd5902e67d1a5188f1a2d6c08435e9ce5abd08847a0b",
+    "research/atg_basis_ledger.csv": "1f7037c7d8bfaa221f721d858606b2585e36476a790c8bf7e43d39f0325d3be7",
+    "research/goalie_workload_graded.csv": "bfa864882afc6f985f6b3e7f58f9ddcc341ce90dab8ff8d129ae56586a844f62",
+    "research/atg_basis_cumulative.csv": "0b66dcbf7453c4193b6cb35511aa20f2d065455e8df4961ed518beda61dc2b46",
+    "research/manifest.json": "f13303f45b9577af194ee6a334ade33ff635dcb0b775e4bf9b9af28d50c85435",
+    "research/prospective_ledger.csv": "c915d007b72f45495bfbbcd0438a7f21916668fd389c95ed0a6a1ad02c725075",
+    "research/atg_strict_graded.csv": "e60e49c67f2a2344ce92efce3f5b78e9f00fb8c094a366005ed41f08d985c825",
+    "research/atg_basis_graded.csv": "6f0622a04338179113b70b09588e410bed3d9631d69205a602bb11da2405d00e",
+    "research/summary.csv": "3f91271693efb71180bcf55994ce5fc564300be6c0292eba3ee397207070e70f"
+  }
+}
