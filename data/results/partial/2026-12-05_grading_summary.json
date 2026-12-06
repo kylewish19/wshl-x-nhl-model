@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-05",
+  "cohort": "PARTIAL_LATE_TWO_GAME_RESEARCH",
+  "source_run": 47598405363,
+  "core_artifact": 15965672955,
+  "research_artifact": 15965767057,
+  "games": [
+    "DAL@VAN",
+    "UTA@LAK"
+  ],
+  "cards": {
+    "top10": {
+      "wins": 5,
+      "losses": 5,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0.5,
+      "expected_wins": 5.793534643921957,
+      "brier": 0.28080676041906466,
+      "profit_units": -1.396913366687957,
+      "roi": -0.13969133666879568
+    },
+    "playable": {
+      "wins": 1,
+      "losses": 5,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0.16666666666666666,
+      "expected_wins": 2.602136775748376,
+      "brier": 0.18210975093180207,
+      "profit_units": -4.166666666666667,
+      "roi": -0.6944444444444445
+    },
+    "playable_shadow_v0.3": {
+      "wins": 0,
+      "losses": 1,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0,
+      "expected_wins": 0.2989737664089082,
+      "brier": 0.08938531300072841,
+      "profit_units": -1,
+      "roi": -1
+    }
+  },
+  "official_records_changed": false,
+  "personal_bets_confirmed": false,
+  "hashes": {
+    "playable_graded.csv": "524b59f81cb1667f3526b6811c43b405d5a04231c20e89390c52a80178afd750",
+    "goalie_consensus_graded.csv": "32fa4da012fc893538c261d1e63b4524368f0308f790f1ac77a710002a304383",
+    "spreads_graded.csv": "b8e1c13fba0f6a597089bc64f29b2bb252b78c67373a2b857710badfc6c0a518",
+    "final_scores.csv": "55d16f2d9bb9dfc8a07d582f1c48d6b30ba314a3f7f359b82d3459b1ff017aeb",
+    "moneyline_graded.csv": "6c2a44c964bc38094b597136b345e93461a292518d7c89406e23eb0d410f9c4b",
+    "playable_shadow_v0.3_graded.csv": "72683ee2896bbec3c164cb4c211daf8b4e4a403ebfc3b230273991155343a3ca",
+    "goalie_workload_graded.csv": "754f0d492f14233b216e1a35f5fe9850c05368c8afe74d42b4e3b1577a4e27a5",
+    "research_summary.csv": "660ce55bd2a52461b5270db750b62e6c826edaa67f61811cd559bf9284a71287",
+    "atg_strict_graded.csv": "2ecb59143471e90cd494eaf61fe903ca89f905031a416702a3cefbb6c6295198",
+    "top10_graded.csv": "861b0856b6405e7d15414ec7a6b7484b09c6753daabaf9a2d5787206c8b119db",
+    "totals_graded.csv": "49c84f122028a8f763df7c11e9b54ae253171b719cfbd66e484bc7e70e99b4f6",
+    "atg_graded.csv": "708d6e8f8503cf663f1460d94b231d8f002490f8e9c934743819a299645bb2da",
+    "goalies_graded.csv": "4eeeb8aca94614aee254eb46f226155fe2baf030d5fb143ee88f05d83fd8b3a5",
+    "strict_candidates.csv": "51d57ba5eba15de9275b8e940a1fe5fd938dd617423b33ac13adb6c8baa0948c",
+    "binary_market_graded.csv": "c3919894cb94e27e7ce176dd94c99dbb20222025dc89cfe129e89b273743f006"
+  },
+  "grading_run": 47664293017,
+  "grading_artifact": 15993921731,
+  "grading_artifact_sha256": "590124da04253184346d30bdebbd123285f12756035db7633192f72d455c4de6",
+  "primary_candidates": {
+    "wins": 0,
+    "losses": 2,
+    "profit_units": -2,
+    "personal_bets_confirmed": false,
+    "picks": [
+      {
+        "pick": "Jake Oettinger Over 20.5 saves",
+        "odds": 100,
+        "actual": "10 saves",
+        "result": "LOSS"
+      },
+      {
+        "pick": "Vancouver ML",
+        "odds": 300,
+        "actual": "DAL 5-2 VAN",
+        "result": "LOSS"
+      }
+    ]
+  },
+  "history_backfill": {
+    "private_run": 47664195848,
+    "days": [
+      {
+        "date": "2026-12-04",
+        "games": 4,
+        "unpriced": 4,
+        "team_rows": 8,
+        "goalie_rows": 8,
+        "skater_rows": 144
+      },
+      {
+        "date": "2026-12-05",
+        "games": 12,
+        "unpriced": 10,
+        "team_rows": 24,
+        "goalie_rows": 24,
+        "skater_rows": 432
+      }
+    ],
+    "official_records_changed": false
+  }
+}
