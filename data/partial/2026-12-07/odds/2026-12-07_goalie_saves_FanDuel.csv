@@ -1,0 +1,6 @@
+date,game,goalie_name,team,opponent,is_home,line,over_odds,under_odds
+2026-12-07,NJD@NYR,Connor Hellebuyck,NJD,NYR,0,23.5,-102,-130
+2026-12-07,NJD@NYR,Joonas Korpisalo,NYR,NJD,1,25.5,-112,-118
+2026-12-07,CBJ@TBL,Andrei Vasilevskiy,TBL,CBJ,1,22.5,-108,-122
+2026-12-07,CBJ@TBL,Jet Greaves,CBJ,TBL,0,24.5,-128,-104
+2026-12-07,WSH@VAN,Leevi Merilainen,VAN,WSH,1,23.5,-130,-102
