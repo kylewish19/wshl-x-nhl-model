@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07",
+  "reviewed": true,
+  "source_note": "FanDuel screenshot prices only. NHL.com projected lineups https://www.nhl.com/news/nhl-lineup-projections-2026-27-season and Daily Faceoff https://www.dailyfaceoff.com/starting-goalies/2026-12-07. COL@NYI 1pm ET excluded; remaining three games 7pm/7pm/9pm ET. Prior-only partial research, no same-day outcomes. Hellebuyck, Korpisalo, Greaves and Merilainen confirmed; Vasilevskiy likely. No Washington goalie price supplied. Denton Mateychuk reported injured; exclude. Elias Nils Pettersson #25 defenseman distinguished from injured forward. Final lineups not all confirmed; neutral context adjustments.",
+  "scratches": [
+    "Denton Mateychuk"
+  ],
+  "corrections": [
+    {
+      "game": "NJD@NYR",
+      "player_name": "Anton Silayev",
+      "snapshot_name": "Anton Silaev"
+    },
+    {
+      "game": "CBJ@TBL",
+      "player_name": "Jakob Pelletier",
+      "snapshot_name": "Jacob Pelletier"
+    },
+    {
+      "game": "WSH@VAN",
+      "player_name": "Braeden Cootes",
+      "snapshot_name": "Braden Cootes"
+    },
+    {
+      "game": "WSH@VAN",
+      "player_name": "Elias Nils Pettersson #25",
+      "snapshot_name": "Elias Pettersson",
+      "position": "D"
+    }
+  ]
+}
