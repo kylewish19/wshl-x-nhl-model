@@ -1,0 +1,31 @@
+name: Expanded frozen residual audit through Dec7
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-08-residual-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - run: python scripts/audit_dec08_goalie_residuals.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-residual-diagnostic-2026-12-08
+          path: |
+            diagnostic/report.json
+            diagnostic/goalie_residuals.csv
+            diagnostic/spread_residuals.csv
+          retention-days: 90
+          if-no-files-found: error
