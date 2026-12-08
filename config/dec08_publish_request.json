@@ -1,0 +1,4 @@
+{
+  "mode": "idle",
+  "note": "After manual review, set mode=publish, date, grade_run, grade_artifact, size_bytes and zip_digest."
+}
