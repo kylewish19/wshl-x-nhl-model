@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-08",
+  "reviewed": true,
+  "source_note": "FanDuel screenshot prices only. Full ten-game slate; first puck 19:00 ET. NHL.com projected lineups https://www.nhl.com/news/nhl-lineup-projections-2026-27-season and Daily Faceoff https://www.dailyfaceoff.com/starting-goalies reviewed. 15 of 20 confirmed, Knight/Saros/Wedgewood/Kokko likely; Anaheim unconfirmed and no saves price supplied. Alexander Holtz and Isak Rosen listed out; Demidov and Lapierre game-time decisions, retain subject to participation. Neutral team adjustments; no same-day outcomes. Kokko alias already supported. Final scratches not exhaustive.",
+  "scratches": [
+    "Alexander Holtz",
+    "Isak Rosen"
+  ],
+  "corrections": [
+    {
+      "game": "NYR@CAR",
+      "player_name": "Sebastian Aho (CAR)",
+      "snapshot_name": "Sebastian Aho"
+    },
+    {
+      "game": "VGK@MTL",
+      "player_name": "Mitchell Marner",
+      "snapshot_name": "Mitch Marner"
+    },
+    {
+      "game": "NSH@CGY",
+      "player_name": "Matt Coronato",
+      "snapshot_name": "Matthew Coronato"
+    },
+    {
+      "game": "NSH@CGY",
+      "player_name": "Jake Middleton",
+      "snapshot_name": "Jacob Middleton"
+    },
+    {
+      "game": "COL@STL",
+      "player_name": "Nicolas Roy",
+      "snapshot_name": "Nicholas Roy"
+    },
+    {
+      "game": "EDM@MIN",
+      "player_name": "Connor Murphy (EDM)",
+      "snapshot_name": "Connor Murphy"
+    },
+    {
+      "game": "SEA@SJS",
+      "player_name": "Alex Wennberg",
+      "snapshot_name": "Alexander Wennberg"
+    },
+    {
+      "game": "SEA@SJS",
+      "player_name": "Frederick Gaudreau",
+      "snapshot_name": "Freddy Gaudreau"
+    },
+    {
+      "game": "SEA@SJS",
+      "player_name": "Josh Mahura",
+      "snapshot_name": "Joshua Mahura"
+    }
+  ]
+}
