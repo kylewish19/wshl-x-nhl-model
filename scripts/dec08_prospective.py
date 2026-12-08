@@ -44,7 +44,7 @@ def goalie_board(bundle,b,starts,teams,date):
             sides=[(s,price_fields(q,int(r[odds]),.04)) for s,q,odds in [("Over",p,"over_odds"),("Under",1-p,"under_odds")]]
             side,fields=max(sides,key=lambda k:k[1]["expected_roi"])
             rows.append(dict(date=date,game=r.game,goalie_id=str(r.goalie_id),goalie_name=r.goalie_name,team=r.team,line=r.line,model=name,over_probability=p,expected_shots=float(v["shots"][i]),expected_saves=float(v["saves"][i]),selection=side,**fields))
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows,columns=["date","game","goalie_id","goalie_name","team","line","model","over_probability","expected_shots","expected_saves","selection","probability","odds_american","edge","expected_roi","qualifies"])
 
 def atg_board(bundle,b,date):
     if not b.date.astype(str).eq(date).all() or b.duplicated(["game","player_id"]).any():raise ValueError("Invalid ATG board")
@@ -66,11 +66,12 @@ def pregame(req,archive,out):
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp);core=root/"core";research=root/"research";frozen=root/"bundle"
         cm=artifact(req["core_run"],req["core_artifact"],"nhl-core-slate-"+date,core)
-        rm=artifact(req["research_run"],req["research_artifact"],"nhl-unified-shadow-"+date,research)
+        rm=artifact(req["research_run"],req["research_artifact"],"unified-daily-shadows-"+date,research)
         lock=load_json(core/(date+"_lock_manifest.json"));m=load_json(research/"manifest.json")
         if lock["date"]!=date or m["date"]!=date or m["core_artifact_id"]!=cm["id"] or m["core_run_id"]!=req["core_run"]:raise ValueError("Source chain mismatch")
         if lock["status"]!="PREGAME_PENDING_ARTIFACT_VERIFICATION" or m["status"]!="PREGAME_PENDING_ARTIFACT_VERIFICATION":raise ValueError("Not full pregame sources")
         verify_hashes(core,lock["hashes"]);verify_hashes(research,m["output_hashes"])
+        if digest(core/(date+"_core_candidates.csv"))!=m["source_hashes"]["candidates"] or digest(core/(date+"_goalie_predictions.csv"))!=m["source_hashes"]["goalie"]:raise ValueError("Source member mismatch")
         c=pd.read_csv(core/(date+"_core_candidates.csv"))
         games=set(c.game);first=live_cutoff(date,games)
         if any(pd.Timestamp(a["created_at"])>=first for a in [cm,rm]) or pd.Timestamp(lock["first_puck_utc"])!=first or pd.Timestamp(m["first_puck_utc"])!=first:raise ValueError("Cutoff mismatch")
