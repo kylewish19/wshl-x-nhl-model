@@ -1,0 +1,18 @@
+{
+  "status": "FROZEN_RESEARCH_ONLY",
+  "first_eligible_date": "2026-12-09",
+  "run_id": 48183135361,
+  "artifact_id": 16228920643,
+  "size_bytes": 89713,
+  "zip_digest": "sha256:7a13768c2da915597e6907145ed5f03cc84f6aca33c1a27fa73964b4c7c5c9b3",
+  "bundle_sha256": "d38ecb53880e7ae603f690f66b2c1b92a5cc9140bba961964b8969bae72bf1b8",
+  "source_commit": "0aa76fa2cab66a81d5fe7fcd5c5bf368b5d61ca2",
+  "goalie_models": [
+    "team_pace",
+    "team_pace_schedule"
+  ],
+  "atg_model": "low_history_logistic",
+  "goalie_edge": 0.04,
+  "atg_edge": 0.05,
+  "ev_floor": 0.05
+}
