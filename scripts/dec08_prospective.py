@@ -88,6 +88,25 @@ def matched_atg_controls(new,source):
             rows.append(dict(date=r.date,game=r.game,player_id=int(r.player_id),player_name=r.player_name,team=r.team,model_basis=r.model_basis,model=model,**fields))
     return pd.DataFrame(rows,columns=new.columns)
 
+def attach_frozen_workload(controls,core,research):
+    keys=["date","game","goalie_id","team","line"]
+    out=controls.copy()
+    for model,source in [("v0_2",core),("v0_3",research)]:
+        col=model+"_expected_shots"
+        x=source[keys+[col]].rename(columns={col:"frozen_shots"})
+        z=out[out.model.eq(model)][keys].merge(x,on=keys,how="left",validate="one_to_one")
+        if z.frozen_shots.isna().any():raise ValueError("Missing frozen workload")
+        out.loc[out.model.eq(model),"expected_shots"]=z.frozen_shots.to_numpy()
+    return out
+
+def attach_actual_workload(graded,starts):
+    keys=["date","game","goalie_id"]
+    x=graded.merge(starts[keys+["shots_against"]],on=keys,how="left",validate="many_to_one")
+    played=x.result.ne("VOID")
+    if x.loc[played,"shots_against"].isna().any() or x.loc[played,"shots_against"].lt(x.loc[played,"saves"]).any():
+        raise ValueError("Missing or invalid goalie shot outcome")
+    return x
+
 def pregame(req,archive,out):
     cfg=load_json(CONFIG);date=req["date"]
     if date<cfg["first_eligible_date"]:raise ValueError("Not fresh research date")
@@ -110,11 +129,15 @@ def pregame(req,archive,out):
         b=joblib.load(p)
         tp,gp,hm=history(Path(archive),date,root,False)
         if hm["prepared_hashes"]!=lock["history"]["prepared_hashes"]:raise ValueError("Original history parity not established")
-        gb=goalie_board(b["goalie"],pd.read_csv(core/(date+"_goalie_predictions.csv"),dtype={"goalie_id":str,"date":str}),pd.read_parquet(gp),pd.read_parquet(tp),date)
+        original=pd.read_csv(core/(date+"_goalie_predictions.csv"),dtype={"goalie_id":str,"date":str})
+        original_v3=pd.read_csv(core/(date+"_goalie_v03_research.csv"),dtype={"goalie_id":str,"date":str})
+        if digest(core/(date+"_goalie_v03_research.csv"))!=m["source_hashes"]["research"]:raise ValueError("Research source mismatch")
+        gb=goalie_board(b["goalie"],original,pd.read_parquet(gp),pd.read_parquet(tp),date)
         ab=atg_board(b["atg"],pd.read_csv(research/"atg/matched_prices.csv"),date)
         # Keep original comparators locked alongside the new models. If an old
         # research component failed, no paired comparison may be manufactured.
         gc,common=matched_goalie_controls(gb,pd.read_csv(research/"goalie_comparison.csv",dtype={"goalie_id":str,"date":str}),pd.read_csv(research/"goalie_workload_comparison.csv",dtype={"goalie_id":str,"date":str}))
+        gc=attach_frozen_workload(gc,original,original_v3)
         ac=matched_atg_controls(ab,pd.read_csv(research/"atg/matched_prices.csv"))
         out.mkdir()
         gb.to_csv(out/"goalie.csv",index=False);ab.to_csv(out/"atg.csv",index=False)
@@ -145,12 +168,14 @@ def grade(req,out):
         ac=pd.read_csv(root/"atg_controls.csv",dtype={"date":str})
         if len(gc)!=m["goalie_control_rows"] or len(ac)!=m["atg_control_rows"] or len(common)!=m["common_goalie_lines"]:raise ValueError("Control coverage")
         gd,gs=grade_goalies(gb,starts,f)
+        gd=attach_actual_workload(gd,starts)
         out.mkdir();gd.to_csv(out/"goalie_graded.csv",index=False)
         keys=["date","game","goalie_id","team","line"]
         common_new=gb.merge(common,on=keys,validate="many_to_one")
         paired=pd.concat([common_new,gc],ignore_index=True)
         if len(paired):
             pg,ps=grade_goalies(paired,starts,f)
+            pg=attach_actual_workload(pg,starts)
             pg.to_csv(out/"goalie_paired_graded.csv",index=False)
             ps.to_csv(out/"goalie_paired_summary.csv",index=False)
         ab=pd.concat([ab,ac],ignore_index=True)
