@@ -1,0 +1,75 @@
+name: Dec8 challengers fresh prospective research
+on:
+  push:
+    paths:
+      - 'config/dec08_prospective_request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read request
+        id: request
+        run: |
+          python - <<'PY'
+          import json,os,datetime
+          r=json.load(open('config/dec08_prospective_request.json'))
+          mode=r['mode']
+          assert mode in ('idle','pregame','grade')
+          date=r.get('date','')
+          if mode!='idle':assert datetime.date.fromisoformat(date).isoformat()==date
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f'mode={mode}\ndate={date}\n')
+          PY
+      - if: steps.request.outputs.mode != 'idle'
+        run: pip install -r requirements.txt && pip install -e .
+      - if: steps.request.outputs.mode != 'idle'
+        run: pytest -q
+      - if: steps.request.outputs.mode == 'pregame'
+        run: python scripts/restore_frozen_inputs.py --key team_goalie --dest pinned/team
+      - if: steps.request.outputs.mode != 'idle'
+        run: python scripts/dec08_prospective.py --request config/dec08_prospective_request.json --archive pinned/team --out prospective_output
+      - if: steps.request.outputs.mode == 'pregame'
+        uses: actions/upload-artifact@v4
+        id: lock
+        with:
+          name: dec08-prospective-${{ steps.request.outputs.date }}
+          path: prospective_output/
+          retention-days: 90
+          if-no-files-found: error
+      - if: steps.request.outputs.mode == 'pregame'
+        env:
+          AID: ${{ steps.lock.outputs.artifact-id }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,time,pandas as pd
+          m=json.load(open('prospective_output/manifest.json'))
+          for i in range(12):
+              rows=json.loads(subprocess.check_output(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts"]))['artifacts']
+              a=[a for a in rows if a['id']==int(os.environ['AID'])]
+              if len(a)==1:break
+              time.sleep(5)
+          else:raise ValueError('No independent lock metadata')
+          assert pd.Timestamp(m['created_utc'])<=pd.Timestamp(a[0]['created_at'])<pd.Timestamp(m['first_puck_utc'])
+          print('VERIFIED FRESH LOCK',a[0]['id'],a[0]['created_at'])
+          PY
+      - if: steps.request.outputs.mode == 'grade'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dec08-prospective-grade-${{ steps.request.outputs.date }}
+          path: prospective_output/
+          retention-days: 90
+          if-no-files-found: error
