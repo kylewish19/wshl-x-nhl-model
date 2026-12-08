@@ -1,4 +1,4 @@
 {
   "mode": "idle",
-  "note": "Publication workflow smoke only; no fresh slate or grade available. After review set mode=publish,date,grade_run,grade_artifact,size_bytes,zip_digest."
+  "note": "Final workload-metric smoke; no new data publication. Reviewed publish requires date, grade_run, grade_artifact, size_bytes and zip_digest."
 }
