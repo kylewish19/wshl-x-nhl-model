@@ -29,3 +29,5 @@ jobs:
             diagnostic/spread_residuals.csv
           retention-days: 90
           if-no-files-found: error
+
+# Run corrected partial outcome join.
