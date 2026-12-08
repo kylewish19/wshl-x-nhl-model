@@ -21,3 +21,27 @@ def test_previous_season_gp_is_not_current_season():
     h=pd.DataFrame(dict(game_id=[1,2,3,4],player_id=[5,5,5,6],season=["20242025","20242025","20252026","20252026"]))
     f=prior_season_gp(h,h)
     assert f.previous_season_gp.tolist()==[0,0,2,0]
+
+def test_prospective_paired_controls():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+    from dec08_prospective import matched_goalie_controls,matched_atg_controls
+    from wshlx_nhl.daily_shadow import price_fields
+    k=dict(date="2026-12-09",game="A@B",goalie_id="1",team="A",line=24.5)
+    new=pd.DataFrame([{**k,"model":n} for n in ["team_pace","team_pace_schedule"]])
+    existing=pd.DataFrame([{**k,"model":n} for n in ["v0_1","v0_2","v0_3"]])
+    workload=pd.DataFrame([{**k,"model":n} for n in ["poisson_empirical","short_mixture_empirical"]])
+    control,common=matched_goalie_controls(new,existing,workload)
+    assert len(control)==5 and len(common)==1
+    with pytest.raises(ValueError):matched_goalie_controls(new,existing,workload.iloc[:1])
+    row=dict(date="2026-12-09",game="A@B",player_id=2,player_name="Player",team="A",model_basis="limited_history_fallback",odds_american=500)
+    a=pd.DataFrame([{**row,"model":"low_history_logistic",**price_fields(.2,500,.05)}])
+    source=row.copy()
+    for m,p in [("official_probability",.25),("shot_probability",.15),("boosting_calibrated",.12)]:
+        source[m]=p;source[m+"_qualifies"]=price_fields(p,500,.05)["qualifies"]
+    z=matched_atg_controls(a,pd.DataFrame([source]))
+    assert len(z)==3 and z.qualifies.sum()==1
+    assert matched_atg_controls(a.iloc[:0],pd.DataFrame([source])).empty
+    source["official_probability_qualifies"]=False
+    with pytest.raises(ValueError):matched_atg_controls(a,pd.DataFrame([source]))
