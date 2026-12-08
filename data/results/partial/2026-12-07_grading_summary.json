@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-07",
+  "cohort": "PARTIAL_EVENING_THREE_GAME_RESEARCH",
+  "source_run": 47931427764,
+  "core_artifact": 16109103159,
+  "research_artifact": 16110710230,
+  "games": [
+    "CBJ@TBL",
+    "NJD@NYR",
+    "WSH@VAN"
+  ],
+  "cards": {
+    "top10": {
+      "wins": 2,
+      "losses": 8,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0.2,
+      "expected_wins": 6.045440386809457,
+      "brier": 0.3140249806295151,
+      "profit_units": -7.2235908921239265,
+      "roi": -0.7223590892123927
+    },
+    "playable": {
+      "wins": 0,
+      "losses": 8,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0,
+      "expected_wins": 3.6528876749872166,
+      "brier": 0.239350032469979,
+      "profit_units": -8,
+      "roi": -1
+    },
+    "playable_shadow_v0.3": {
+      "wins": 0,
+      "losses": 1,
+      "voids": 0,
+      "pushes": 0,
+      "hit_rate": 0,
+      "expected_wins": 0.55705,
+      "brier": 0.31030470250000003,
+      "profit_units": -1,
+      "roi": -1
+    }
+  },
+  "official_records_changed": false,
+  "personal_bets_confirmed": false,
+  "hashes": {
+    "atg_graded.csv": "38e028144a4564adc06cf42b79a8eb6adc1a2cbcae7ca789ef9e015592205809",
+    "moneyline_graded.csv": "decbaff9c2908e7573cf76a4e0eb301b5261e799e16ad623c42e975ec87b5759",
+    "totals_graded.csv": "8340d3869161692f760a09c17b34c5aa773a7eb79a3750fc544f3159b06d6feb",
+    "goalies_graded.csv": "108a1f0a1a0ec622a9c0c553ab7d1e48d8acb2543a42e953fc5da812682aa10a",
+    "spreads_graded.csv": "cfb9fb78b93fd80f39dcf9f1a66f57ca9f4c3f0774a7f3c99776915d27239455",
+    "playable_graded.csv": "4baee47d61ba8ee4508bb753eb2c8d98bf6928cec56914e3912c88a94ab65244",
+    "goalie_consensus_graded.csv": "770694fa7b02c42ac9e98ed61dfc369cf4b62f0a40950586a5607aed7fd79352",
+    "playable_shadow_v0.3_graded.csv": "1c626730b9afa2fa47ad67d0414020da7080e5e2932a5ea996da64229f656182",
+    "strict_candidates.csv": "630bc30add55ede213531404fb2d031787454e79631ec76e88b2195d9c5bad1d",
+    "binary_market_graded.csv": "712897e34c87845cd95ad59a72b235f860eab74c9918c1d24a7d1fa31d85e8f7",
+    "final_scores.csv": "cfd35ce39b91198f5ade358f6478050518f627fec22dd80c5a4076fbe3d17d0f",
+    "goalie_workload_graded.csv": "b750f1f0688b85a07a0e18aa3e8742fa2cc540fa647e7dc43a9b79aa69dd2ddf",
+    "top10_graded.csv": "2bbc04d959288d8a87485684e93d4c3c88afadc7c2934fe468672cb3a5adb150",
+    "research_summary.csv": "64336db6e139c1a1209449f6f99d6b03c643a48678026fb2f1ab15476df480ff",
+    "atg_strict_graded.csv": "d11c5d6ca342e3dc075d78cc43854fa0be30d77ae5144470fc1104cb5eddb101"
+  },
+  "grading_run": 48181310120,
+  "grading_artifact": 16225029443,
+  "grading_artifact_sha256": "9d8fe9dd6dfbfe833b87f9113613d25c9476d627dcb6058373ea659d95ac1854",
+  "primary_candidates": {
+    "wins": 0,
+    "losses": 1,
+    "profit_units": -1,
+    "personal_bets_confirmed": false
+  },
+  "highlighted_candidates": {
+    "wins": 0,
+    "losses": 4,
+    "profit_units": -4,
+    "personal_bets_confirmed": false
+  },
+  "history_backfill": {
+    "private_run": 48181333604,
+    "games": 4,
+    "unpriced": 1,
+    "team_rows": 8,
+    "goalie_rows": 8,
+    "skater_rows": 144
+  }
+}
