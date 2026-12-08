@@ -1,0 +1,37 @@
+name: Publish reviewed Dec8 prospective research
+on:
+  push:
+    paths:
+      - 'config/dec08_publish_request.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nhl-dec08-research-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - run: python scripts/publish_dec08_research.py --request config/dec08_publish_request.json
+      - name: Commit only separate research records
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/results/dec08_prospective
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --name-only | python -c 'import sys; assert all(x.startswith("data/results/dec08_prospective/") for x in sys.stdin.read().splitlines())'
+          git commit -m "Publish verified separate Dec8 research grade"
+          git push origin HEAD:main
