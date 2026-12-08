@@ -1,0 +1,39 @@
+name: December 8 pace and low-history challenger research
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-08-challenger-benchmark.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - run: |
+          python scripts/restore_frozen_inputs.py --key team_goalie --dest pinned/team
+          python scripts/restore_frozen_inputs.py --key skater_history --dest pinned/skater
+          python scripts/restore_frozen_inputs.py --key atg_bundle --dest pinned/atg
+      - run: python scripts/benchmark_dec08_challengers.py --archive pinned/team --skater pinned/skater/skater_games.parquet --atg-bundle pinned/atg/atg_game_shadow.joblib --out research_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dec08-fixed-pace-atg-challenger-research
+          path: |
+            research_output/manifest.json
+            research_output/goalie_metrics.csv
+            research_output/atg_metrics.csv
+            research_output/research_bundle.joblib
+          retention-days: 90
+          if-no-files-found: error
