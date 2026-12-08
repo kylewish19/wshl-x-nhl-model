@@ -1,0 +1,455 @@
+{
+  "status": "HISTORICAL_DIAGNOSTIC_ONLY",
+  "train": [
+    "20222023",
+    "20232024"
+  ],
+  "calibration": "20242025",
+  "evaluation": [
+    "20252026",
+    "20262027 through Nov24"
+  ],
+  "goalie_candidate": "team_pace_schedule",
+  "atg_candidate": "low_history_logistic",
+  "historical_prices_available": false,
+  "official_changed": false,
+  "notes": [
+    "Prespecified schedule candidate; pace without schedule is an ablation, no selection on observed holdouts.",
+    "Starter exposure learned from historical starter share of all team shots, using starter-only workload; no relief appearance history in this candidate.",
+    "ATG previous season GP<10 proxy, not exact historical official model basis; compare matched actual participants, exclude count anomalies.",
+    "New prospective validation only for fresh locks; no existing slate reruns as picks."
+  ],
+  "hashes": {
+    "goalie_holdout.parquet": "a2e70c0cc4c5734f80ea0908458c7d6c6c03da37ecc0069fe0303515d0637570",
+    "research_bundle.joblib": "d38ecb53880e7ae603f690f66b2c1b92a5cc9140bba961964b8969bae72bf1b8",
+    "atg_metrics.csv": "485bb867ac60892a0409cb9cfb77676d4271f972be595577579016b1522ae257",
+    "goalie_metrics.csv": "890b3a2e0c319b6b9cc877be55bb30c368e8cc38e36bc697fed0d8400bae32ca",
+    "atg_holdout.parquet": "7de8913879c61ca0745f4f183878b1b9a533fc7426745001a884298b677826cc"
+  },
+  "goalie_metrics": [
+    {
+      "season": 20252026,
+      "model": "team_pace",
+      "n": 2624,
+      "shot_mae": 5.336814875227178,
+      "save_mae": 5.342758122435921,
+      "shot_bias": 0.023326385663362276,
+      "save_bias": 0.1289605350146137,
+      "brier": 0.18862250226457333,
+      "log_loss": 0.5579107352734213
+    },
+    {
+      "season": 20252026,
+      "model": "team_pace_schedule",
+      "n": 2624,
+      "shot_mae": 5.337624212871985,
+      "save_mae": 5.344280335138025,
+      "shot_bias": 0.03876746539193806,
+      "save_bias": 0.14297668597927543,
+      "brier": 0.18869074584316234,
+      "log_loss": 0.5580511617916284
+    },
+    {
+      "season": 20252026,
+      "model": "poisson_empirical",
+      "n": 2624,
+      "shot_mae": 5.352002259306224,
+      "save_mae": 5.364614693634397,
+      "shot_bias": -0.15039445033239174,
+      "save_bias": -0.028328550966865672,
+      "brier": 0.18928124964443907,
+      "log_loss": 0.5595044279343238
+    },
+    {
+      "season": 20252026,
+      "model": "short_mixture_empirical",
+      "n": 2624,
+      "shot_mae": 5.355127150783654,
+      "save_mae": 5.367341516120625,
+      "shot_bias": -0.15184898975502378,
+      "save_bias": -0.033458106234842556,
+      "brier": 0.18938330509005927,
+      "log_loss": 0.5596902124350458
+    },
+    {
+      "season": 20262027,
+      "model": "team_pace",
+      "n": 770,
+      "shot_mae": 5.050825185845305,
+      "save_mae": 5.094794051989585,
+      "shot_bias": -0.2063497712996894,
+      "save_bias": 0.04832701694670122,
+      "brier": 0.18268326815120486,
+      "log_loss": 0.5439842125870957
+    },
+    {
+      "season": 20262027,
+      "model": "team_pace_schedule",
+      "n": 770,
+      "shot_mae": 5.057344192423856,
+      "save_mae": 5.093016195929644,
+      "shot_bias": -0.1883896251689468,
+      "save_bias": 0.06479037648825133,
+      "brier": 0.1828855065667202,
+      "log_loss": 0.5446887991590987
+    },
+    {
+      "season": 20262027,
+      "model": "poisson_empirical",
+      "n": 770,
+      "shot_mae": 5.033741984369825,
+      "save_mae": 5.069186878700162,
+      "shot_bias": -0.45795652999394215,
+      "save_bias": -0.1793750560326885,
+      "brier": 0.18199052272564306,
+      "log_loss": 0.5419635030560006
+    },
+    {
+      "season": 20262027,
+      "model": "short_mixture_empirical",
+      "n": 770,
+      "shot_mae": 5.03228590893582,
+      "save_mae": 5.067694590229259,
+      "shot_bias": -0.4883484550955282,
+      "save_bias": -0.2074338088790937,
+      "brier": 0.18183801996571097,
+      "log_loss": 0.5413442907649724
+    }
+  ],
+  "atg_metrics": [
+    {
+      "season": 20252026,
+      "group": "all_fallback",
+      "model": "fallback_proxy",
+      "rows": 5731,
+      "goalscorer_rate": 0.11062641772814517,
+      "mean_probability": 0.11164073647386007,
+      "brier": 0.09835629872918723,
+      "log_loss": 0.34783563824217206,
+      "auc": 0.6021340567130167
+    },
+    {
+      "season": 20252026,
+      "group": "all_fallback",
+      "model": "baseline_probability",
+      "rows": 5731,
+      "goalscorer_rate": 0.11062641772814517,
+      "mean_probability": 0.13248194880056283,
+      "brier": 0.09894329076824615,
+      "log_loss": 0.34708562745909494,
+      "auc": 0.5935589314924533
+    },
+    {
+      "season": 20252026,
+      "group": "all_fallback",
+      "model": "shot_probability",
+      "rows": 5731,
+      "goalscorer_rate": 0.11062641772814517,
+      "mean_probability": 0.1215204864518107,
+      "brier": 0.09720780887242826,
+      "log_loss": 0.34011534233867957,
+      "auc": 0.6161379335527981
+    },
+    {
+      "season": 20252026,
+      "group": "all_fallback",
+      "model": "boosting_calibrated",
+      "rows": 5731,
+      "goalscorer_rate": 0.11062641772814517,
+      "mean_probability": 0.12004604373561659,
+      "brier": 0.09664272909089401,
+      "log_loss": 0.3375421998600952,
+      "auc": 0.6386474631888986
+    },
+    {
+      "season": 20252026,
+      "group": "all_fallback",
+      "model": "low_history_logistic",
+      "rows": 5731,
+      "goalscorer_rate": 0.11062641772814517,
+      "mean_probability": 0.10724317888583468,
+      "brier": 0.09628066518500843,
+      "log_loss": 0.3364500333072865,
+      "auc": 0.6343745222803789
+    },
+    {
+      "season": 20252026,
+      "group": "career_0_9",
+      "model": "fallback_proxy",
+      "rows": 1105,
+      "goalscorer_rate": 0.09592760180995476,
+      "mean_probability": 0.10137988690266349,
+      "brier": 0.08892146027291886,
+      "log_loss": 0.3283343834837418,
+      "auc": 0.529973369596011
+    },
+    {
+      "season": 20252026,
+      "group": "career_0_9",
+      "model": "baseline_probability",
+      "rows": 1105,
+      "goalscorer_rate": 0.09592760180995476,
+      "mean_probability": 0.14081378006218506,
+      "brier": 0.09028666653916725,
+      "log_loss": 0.3282067892949071,
+      "auc": 0.5477411373637788
+    },
+    {
+      "season": 20252026,
+      "group": "career_0_9",
+      "model": "shot_probability",
+      "rows": 1105,
+      "goalscorer_rate": 0.09592760180995476,
+      "mean_probability": 0.12969881504091357,
+      "brier": 0.08827818143361557,
+      "log_loss": 0.32088349786774045,
+      "auc": 0.5664154720758494
+    },
+    {
+      "season": 20252026,
+      "group": "career_0_9",
+      "model": "boosting_calibrated",
+      "rows": 1105,
+      "goalscorer_rate": 0.09592760180995476,
+      "mean_probability": 0.11102052336801073,
+      "brier": 0.08521726543308769,
+      "log_loss": 0.3089730306680042,
+      "auc": 0.6205356299695923
+    },
+    {
+      "season": 20252026,
+      "group": "career_0_9",
+      "model": "low_history_logistic",
+      "rows": 1105,
+      "goalscorer_rate": 0.09592760180995476,
+      "mean_probability": 0.10162747901070251,
+      "brier": 0.08540948886721446,
+      "log_loss": 0.3090263562940057,
+      "auc": 0.6110261204600826
+    },
+    {
+      "season": 20252026,
+      "group": "career_10_plus",
+      "model": "fallback_proxy",
+      "rows": 4626,
+      "goalscorer_rate": 0.11413748378728923,
+      "mean_probability": 0.11409171761873087,
+      "brier": 0.10060997285244198,
+      "log_loss": 0.3524938497657487,
+      "auc": 0.6125031427008002
+    },
+    {
+      "season": 20252026,
+      "group": "career_10_plus",
+      "model": "baseline_probability",
+      "rows": 4626,
+      "goalscorer_rate": 0.11413748378728923,
+      "mean_probability": 0.1304917469968247,
+      "brier": 0.10101107498206632,
+      "log_loss": 0.351595164028794,
+      "auc": 0.6046038718073856
+    },
+    {
+      "season": 20252026,
+      "group": "career_10_plus",
+      "model": "shot_probability",
+      "rows": 4626,
+      "goalscorer_rate": 0.11413748378728923,
+      "mean_probability": 0.11956695141269297,
+      "brier": 0.09934080461818875,
+      "log_loss": 0.3447092005618502,
+      "auc": 0.6293091973911885
+    },
+    {
+      "season": 20252026,
+      "group": "career_10_plus",
+      "model": "boosting_calibrated",
+      "rows": 4626,
+      "goalscorer_rate": 0.11413748378728923,
+      "mean_probability": 0.12220194516367633,
+      "brier": 0.09937189842549754,
+      "log_loss": 0.34436643936663663,
+      "auc": 0.6401711570315158
+    },
+    {
+      "season": 20252026,
+      "group": "career_10_plus",
+      "model": "low_history_logistic",
+      "rows": 4626,
+      "goalscorer_rate": 0.11413748378728923,
+      "mean_probability": 0.10858458579504807,
+      "brier": 0.09887743341483167,
+      "log_loss": 0.3430006522220455,
+      "auc": 0.6373739222384902
+    },
+    {
+      "season": 20262027,
+      "group": "all_fallback",
+      "model": "fallback_proxy",
+      "rows": 1190,
+      "goalscorer_rate": 0.11092436974789915,
+      "mean_probability": 0.11033127989402629,
+      "brier": 0.09813792700524678,
+      "log_loss": 0.35035264448430686,
+      "auc": 0.607456894082603
+    },
+    {
+      "season": 20262027,
+      "group": "all_fallback",
+      "model": "baseline_probability",
+      "rows": 1190,
+      "goalscorer_rate": 0.11092436974789915,
+      "mean_probability": 0.12868719248409508,
+      "brier": 0.09788918257226523,
+      "log_loss": 0.34548321898853407,
+      "auc": 0.6089856504554048
+    },
+    {
+      "season": 20262027,
+      "group": "all_fallback",
+      "model": "shot_probability",
+      "rows": 1190,
+      "goalscorer_rate": 0.11092436974789915,
+      "mean_probability": 0.11359403543378035,
+      "brier": 0.09722431758784582,
+      "log_loss": 0.34341656234442175,
+      "auc": 0.6123689637394741
+    },
+    {
+      "season": 20262027,
+      "group": "all_fallback",
+      "model": "boosting_calibrated",
+      "rows": 1190,
+      "goalscorer_rate": 0.11092436974789915,
+      "mean_probability": 0.10837549857042242,
+      "brier": 0.09698790822306766,
+      "log_loss": 0.3421426152926585,
+      "auc": 0.6199948444749956
+    },
+    {
+      "season": 20262027,
+      "group": "all_fallback",
+      "model": "low_history_logistic",
+      "rows": 1190,
+      "goalscorer_rate": 0.11092436974789915,
+      "mean_probability": 0.09804093742393856,
+      "brier": 0.09636663618428416,
+      "log_loss": 0.3384030883897292,
+      "auc": 0.6366500544194307
+    },
+    {
+      "season": 20262027,
+      "group": "career_0_9",
+      "model": "fallback_proxy",
+      "rows": 435,
+      "goalscorer_rate": 0.1103448275862069,
+      "mean_probability": 0.10479747670122855,
+      "brier": 0.0999392044542292,
+      "log_loss": 0.36057900762482276,
+      "auc": 0.5694713608957794
+    },
+    {
+      "season": 20262027,
+      "group": "career_0_9",
+      "model": "baseline_probability",
+      "rows": 435,
+      "goalscorer_rate": 0.1103448275862069,
+      "mean_probability": 0.13745217090437162,
+      "brier": 0.10021966897534819,
+      "log_loss": 0.35508121659373887,
+      "auc": 0.5423395779500431
+    },
+    {
+      "season": 20262027,
+      "group": "career_0_9",
+      "model": "shot_probability",
+      "rows": 435,
+      "goalscorer_rate": 0.1103448275862069,
+      "mean_probability": 0.12149636832577133,
+      "brier": 0.09809774301211638,
+      "log_loss": 0.3463784832541678,
+      "auc": 0.5738587424633935
+    },
+    {
+      "season": 20262027,
+      "group": "career_0_9",
+      "model": "boosting_calibrated",
+      "rows": 435,
+      "goalscorer_rate": 0.1103448275862069,
+      "mean_probability": 0.1068606899856625,
+      "brier": 0.09831555074146334,
+      "log_loss": 0.34734809241620107,
+      "auc": 0.5871554694229113
+    },
+    {
+      "season": 20262027,
+      "group": "career_0_9",
+      "model": "low_history_logistic",
+      "rows": 435,
+      "goalscorer_rate": 0.1103448275862069,
+      "mean_probability": 0.09741255769785678,
+      "brier": 0.09705603910780075,
+      "log_loss": 0.3430238978664361,
+      "auc": 0.609603789836348
+    },
+    {
+      "season": 20262027,
+      "group": "career_10_plus",
+      "model": "fallback_proxy",
+      "rows": 755,
+      "goalscorer_rate": 0.11125827814569536,
+      "mean_probability": 0.11351963007795614,
+      "brier": 0.09710010489887942,
+      "log_loss": 0.34446063393314874,
+      "auc": 0.6289919097296146
+    },
+    {
+      "season": 20262027,
+      "group": "career_10_plus",
+      "model": "baseline_probability",
+      "rows": 755,
+      "goalscorer_rate": 0.11125827814569536,
+      "mean_probability": 0.12363717180486289,
+      "brier": 0.09654645199565452,
+      "log_loss": 0.33995324685838296,
+      "auc": 0.6327088212334113
+    },
+    {
+      "season": 20262027,
+      "group": "career_10_plus",
+      "model": "shot_probability",
+      "rows": 755,
+      "goalscorer_rate": 0.11125827814569536,
+      "mean_probability": 0.1090410356880637,
+      "brier": 0.09672108572088196,
+      "log_loss": 0.34171002513152166,
+      "auc": 0.6251508054786743
+    },
+    {
+      "season": 20262027,
+      "group": "career_10_plus",
+      "model": "boosting_calibrated",
+      "rows": 755,
+      "goalscorer_rate": 0.11125827814569536,
+      "mean_probability": 0.10924826907952252,
+      "brier": 0.09622297511644233,
+      "log_loss": 0.33914343310889555,
+      "auc": 0.6360442835852672
+    },
+    {
+      "season": 20262027,
+      "group": "career_10_plus",
+      "model": "low_history_logistic",
+      "rows": 755,
+      "goalscorer_rate": 0.11125827814569536,
+      "mean_probability": 0.09840298402108502,
+      "brier": 0.095969430526364,
+      "log_loss": 0.3357407676978517,
+      "auc": 0.6510538641686182
+    }
+  ],
+  "run_id": 48183135361,
+  "artifact_id": 16228920643,
+  "zip_digest": "sha256:7a13768c2da915597e6907145ed5f03cc84f6aca33c1a27fa73964b4c7c5c9b3",
+  "prospective_status": "NO_FRESH_RESULTS_YET"
+}
