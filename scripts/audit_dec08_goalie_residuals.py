@@ -84,7 +84,7 @@ def main():
         s=s[s.line.eq(1.5)].copy()
         if partial:
             from grade_daily_shadow import outcomes
-            final,_,_=outcomes(team,actual,skater,d,set(candidates.game))
+            final,_,_=outcomes(team,actual.drop(columns=['game']),skater,d,set(candidates.game))
         else:
             final=pd.read_csv(ROOT/f'{d}_final_scores.csv')
         if 'home_margin' not in final:raise ValueError('missing final margin')
