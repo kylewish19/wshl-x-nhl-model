@@ -67,6 +67,12 @@ def model_report(d,market,models):
             mean_probability=float(z[probability].mean()) if n else None,actual_rate=float(y.mean()) if n else None,
             qualified=len(q),wins=w,losses=l,qualified_voids=len(q)-w-l,profit_units=net,roi=net/(w+l) if w+l else None,
             price_review_ready=w+l>=100))
+        if market=="goalie":
+            for prediction,actual,prefix in [("expected_saves","saves","save"),("expected_shots","shots_against","shot")]:
+                eligible=z.dropna(subset=[prediction,actual]) if {prediction,actual}<=set(z.columns) else z.iloc[:0]
+                rows[-1][prefix+"_count"]=len(eligible)
+                rows[-1][prefix+"_mae"]=float((eligible[prediction]-eligible[actual]).abs().mean()) if len(eligible) else None
+                rows[-1][prefix+"_bias"]=float((eligible[prediction]-eligible[actual]).mean()) if len(eligible) else None
     return rows
 
 def paired_deltas(d,market,models,reference,seed=20261208,reps=2000):
