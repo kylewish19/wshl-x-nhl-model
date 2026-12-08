@@ -86,3 +86,29 @@ def test_frozen_equal_rejects_changed_probability():
     locked=g.drop(columns=["result","profit","over_target"])
     frozen_equal(g,locked,["date","game","goalie_id","model"])
     with pytest.raises(AssertionError):frozen_equal(g.assign(probability=.99),locked,["date","game","goalie_id","model"])
+
+def test_workload_metric_coverage():
+    g,a,u=fixtures()
+    g["expected_saves"]=25.
+    g["saves"]=np.where(g.result.eq("VOID"),np.nan,22.)
+    g["expected_shots"]=np.where(g.model.eq("v0_1"),np.nan,30.)
+    g["shots_against"]=np.where(g.result.eq("VOID"),np.nan,25.)
+    r=report(g,a,g[g.model.isin(GOALIES[-2:])],["2026-12-09"])
+    v={x["model"]:x for x in r["goalie_paired"]}
+    assert v["v0_1"]["shot_count"]==0 and v["v0_1"]["shot_mae"] is None
+    assert v["team_pace"]["shot_count"]==2 and v["team_pace"]["shot_mae"]==5
+    assert v["team_pace"]["save_mae"]==3
+
+def test_attach_workload_to_frozen_and_graded():
+    from dec08_prospective import attach_frozen_workload,attach_actual_workload
+    from wshlx_nhl.dec08_research_ledger import GK
+    g,_,_=fixtures()
+    base=g[g.model.eq("v0_2")][GK].copy();base["v0_2_expected_shots"]=30.
+    v3=base.rename(columns={"v0_2_expected_shots":"v0_3_expected_shots"})
+    x=attach_frozen_workload(g,base,v3)
+    assert x.loc[x.model.eq("v0_2"),"expected_shots"].eq(30).all()
+    x["saves"]=np.where(x.result.eq("VOID"),np.nan,22.)
+    starts=base.iloc[:2][["date","game","goalie_id"]].copy();starts["shots_against"]=25.
+    y=attach_actual_workload(x,starts)
+    assert y.loc[y.result.ne("VOID"),"shots_against"].eq(25).all()
+    with pytest.raises(ValueError):attach_actual_workload(x,starts.iloc[:1])
