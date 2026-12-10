@@ -45,3 +45,17 @@ def test_prospective_paired_controls():
     assert matched_atg_controls(a.iloc[:0],pd.DataFrame([source])).empty
     source["official_probability_qualifies"]=False
     with pytest.raises(ValueError):matched_atg_controls(a,pd.DataFrame([source]))
+
+def test_atg_board_reconstructs_home_from_frozen_identity(monkeypatch):
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+    import dec08_prospective as d
+    b=pd.DataFrame(dict(date=["2026-12-10"]*2,game=["A@B"]*2,player_id=[1,2],player_name=["A player","B player"],team=["A","B"],model_basis=["limited_history_fallback"]*2,odds_american=[500,500]))
+    def fake(bundle,x):
+        assert x.is_home.tolist()==[0,1]
+        return np.array([.2,.3])
+    monkeypatch.setattr(d.low,"predict",fake)
+    assert d.atg_board(None,b,"2026-12-10").probability.tolist()==[.2,.3]
+    with pytest.raises(ValueError):d.atg_board(None,b.assign(team=["A","C"]),"2026-12-10")
+    with pytest.raises(ValueError):d.atg_board(None,b.assign(is_home=[1,0]),"2026-12-10")
