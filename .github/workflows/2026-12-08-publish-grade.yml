@@ -1,0 +1,92 @@
+name: Publish reviewed Dec8 grading
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-08-publish-grade.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nhl-postgame-ledger-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Authenticate grading ZIP and every output; preserve all previous rows
+        run: |
+          python - <<'PY'
+          import json,subprocess,sys,csv,io,hashlib
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from restore_frozen_inputs import restore_bytes
+          root=Path('data/results')
+          repo='kylewish19/wshl-x-nhl-model'
+          run=48652157565; aid=16459566161
+          def raw(p):return subprocess.check_output(['gh','api',f'repos/{repo}/actions/{p}'])
+          r=json.loads(raw(f'runs/{run}'))
+          assert r['conclusion']=='success' and r['head_branch']=='main' and r['head_sha']=='9a2af78826eaacd4caa2553316e79927e9c2f1ca' and r['path']=='.github/workflows/grade-core.yml'
+          aa=[a for a in json.loads(raw(f'runs/{run}/artifacts'))['artifacts'] if a['name']=='nhl-postgame-live-2026-12-08']
+          assert len(aa)==1
+          a=aa[0];z='sha256:6056bf07653007a43d48b52c6f715aee764633d19e49fdc9181e72ec453c1244'
+          assert a['id']==aid and a['digest']==z and not a['expired'] and a['workflow_run']['id']==run
+          restore_bytes(raw(f'artifacts/{aid}/zip'),dict(key='reviewed_grade',size_bytes=186476,zip_digest=z,members={}),Path('grade'))
+          m=json.loads(Path('grade/manifest.json').read_text())
+          assert m['date']=='2026-12-08' and m['status']=='PENDING_LEDGER_REVIEW' and not m['canonical_records_changed']
+          assert m['source_core_run']==48187687826 and m['source_core_artifact']==16229019323 and m['research_source']['artifact_id']==16229049448
+          assert m['official']['top10']['wins']==6 and m['official']['top10']['losses']==4 and m['official']['playable']['wins']==4 and m['official']['playable']['losses']==20 and m['official']['playable']['voids']==1 and m['official']['playable_shadow_v0.3']['wins']==1
+          digest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          for n,h in m['output_hashes'].items():assert digest(Path('grade')/n)==h,n
+          for n,h in m['prior_ledger_hashes'].items():assert digest(n)==h,'Prior ledger changed: '+n
+          def read(p):
+              with Path(p).open(newline='') as f:return list(csv.DictReader(f))
+          def equal(a,b):
+              if a==b:return True
+              try:return abs(float(a)-float(b))<=1e-12*max(1,abs(float(a)))
+              except (TypeError,ValueError):return False
+          mapping={'official/proposed_season_summary.csv':'season_summary.csv','research/prospective_ledger.csv':'prospective_shadow_ledger.csv','research/goalie_consensus_ledger.csv':'goalie_consensus_ledger.csv','research/atg_basis_ledger.csv':'atg_basis_ledger.csv','official/proposed_moneyline_prospective_game_cohort.csv':'moneyline_prospective_game_cohort.csv'}
+          for src,dst in mapping.items():
+              p=root/dst; new=read(Path('grade')/src)
+              if p.exists():
+                  old=[r for r in read(p) if r.get('date')!='CUMULATIVE']
+                  rest=[r for r in new if r.get('date') not in ('CUMULATIVE','2026-12-08')]
+                  assert len(old)==len(rest) and all(set(x)<=set(y) and all(equal(v,y[k]) for k,v in x.items()) for x,y in zip(old,rest)),dst
+                  assert not any(r.get('date')=='2026-12-08' for r in old),dst
+              else:assert dst=='moneyline_prospective_game_cohort.csv' and len(new)==6
+          # All exact artifact output bytes have been verified. Do not regenerate any pick or ledger.
+          for src,dst in mapping.items():(root/dst).write_bytes((Path('grade')/src).read_bytes())
+          daily={'official/2026-12-08_top10_graded.csv':'2026-12-08_top10_graded.csv','official/2026-12-08_playable_graded.csv':'2026-12-08_playable_graded.csv','official/2026-12-08_playable_shadow_v0.3_graded.csv':'2026-12-08_playable_shadow_v0.3_graded.csv','official/atg_blend_top10_graded.csv':'2026-12-08_atg_blend_top10_graded.csv','official/atg_consensus_graded.csv':'2026-12-08_atg_consensus_graded.csv','official/final_scores.csv':'2026-12-08_final_scores.csv','official/moneyline_game_cohort.csv':'2026-12-08_moneyline_game_cohort.csv','research/summary.csv':'2026-12-08_research_summary.csv','research/goalie_consensus_summary.csv':'2026-12-08_research_goalie_consensus_summary.csv','research/goalie_consensus_graded.csv':'2026-12-08_research_goalie_consensus_graded.csv','research/atg_basis_summary.csv':'2026-12-08_research_atg_basis_summary.csv','research/binary_market_graded.csv':'2026-12-08_research_binary_market_graded.csv','research/goalies_graded.csv':'2026-12-08_research_goalies_graded.csv','research/goalie_workload_graded.csv':'2026-12-08_research_goalie_workload_graded.csv','research/totals_graded.csv':'2026-12-08_research_totals_graded.csv','research/spreads_graded.csv':'2026-12-08_research_spreads_graded.csv','research/moneyline_graded.csv':'2026-12-08_research_moneyline_graded.csv','research/atg_graded.csv':'2026-12-08_research_atg_graded.csv','research/atg_strict_graded.csv':'2026-12-08_research_atg_strict_graded.csv','manifest.json':'2026-12-08_grading_manifest.json'}
+          for src,dst in daily.items():
+              p=root/dst
+              assert not p.exists(),dst
+              p.write_bytes((Path('grade')/src).read_bytes())
+          handoff=Path('HANDOFF_CURRENT_STATE.md')
+          note="\n\n## 2026-12-10 — December 8–9 reconciliation\n- Dec8 frozen full-slate core 48187687826 / 16229019323 and research 48187900426 / 16229049448 verified before first puck. Grade 48652157565 / 16459566161 ZIP SHA256 6056bf07653007a43d48b52c6f715aee764633d19e49fdc9181e72ec453c1244: Top10 6–4 (expected wins 6.881); official 4–20, 1 void, -16.353673u; shadow 1–1 -0.180328u; strict goalie 1–1 -0.038462u; goalie v0.1 4–8, v0.2 1–3 1 void, v0.3 2–2; official ATG limited history 0–5, established 1–2. Shot-based ATG 1–3 +5.5u. No confirmed personal bets; no retroactive picks. Official goalie save MAE 8.3923 on 18 starts; v0.3 8.2998. Market no-vig Brier lower than original goalie, spread and ML on this date; no promotion or model changes. Private archive run 48652169068 verified Dec8 10 games, Dec9 3 games; 26 team records, 26 starting goalie records, 468 skater records total; three Dec8 outcome parquet hashes match grading exactly. Dec9 unpriced DET@NJD, TOR@DAL, SJS@LAK; no fresh challenger locks, prospective cohort remains empty. Next history refresh expected 7058 completed games through Dec9. Private fitted-state authorization remains blocked.\n"
+          handoff.write_text(handoff.read_text()+note)
+          lessons=Path('logs/LESSONS.md')
+          lessons.write_text(lessons.read_text()+note)
+          for p in ['2026-12-08_top10_graded.csv','2026-12-08_playable_graded.csv','2026-12-08_research_goalie_consensus_graded.csv','2026-12-08_research_goalies_graded.csv']:
+              print('=== '+p+' ===')
+              print((root/p).read_text())
+          print('=== FINAL SCORES ===')
+          print((root/'2026-12-08_final_scores.csv').read_text())
+          print('=== CUMULATIVE ===')
+          print((root/'season_summary.csv').read_text().split('CUMULATIVE,',1)[-1])
+          print('Verified and staged exact reviewed grading outputs, prior ledgers preserved')
+          PY
+      - name: Commit reviewed records atomically
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/results HANDOFF_CURRENT_STATE.md logs/LESSONS.md
+          git commit -m "Publish verified December 8 grades and lessons"
+          git push origin HEAD:main
