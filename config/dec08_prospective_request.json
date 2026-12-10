@@ -1,4 +1,8 @@
 {
-  "mode": "idle",
-  "note": "Set to pregame with fresh target date and original core/research run and artifact IDs, or grade with verified new research run/artifact. No historical replays."
+  "mode": "pregame",
+  "date": "2026-12-10",
+  "core_run": 48654850032,
+  "core_artifact": 16460220256,
+  "research_run": 48655179090,
+  "research_artifact": 16460075674
 }
