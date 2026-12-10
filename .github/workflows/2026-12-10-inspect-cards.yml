@@ -1,0 +1,62 @@
+name: Dec10 frozen model card inspection
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-10-inspect-cards.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify original artifacts and print qualifying rows without refitting
+        run: |
+          python - <<'PY'
+          import sys,json,csv,subprocess
+          from pathlib import Path
+          from datetime import datetime
+          sys.path.insert(0,'scripts')
+          from restore_frozen_inputs import restore_bytes,sha
+          repo='kylewish19/wshl-x-nhl-model'
+          def raw(p):return subprocess.check_output(['gh','api',f'repos/{repo}/actions/{p}'])
+          def api(p):return json.loads(raw(p))
+          def dt(s):return datetime.fromisoformat(s.replace('Z','+00:00'))
+          for kind,run,aid,size,digest in [('core',48654850032,16460220256,79810,'9a66bebece25b7b4180e72c84d82b91f3396e5c61c205c2f7a511226ed7b299f'),('research',48655179090,16460075674,151732,'aaad00e7b98ab2ee70008a02bcf81904570275d34837bcdc14660567f73679cc')]:
+              r=api(f'runs/{run}')
+              assert r['conclusion']=='success' and r['head_branch']=='main'
+              a=[x for x in api(f'runs/{run}/artifacts')['artifacts'] if x['id']==aid]
+              assert len(a)==1 and a[0]['digest']=='sha256:'+digest and not a[0]['expired']
+              assert dt(a[0]['created_at'])<dt('2026-12-11T00:00:00Z')
+              restore_bytes(raw(f'artifacts/{aid}/zip'),dict(key=kind,size_bytes=size,zip_digest='sha256:'+digest,members={}),Path(kind))
+          m=json.loads(Path('research/manifest.json').read_text())
+          for n,h in m['output_hashes'].items():assert sha((Path('research')/n).read_bytes())==h
+          c=json.loads(Path('core/2026-12-10_lock_manifest.json').read_text())
+          for n,h in c['hashes'].items():assert sha((Path('core')/n).read_bytes())==h
+          assert sha(Path('core/2026-12-10_state_manifest.json').read_bytes())==c['state_manifest_sha256']
+          assert m['core_run_id']==48654850032 and m['core_artifact_id']==16460220256
+          for p in sorted(Path('research').rglob('*.csv')):
+              if 'audit' in str(p) or p.name in ['matched_prices.csv','probabilities.csv','excluded.csv','goalie_excluded.csv']:continue
+              rows=list(csv.DictReader(p.open()))
+              if not rows:print('===',p,'=== EMPTY');continue
+              if p.name in ['goalie_comparison.csv','goalie_workload_comparison.csv']:
+                  pass
+              elif 'qualifies' in rows[0]:
+                  if p.name!='atg_strict_board.csv':rows=[r for r in rows if r['qualifies'].lower()=='true']
+                  else:rows=[r for r in rows if r['qualifies'].lower()=='true' or r.get('fallback_guard_qualifies','').lower()=='true']
+              elif 'unanimous_direction' in rows[0]:rows=[r for r in rows if r['unanimous_direction'].lower()=='true']
+              keys=['game','goalie_name','player_name','team','selection','line','model','probability','odds_american','edge','expected_roi','qualifies','unanimous_direction','unanimous_v03_gate','unanimous_all_gates','official_probability','shot_probability','boosting_calibrated','fallback_guard_qualifies','model_probability','identity','market','side','over_probability','expected_saves','expected_shots']
+              print('===',p,'===')
+              print(json.dumps([{k:r[k] for k in keys if k in r} for r in rows]))
+          print('=== IDENTITY EXCLUSIONS ===')
+          print(Path('core/2026-12-10_identity_excluded.csv').read_text())
+          print(Path('core/2026-12-10_atg_metrics.json').read_text())
+          print('=== INSPECTION COMPLETE ===')
+          PY
