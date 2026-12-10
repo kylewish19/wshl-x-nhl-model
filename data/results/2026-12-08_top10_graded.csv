@@ -1,0 +1,11 @@
+date,game,market,selection,line,odds_american,model_probability,result,actual,notes
+2026-12-08,SEA@SJS,spread,Seattle Kraken,1.5,-215,0.756,WIN,SEA 4-5 SJS,
+2026-12-08,BOS@FLA,spread,Boston Bruins,1.5,-215,0.7361,LOSS,BOS 3-7 FLA,
+2026-12-08,VGK@MTL,spread,Montreal Canadiens,1.5,-260,0.717,LOSS,VGK 5-3 MTL,
+2026-12-08,PHI@WPG,spread,Philadelphia Flyers,1.5,-235,0.68615,WIN,PHI 3-4 WPG,
+2026-12-08,EDM@MIN,spread,Edmonton Oilers,1.5,-205,0.6798500000000001,WIN,EDM 5-1 MIN,
+2026-12-08,NSH@CGY,spread,Calgary Flames,1.5,-210,0.67545,WIN,NSH 5-6 CGY,
+2026-12-08,ANA@OTT,spread,Anaheim Ducks,1.5,-158,0.6708000000000001,LOSS,ANA 1-6 OTT,
+2026-12-08,COL@STL,spread,St. Louis Blues,1.5,-250,0.6601,WIN,COL 2-5 STL,
+2026-12-08,CHI@PIT,spread,Chicago Blackhawks,1.5,-130,0.65185,LOSS,CHI 3-5 PIT,
+2026-12-08,NYR@CAR,moneyline,Carolina Hurricanes,,-410,0.6477,WIN,NYR 0-6 CAR,

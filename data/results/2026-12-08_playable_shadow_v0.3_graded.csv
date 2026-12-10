@@ -1,0 +1,3 @@
+date,game,market,selection,line,odds_american,model_probability,calibrated_probability,result,profit_units,actual,notes
+2026-12-08,NYR@CAR,moneyline,New York Rangers,,315,0.35229999999999995,0.28334393008884107,LOSS,-1.0,NYR 0-6 CAR,
+2026-12-08,NYR@CAR,total,Under,6.5,-122,0.58955,0.58955,WIN,0.819672131147541,NYR 0-6 CAR,
