@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-10",
+  "reviewed": true,
+  "source_note": "FanDuel screenshots only for odds; all eleven scheduled matchups, first puck 19:00 ET. Reviewed Daily Faceoff https://www.dailyfaceoff.com/starting-goalies/2026-12-10 and NHL https://www.nhl.com/news/nhl-status-report-news-and-notes-december-10-2026. 14 of 22 goalies confirmed as of review; final skater scratches not exhaustively verified. Neutral context adjustments; roster matching required. Missing Tampa Bay and Nashville goalie prices. CGY Wolf listed on FanDuel and Daily Faceoff confirmed, despite alternate projection. Unconfirmed goalies subject to nonstarter void. No outcomes from target date.",
+  "scratches": [],
+  "corrections": [
+    {
+      "game": "PIT@FLA",
+      "player_name": "Nicholas Robertson",
+      "snapshot_name": "Nick Robertson"
+    },
+    {
+      "game": "BOS@TBL",
+      "player_name": "Jakob Pelletier",
+      "snapshot_name": "Jacob Pelletier"
+    },
+    {
+      "game": "CGY@NYI",
+      "player_name": "Matt Coronato",
+      "snapshot_name": "Matthew Coronato"
+    },
+    {
+      "game": "CGY@NYI",
+      "player_name": "Jake Middleton",
+      "snapshot_name": "Jacob Middleton"
+    },
+    {
+      "game": "VGK@OTT",
+      "player_name": "Mitchell Marner",
+      "snapshot_name": "Mitch Marner"
+    },
+    {
+      "game": "EDM@BUF",
+      "player_name": "Connor Murphy (EDM)",
+      "snapshot_name": "Connor Murphy"
+    },
+    {
+      "game": "NSH@VAN",
+      "player_name": "Braeden Cootes",
+      "snapshot_name": "Braden Cootes"
+    },
+    {
+      "game": "STL@UTA",
+      "player_name": "Dmitri Simashev",
+      "snapshot_name": "Dmitriy Simashev"
+    },
+    {
+      "game": "STL@UTA",
+      "player_name": "Zac Jones",
+      "snapshot_name": "Zachary Jones"
+    },
+    {
+      "game": "WSH@SEA",
+      "player_name": "Frederick Gaudreau",
+      "snapshot_name": "Freddy Gaudreau"
+    },
+    {
+      "game": "WSH@SEA",
+      "player_name": "Josh Mahura",
+      "snapshot_name": "Joshua Mahura"
+    },
+    {
+      "game": "NSH@VAN",
+      "player_name": "Elias Nils Pettersson #25",
+      "snapshot_name": "Elias Pettersson",
+      "position": "D"
+    }
+  ]
+}
