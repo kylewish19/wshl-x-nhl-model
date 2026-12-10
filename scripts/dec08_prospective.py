@@ -53,6 +53,14 @@ def atg_board(bundle,b,date):
     cols=["date","game","player_id","player_name","team","model_basis","odds_american","model","probability","edge","expected_roi","qualifies"]
     rows=[]
     if len(x):
+        # Matched-price artifacts omit is_home; reconstruct solely from the
+        # original frozen game/team identity, never from postgame information.
+        sides=x.game.str.split("@",expand=True)
+        if sides.shape[1]!=2 or not (x.team.eq(sides[0]) ^ x.team.eq(sides[1])).all():
+            raise ValueError("Invalid frozen ATG team identity")
+        home=x.team.eq(sides[1]).astype(int)
+        if "is_home" in x and not x.is_home.eq(home).all():raise ValueError("Frozen home flag mismatch")
+        x["is_home"]=home
         q=low.predict(bundle,x)
         for r,p in zip(x.itertuples(),q):
             fields=price_fields(float(p),int(r.odds_american),.05)
