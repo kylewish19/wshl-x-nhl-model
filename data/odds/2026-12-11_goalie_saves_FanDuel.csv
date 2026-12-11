@@ -1,0 +1,9 @@
+date,game,goalie_name,team,opponent,is_home,line,over_odds,under_odds
+2026-12-11,NYR@DET,Daniil Tarasov,DET,NYR,1,21.5,-120,-110
+2026-12-11,NYR@DET,Joonas Korpisalo,NYR,DET,0,25.5,-104,-128
+2026-12-11,NYI@CAR,Semyon Varlamov,NYI,CAR,0,28.5,-114,-114
+2026-12-11,NYI@CAR,Brandon Bussi,CAR,NYI,1,20.5,-122,-108
+2026-12-11,CGY@PHI,Devin Cooley,CGY,PHI,0,23.5,-125,-106
+2026-12-11,CGY@PHI,Joseph Woll,PHI,CGY,1,22.5,-118,-112
+2026-12-11,LAK@SJS,Darcy Kuemper,LAK,SJS,0,24.5,-120,-110
+2026-12-11,LAK@SJS,Alex Nedeljkovic,SJS,LAK,1,24.5,-110,-120
