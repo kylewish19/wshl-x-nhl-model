@@ -1,0 +1,11 @@
+date,game,market,selection,line,odds_american,model_probability,result,actual,notes
+2026-12-10,STL@UTA,spread,St. Louis Blues,1.5,-215,0.72595,LOSS,STL 1-3 UTA,
+2026-12-10,BOS@TBL,spread,Boston Bruins,1.5,-188,0.71315,WIN,BOS 5-1 TBL,
+2026-12-10,WSH@SEA,spread,Seattle Kraken,1.5,-158,0.70965,LOSS,WSH 6-3 SEA,
+2026-12-10,ANA@MTL,spread,Anaheim Ducks,1.5,-172,0.70765,WIN,ANA 4-3 MTL,
+2026-12-10,VGK@OTT,spread,Vegas Golden Knights,1.5,-245,0.70715,LOSS,VGK 2-5 OTT,
+2026-12-10,EDM@BUF,spread,Buffalo Sabres,1.5,-220,0.69715,LOSS,EDM 3-1 BUF,
+2026-12-10,PIT@FLA,spread,Pittsburgh Penguins,1.5,-150,0.673,LOSS,PIT 0-2 FLA,
+2026-12-10,MIN@CBJ,spread,Columbus Blue Jackets,1.5,-225,0.66715,WIN,MIN 4-7 CBJ,
+2026-12-10,CGY@NYI,spread,Calgary Flames,1.5,-176,0.6523,WIN,CGY 3-2 NYI,
+2026-12-10,CHI@WPG,spread,Chicago Blackhawks,1.5,-140,0.64395,LOSS,CHI 2-5 WPG,
