@@ -1,0 +1,48 @@
+name: Dec11 prospective challenger inspection
+on:
+  push:
+    paths:
+      - '.github/workflows/2026-12-11-inspect-challengers.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify original artifacts and print qualifying rows without refitting
+        run: |
+          python - <<'PY'
+          import sys,json,csv,subprocess
+          from pathlib import Path
+          from datetime import datetime
+          sys.path.insert(0,'scripts')
+          from restore_frozen_inputs import restore_bytes,sha
+          repo='kylewish19/wshl-x-nhl-model'
+          def raw(p):return subprocess.check_output(['gh','api',f'repos/{repo}/actions/{p}'])
+          def api(p):return json.loads(raw(p))
+          def dt(s):return datetime.fromisoformat(s.replace('Z','+00:00'))
+          run=48884226008;aid=16572986952;size=8051;digest='e74d8d658ee20ca393bcbb4c588c7ea81ff2ebaa44d6f1dcc03eff08bf146105'
+          r=api(f'runs/{run}');assert r['conclusion']=='success' and r['head_branch']=='main'
+          a=[x for x in api(f'runs/{run}/artifacts')['artifacts'] if x['id']==aid]
+          assert len(a)==1 and a[0]['digest']=='sha256:'+digest and not a[0]['expired']
+          assert dt(a[0]['created_at'])<dt('2026-12-12T00:00:00Z')
+          root=Path('prospective')
+          restore_bytes(raw(f'artifacts/{aid}/zip'),dict(key='prospective',size_bytes=size,zip_digest='sha256:'+digest,members={}),root)
+          m=json.loads((root/'manifest.json').read_text())
+          for n,h in m['hashes'].items():assert sha((root/n).read_bytes())==h
+          assert m['date']=='2026-12-11' and m['core_artifact']==16573891106 and m['research_artifact']==16573731942
+          print('=== CHALLENGER MANIFEST ===');print(json.dumps(m))
+          for n in ['goalie.csv','atg.csv']:
+              rows=list(csv.DictReader((root/n).open()))
+              keys=['game','goalie_name','player_name','model','selection','line','probability','over_probability','odds_american','qualifies','expected_saves','expected_shots','expected_roi']
+              if n=='atg.csv':rows=[r for r in rows if r['qualifies'].lower()=='true']
+              print('=== '+n+' ===');print(json.dumps([{k:r[k] for k in keys if k in r} for r in rows]))
+          PY
