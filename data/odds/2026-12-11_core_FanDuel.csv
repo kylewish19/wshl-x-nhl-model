@@ -1,0 +1,25 @@
+date,game,market,selection,line,odds_american
+2026-12-11,NYR@DET,spread,New York Rangers,1.5,-250
+2026-12-11,NYR@DET,spread,Detroit Red Wings,-1.5,198
+2026-12-11,NYR@DET,moneyline,New York Rangers,,106
+2026-12-11,NYR@DET,moneyline,Detroit Red Wings,,-128
+2026-12-11,NYR@DET,total,Over,5.5,-140
+2026-12-11,NYR@DET,total,Under,5.5,114
+2026-12-11,NYI@CAR,spread,New York Islanders,1.5,124
+2026-12-11,NYI@CAR,spread,Carolina Hurricanes,-1.5,-152
+2026-12-11,NYI@CAR,moneyline,New York Islanders,,310
+2026-12-11,NYI@CAR,moneyline,Carolina Hurricanes,,-400
+2026-12-11,NYI@CAR,total,Over,6.5,-102
+2026-12-11,NYI@CAR,total,Under,6.5,-120
+2026-12-11,CGY@PHI,spread,Calgary Flames,1.5,-144
+2026-12-11,CGY@PHI,spread,Philadelphia Flyers,-1.5,118
+2026-12-11,CGY@PHI,moneyline,Calgary Flames,,168
+2026-12-11,CGY@PHI,moneyline,Philadelphia Flyers,,-205
+2026-12-11,CGY@PHI,total,Over,6.5,116
+2026-12-11,CGY@PHI,total,Under,6.5,-142
+2026-12-11,LAK@SJS,spread,Los Angeles Kings,-1.5,180
+2026-12-11,LAK@SJS,spread,San Jose Sharks,1.5,-225
+2026-12-11,LAK@SJS,moneyline,Los Angeles Kings,,-137
+2026-12-11,LAK@SJS,moneyline,San Jose Sharks,,114
+2026-12-11,LAK@SJS,total,Over,6.5,-106
+2026-12-11,LAK@SJS,total,Under,6.5,-114
