@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-10",
+  "source_run": 48655806222,
+  "source_artifact": 16460305686,
+  "source_zip_digest": "sha256:50daf686a5f72c03e33e369f581fb2fbf8696c8fe42f2c9ae713a7dd98dccb25",
+  "grade_run": 48820504953,
+  "grade_artifact": 16543550409,
+  "grade_zip_digest": "sha256:862c41aab6d4e4e09066e7a130861e183e1401ced688ad77d780e2ecf8926f40",
+  "grade_manifest_sha256": "3abbc1f6657705a36a3cd065b6a40ea75805d9c10ea28827c973bf6d22d275e9",
+  "cohort": "FRESH_DEC08_RESEARCH"
+}

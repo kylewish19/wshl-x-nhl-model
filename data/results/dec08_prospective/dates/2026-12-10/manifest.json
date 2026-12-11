@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "source_run": 48655806222,
+  "source_artifact": 16460305686,
+  "cohort": "FRESH_DEC08_RESEARCH",
+  "official_changed": false,
+  "hashes": {
+    "atg_graded.csv": "a723be3c1ea3074c9dec8a1395bbdfc2c6e70e39673cb863f0099082ccc58fe3",
+    "goalie_paired_graded.csv": "60aeb5e5422ecb73d6244eed32a9ce8f46bae1e3da10f514a04be9d564a83dbc",
+    "goalie_paired_summary.csv": "6d19127d1b49848d3dce3343ecb4ec502096251d4d9f9df98be13166fc6f40f6",
+    "goalie_graded.csv": "ae1b9eea70683ca9863325f9519107d97de87c4ef69df6852fd60133885dd539",
+    "summary.csv": "a9794c75367aa3f4a3a7d8c1a74a43dbc57e649f93401fcbb59a2f4bfa03043b"
+  }
+}
