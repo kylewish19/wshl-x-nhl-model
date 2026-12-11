@@ -2,5 +2,6 @@
   "date": "2026-12-10",
   "core_run_id": 48654850032,
   "research_run_id": 48655179090,
-  "mode": "live"
+  "mode": "live",
+  "note": "Retry same frozen files; correct whole-second upload precision comparison."
 }
