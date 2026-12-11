@@ -1,9 +1,6 @@
 {
-  "mode": "pregame",
+  "mode": "grade",
   "date": "2026-12-10",
-  "core_run": 48654850032,
-  "core_artifact": 16460220256,
-  "research_run": 48655179090,
-  "research_artifact": 16460075674,
-  "note": "Retry after frozen home-flag reconstruction; same original inputs and cutoff."
+  "run_id": 48655806222,
+  "artifact_id": 16460305686
 }
