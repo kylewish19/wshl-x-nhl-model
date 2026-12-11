@@ -27,7 +27,9 @@ def verify(root,artifact,replay):
     else:
         if m["status"]!="PREGAME_PENDING_ARTIFACT_VERIFICATION":raise ValueError("Not a prospective lock")
         stamps=[pd.Timestamp(x) for x in [m["core_artifact_created_at"],nested["created_at_utc"],m["created_at_utc"],artifact["created_at"],m["first_puck_utc"]]]
-        if any(x.tzinfo is None for x in stamps) or not stamps[0]<=stamps[1]<=stamps[2]<=stamps[3]<stamps[4]:
+        # GitHub artifact metadata has whole-second precision. Compare the
+        # manifest's upload lower bound at that precision; retain exact cutoff.
+        if any(x.tzinfo is None for x in stamps) or not (stamps[0]<=stamps[1]<=stamps[2] and stamps[2].floor('s')<=stamps[3]<stamps[4] and stamps[2]<stamps[4]):
             raise ValueError("Invalid pregame timestamp chain")
         if pd.Timestamp(nested["first_puck_utc"])!=stamps[4]:raise ValueError("Nested cutoff mismatch")
         cohort="CLEAN_SHADOW_PREGAME"
