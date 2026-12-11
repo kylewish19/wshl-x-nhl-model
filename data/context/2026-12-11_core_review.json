@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "reviewed": true,
+  "source_note": "FanDuel screenshots only for odds; all four scheduled matchups, first puck 19:00 ET. Daily Faceoff https://www.dailyfaceoff.com/starting-goalies/2026-12-11 lists Tarasov, Varlamov, Cooley, Woll, Nedeljkovic confirmed; Korpisalo, Bussi, Kuemper likely. NHL projected lineups https://www.nhl.com/fr/news/topic/fantasy/les-formations-et-gardiens-partants-prevus-de-la-journee lists Anton Blidh NYR rather than DET; screenshot team retained, exclude conflicting selection. No other explicit priced scratches reported; projected lineups not final. Neutral context adjustments, no same-day outcomes.",
+  "scratches": [
+    "Anton Blidh"
+  ],
+  "corrections": [
+    {
+      "game": "NYI@CAR",
+      "player_name": "Sebastian Aho (CAR)",
+      "snapshot_name": "Sebastian Aho"
+    },
+    {
+      "game": "CGY@PHI",
+      "player_name": "Matt Coronato",
+      "snapshot_name": "Matthew Coronato"
+    },
+    {
+      "game": "CGY@PHI",
+      "player_name": "Jake Middleton",
+      "snapshot_name": "Jacob Middleton"
+    },
+    {
+      "game": "LAK@SJS",
+      "player_name": "Alex Wennberg",
+      "snapshot_name": "Alexander Wennberg"
+    }
+  ]
+}
