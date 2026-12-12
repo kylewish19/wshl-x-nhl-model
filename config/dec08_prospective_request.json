@@ -1,8 +1,6 @@
 {
-  "mode": "pregame",
+  "mode": "grade",
   "date": "2026-12-11",
-  "core_run": 48883832788,
-  "core_artifact": 16573891106,
-  "research_run": 48883999203,
-  "research_artifact": 16573731942
+  "run_id": 48884226008,
+  "artifact_id": 16572986952
 }
