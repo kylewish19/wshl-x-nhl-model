@@ -1,0 +1,8 @@
+date,game,market,selection,line,odds_american,model_probability,result,profit_units,actual,notes
+2026-12-11,CGY@PHI,anytime_goal,Cole Knuble,0.5,490,0.2613605022935044,LOSS,-1.0,0 goals,
+2026-12-11,NYI@CAR,moneyline,New York Islanders,,310,0.35977499999999996,LOSS,-1.0,NYI 2-3 CAR,
+2026-12-11,NYI@CAR,spread,New York Islanders,1.5,124,0.6034999999999999,WIN,1.24,NYI 2-3 CAR,
+2026-12-11,CGY@PHI,moneyline,Calgary Flames,,168,0.45699999999999996,LOSS,-1.0,CGY 0-4 PHI,
+2026-12-11,CGY@PHI,spread,Calgary Flames,1.5,-144,0.69705,LOSS,-1.0,CGY 0-4 PHI,
+2026-12-11,NYI@CAR,goalie_saves,Brandon Bussi Over,20.5,-122,0.6144201887802023,WIN,0.819672131147541,32 saves,
+2026-12-11,NYI@CAR,total,Under,6.5,-120,0.6081,WIN,0.8333333333333334,NYI 2-3 CAR,

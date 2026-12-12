@@ -1,0 +1,3 @@
+date,game,goalie_id,line,goalie_name,team,selection,over_probability,probability,odds_american,unanimous_direction,unanimous_v03_gate,unanimous_all_gates,actual_team,saves,target,result,profit
+2026-12-11,CGY@PHI,8482445,23.5,Devin Cooley,CGY,Over,0.574004696095152,0.574004696095152,-125.0,True,False,False,CGY,29.0,1.0,WIN,0.8
+2026-12-11,NYI@CAR,8483548,20.5,Brandon Bussi,CAR,Over,0.6085608358880047,0.6085608358880047,-122.0,True,False,False,CAR,32.0,1.0,WIN,0.819672131147541

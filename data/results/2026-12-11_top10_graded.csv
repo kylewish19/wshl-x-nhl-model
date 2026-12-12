@@ -1,0 +1,11 @@
+date,game,market,selection,line,odds_american,model_probability,result,actual,notes
+2026-12-11,NYR@DET,spread,New York Rangers,1.5,-250,0.7395499999999999,WIN,NYR 5-4 DET,
+2026-12-11,CGY@PHI,spread,Calgary Flames,1.5,-144,0.69705,LOSS,CGY 0-4 PHI,
+2026-12-11,LAK@SJS,spread,San Jose Sharks,1.5,-225,0.6884,WIN,LAK 2-5 SJS,
+2026-12-11,NYI@CAR,moneyline,Carolina Hurricanes,,-400,0.640225,WIN,NYI 2-3 CAR,
+2026-12-11,NYI@CAR,goalie_saves,Brandon Bussi Over,20.5,-122,0.6144201887802023,WIN,32 saves,
+2026-12-11,NYI@CAR,total,Under,6.5,-120,0.6081,WIN,NYI 2-3 CAR,
+2026-12-11,CGY@PHI,total,Under,6.5,-142,0.6078,WIN,CGY 0-4 PHI,
+2026-12-11,NYI@CAR,spread,New York Islanders,1.5,124,0.6034999999999999,WIN,NYI 2-3 CAR,
+2026-12-11,CGY@PHI,goalie_saves,Devin Cooley Over,23.5,-125,0.5583073801526999,WIN,29 saves,
+2026-12-11,LAK@SJS,moneyline,Los Angeles Kings,,-137,0.54345,LOSS,LAK 2-5 SJS,
