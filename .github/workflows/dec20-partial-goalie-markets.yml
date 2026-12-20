@@ -1,0 +1,149 @@
+name: Dec 20 partial goalie markets
+on:
+  push:
+    paths: ['.github/workflows/dec20-partial-goalie-markets.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-dec20-partial-goalie
+  cancel-in-progress: false
+jobs:
+  goalies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Reject duplicate partial locks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=nhl-partial-goalie-markets-2026-12-20 --paginate --jq '.artifacts[].id' > existing.txt
+          test ! -s existing.txt
+      - name: Restore pinned historical archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+        run: python scripts/restore_frozen_inputs.py --key team_goalie --dest archive
+      - name: Run only submitted goalie saves markets
+        run: |
+          mkdir -p goalie_partial_output
+          cat > goalie_partial_output/fanduel_input.csv <<'CSV'
+          date,game,goalie_name,team,opponent,is_home,line,over_odds,under_odds
+          2026-12-20,LAK@BUF,Ukko-Pekka Luukkonen,BUF,LAK,1,23.5,-114,-114
+          2026-12-20,LAK@BUF,Carter George,LAK,BUF,0,24.5,-122,-108
+          2026-12-20,NYR@NYI,Dylan Garand,NYR,NYI,0,24.5,-114,-114
+          2026-12-20,NSH@NJD,Connor Hellebuyck,NJD,NSH,1,23.5,-110,-120
+          2026-12-20,NSH@NJD,Justus Annunen,NSH,NJD,0,27.5,-102,-130
+          2026-12-20,ANA@EDM,Devon Levi,EDM,ANA,1,23.5,-128,-104
+          2026-12-20,SEA@COL,Ilya Nabokov,COL,SEA,1,20.5,-132,100
+          CSV
+          python - <<'PY'
+          import sys,json,os
+          from pathlib import Path
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          import numpy as np
+          import pandas as pd
+          sys.path.insert(0,'scripts')
+          from run_daily_core import history,call_main,digest
+          from run_atg_pregame import schedule
+          import run_goalie_board as goalie
+          import run_goalie_v03_board as goalie3
+          from wshlx_nhl.daily_shadow import goalie_board
+          from wshlx_nhl.margin_consensus_shadow import goalie_consensus
+          from wshlx_nhl.selection import top_probability_card,playable_price_card
+          from wshlx_nhl.selection_shadow import playable_price_shadow_v0_3
+          from wshlx_nhl.binary_market_controls import build_board
+          from make_cards import load_shadow_history
+          date='2026-12-20';out=Path('goalie_partial_output')
+          b=pd.read_csv(out/'fanduel_input.csv')
+          assert len(b)==7 and b.goalie_name.nunique()==7 and b.line.mod(1).eq(.5).all()
+          assert b.over_odds.abs().ge(100).all() and b.under_odds.abs().ge(100).all()
+          def cutoff(games):
+              assert datetime.now(ZoneInfo('America/New_York')).date().isoformat()==date
+              sched={g['awayTeam']['abbrev']+'@'+g['homeTeam']['abbrev']:g for g in schedule(date)}
+              assert set(games).issubset(sched)
+              selected=[sched[g] for g in set(games)]
+              first=min(pd.Timestamp(g['startTimeUTC']) for g in selected)
+              assert all(g['gameState'] in ('FUT','PRE') for g in selected)
+              assert pd.Timestamp.now(tz='UTC')<first
+              return first
+          first=cutoff(b.game)
+          work=Path('goalie_work');work.mkdir(exist_ok=True)
+          tp,gp,hm=history(Path('archive'),date,work,False)
+          assert hm['games']==7135 and hm['last_date']=='2026-12-19'
+          starts=pd.read_parquet(gp)
+          assert pd.to_datetime(starts.date).lt(pd.Timestamp(date)).all()
+          ids=[]
+          for r in b.itertuples():
+              assert r.game==(r.opponent+'@'+r.team if r.is_home else r.team+'@'+r.opponent)
+              gid=goalie.resolve_goalie(starts,r.goalie_name,r.team)
+              ids.append(gid if gid and str(gid).isdigit() else None)
+          b['resolved_goalie_id']=ids
+          b.to_csv(out/'identity_review.csv',index=False)
+          active=b[b.resolved_goalie_id.notna()].copy()
+          assert len(active)>0 and active.resolved_goalie_id.nunique()==len(active)
+          active.drop(columns=['resolved_goalie_id']).to_csv(work/'verified_input.csv',index=False)
+          idmap={(goalie._name_key(r.goalie_name),r.team):str(r.resolved_goalie_id) for r in active.itertuples()}
+          def resolved(starts,name,team):return idmap.get((goalie._name_key(name),team))
+          goalie.resolve_goalie=resolved
+          args=dict(features=gp,team_games=tp,odds=work/'verified_input.csv',target_date=date)
+          call_main(goalie,{**args,'predictions':out/'goalie_predictions.csv','metrics':out/'goalie_metrics.json','shadow_model':work/'goalie02.joblib','official_model':work/'goalie01.joblib'})
+          call_main(goalie3,{**args,'predictions':out/'goalie_v03_research.csv','metrics':out/'goalie_v03_research_metrics.json','identity_board':out/'goalie_predictions.csv','model':work/'goalie03.joblib'})
+          o=pd.read_csv(out/'goalie_predictions.csv',dtype={'goalie_id':str})
+          r=pd.read_csv(out/'goalie_v03_research.csv',dtype={'goalie_id':str})
+          assert len(o)==len(r)==len(active)
+          g,excluded=goalie_board(o,r)
+          assert excluded.empty and len(g)==len(o)*3
+          cons=goalie_consensus(g)
+          c=pd.DataFrame([dict(date=x.date,game=x.game,market='goalie_saves',selection=x.goalie_name+' '+side.title(),line=x.line,goalie_id=x.goalie_id,goalie_name=x.goalie_name,team=x.team,odds_american=getattr(x,side+'_odds'),model_probability=getattr(x,'v0_2_'+side+'_probability'),model_basis='goalie_two_stage_v0.2_official',active=1) for x in o.itertuples() for side in ('over','under')])
+          assert len(c)==2*len(o)
+          h=load_shadow_history('data/results/*_playable_graded.csv',date)
+          p=playable_price_card(c)
+          s=playable_price_shadow_v0_3(c,history=h,target_date=date)
+          top=top_probability_card(c)
+          for n,f in [('core_candidates',c),('goalie_comparison',g),('goalie_consensus',cons),('playable',p),('playable_shadow_v0.3',s),('top10',top),('unresolved',b[b.resolved_goalie_id.isna()])]:
+              f.to_csv(out/(n+'.csv'),index=False)
+              print('BOARD '+n)
+              print(f.to_csv(index=False))
+          first=cutoff(b.game)
+          m={'date':date,'status':'PARTIAL_GOALIE_MARKETS_PREGAME_PENDING_ARTIFACT_VERIFICATION','cohort':'PARTIAL_GOALIE_MARKETS_RESEARCH','created_utc':pd.Timestamp.now(tz='UTC').isoformat(),'first_puck_utc':first.isoformat(),'games':sorted(set(b.game)),'rows_submitted':len(b),'rows_matched':len(o),'history':hm,'shadow_history_rows':len(h),'source':'user supplied FanDuel screenshots; listed nonstarter void rule','source_commit':os.environ.get('GITHUB_SHA'),'output_hashes':{x.name:digest(x) for x in out.iterdir() if x.is_file()}}
+          (out/'manifest.json').write_text(json.dumps(m,indent=2))
+          print('MANIFEST '+json.dumps(m))
+          PY
+      - uses: actions/upload-artifact@v4
+        id: uploaded
+        with:
+          name: nhl-partial-goalie-markets-2026-12-20
+          path: goalie_partial_output/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify independent pregame artifact cutoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.uploaded.outputs.artifact-id }}
+        run: |
+          python - <<'PY'
+          import os,json,subprocess,time,pandas as pd
+          m=json.load(open('goalie_partial_output/manifest.json'))
+          aid=int(os.environ['ARTIFACT_ID'])
+          for attempt in range(12):
+              p=subprocess.run(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts"],capture_output=True)
+              if p.returncode==0:
+                  matches=[a for a in json.loads(p.stdout)['artifacts'] if a['id']==aid]
+                  if len(matches)==1:
+                      a=matches[0]
+                      break
+              time.sleep(5)
+          else:raise RuntimeError('Missing independent artifact metadata')
+          assert a['name']=='nhl-partial-goalie-markets-2026-12-20' and not a['expired']
+          assert int(a['workflow_run']['id'])==int(os.environ['GITHUB_RUN_ID'])
+          assert pd.Timestamp(m['created_utc']).floor('s')<=pd.Timestamp(a['created_at'])<pd.Timestamp(m['first_puck_utc'])
+          print('VERIFIED PARTIAL PREGAME ARTIFACT',aid,a['created_at'],m['first_puck_utc'])
+          PY
