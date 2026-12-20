@@ -1,0 +1,170 @@
+name: Dec 20 partial team markets
+on:
+  push:
+    paths: ['.github/workflows/dec20-partial-team-markets.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-dec20-partial-team
+  cancel-in-progress: false
+jobs:
+  team:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Reject duplicate partial locks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=nhl-partial-team-markets-2026-12-20 --paginate --jq '.artifacts[].id' > existing.txt
+          test ! -s existing.txt
+      - name: Restore pinned archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+        run: |
+          python scripts/restore_frozen_inputs.py --key team_goalie --dest archive
+          python scripts/restore_frozen_inputs.py --key margin_bundle --dest margin_archive
+      - name: Run team-only models
+        run: |
+          mkdir -p partial_team_output
+          cat > partial_team_output/fanduel_input.csv <<'CSV'
+          away,home,away_spread,away_spread_odds,home_spread,home_spread_odds,away_ml,home_ml,total_line,over_odds,under_odds
+          PHI,BOS,-1.5,210,1.5,-265,-113,-106,6.5,110,-134
+          DAL,WPG,-1.5,205,1.5,-265,-120,100,5.5,-122,100
+          TBL,DET,-1.5,210,1.5,-265,-115,-104,6.5,106,-130
+          LAK,BUF,1.5,-188,-1.5,148,136,-164,6.5,-102,-120
+          NYR,NYI,1.5,-250,-1.5,198,102,-122,5.5,-140,114
+          NSH,NJD,1.5,-188,-1.5,152,132,-160,6.5,100,-122
+          ANA,EDM,1.5,-210,-1.5,168,120,-144,6.5,-105,-115
+          SEA,COL,1.5,110,-1.5,-134,260,-330,6.5,-128,104
+          CSV
+          python - <<'PY'
+          import sys, json, os, hashlib
+          from pathlib import Path
+          import pandas as pd
+          import numpy as np
+          import joblib
+          sys.path.insert(0,'scripts')
+          from run_daily_core import history, find, digest
+          from run_atg_pregame import schedule
+          from run_team_goal_board import blended_team_rates
+          from assemble_core_slate import TEAM_NAMES
+          from wshlx_nhl.game_markets import simulate_game
+          from wshlx_nhl.selection import top_probability_card, playable_price_card
+          from wshlx_nhl.selection_shadow import playable_price_shadow_v0_3
+          from make_cards import load_shadow_history
+          from wshlx_nhl.daily_shadow import totals_board
+          from wshlx_nhl.margin_consensus_shadow import pregame_margin_features, spread_board
+          from wshlx_nhl.moneyline_shadow import board as ml_board
+          from wshlx_nhl.binary_market_controls import build_board
+          date='2026-12-20'
+          out=Path('partial_team_output')
+          out.mkdir(exist_ok=True)
+          board=pd.read_csv(out/'fanduel_input.csv')
+          board['game']=board.away+'@'+board.home
+          assert len(board)==8 and board.game.nunique()==8 and len(set(board.away)|set(board.home))==16
+          def cutoff():
+              from datetime import datetime
+              from zoneinfo import ZoneInfo
+              assert datetime.now(ZoneInfo('America/New_York')).date().isoformat()==date
+              sched={g['awayTeam']['abbrev']+'@'+g['homeTeam']['abbrev']:g for g in schedule(date)}
+              assert set(board.game).issubset(sched)
+              selected=[sched[g] for g in board.game]
+              first=min(pd.Timestamp(g['startTimeUTC']) for g in selected)
+              assert all(g['gameState'] in ('FUT','PRE') for g in selected)
+              assert pd.Timestamp.now(tz='UTC')<first
+              return first, sorted(set(sched)-set(board.game))
+          first,excluded=cutoff()
+          Path('work_history').mkdir(exist_ok=True)
+          tp,gp,hm=history(Path('archive'),date,Path('work_history'),False)
+          tg=pd.read_parquet(tp)
+          assert hm['games']==7135 and hm['last_date']=='2026-12-19'
+          assert pd.to_datetime(tg.date).lt(pd.Timestamp(date)).all()
+          strength,counts=blended_team_rates(tg,date)
+          means={}
+          rows=[]
+          for r in board.itertuples():
+              ar,hr=strength['teams'][r.away],strength['teams'][r.home]
+              away=max(1.5,float(np.sqrt(ar['gf']*hr['ga'])*.98))
+              home=max(1.5,float(np.sqrt(hr['gf']*ar['ga'])*1.02))
+              means[r.game]={'away':away,'home':home}
+              p=simulate_game(home,away,runs=20000,home_spread=float(r.home_spread),total_line=float(r.total_line),rng_seed=42)
+              for market,sel,line,odds,prob in [
+                  ('moneyline',TEAM_NAMES[r.away],np.nan,r.away_ml,p.away_ml),('moneyline',TEAM_NAMES[r.home],np.nan,r.home_ml,p.home_ml),
+                  ('spread',TEAM_NAMES[r.away],r.away_spread,r.away_spread_odds,p.away_cover),('spread',TEAM_NAMES[r.home],r.home_spread,r.home_spread_odds,p.home_cover),
+                  ('total','Over',r.total_line,r.over_odds,p.over),('total','Under',r.total_line,r.under_odds,p.under)]:
+                  rows.append(dict(date=date,game=r.game,market=market,selection=sel,line=line,odds_american=odds,
+                                   model_probability=prob,model_basis='team_goal_hybrid_v0.1_reconstruction',active=1))
+          c=pd.DataFrame(rows)
+          assert len(c)==48 and c.model_probability.between(0,1).all() and np.allclose(c.groupby(['game','market']).model_probability.sum(),1)
+          c.to_csv(out/'core_candidates.csv',index=False)
+          features=pregame_margin_features(tg,board.game,date)
+          bundle=find('margin_archive','models.joblib')
+          assert digest(bundle)=='9c44fd3ac84779c38589495d6336a0d1a5233896c29b8555dbf388223dae0b80'
+          margin=joblib.load(bundle)['margin_class']
+          tot=totals_board(c,means)
+          spr=spread_board(c,means,features,margin,TEAM_NAMES)
+          ml=ml_board(c,features,margin,TEAM_NAMES)
+          keys=['date','game','goalie_id','line']
+          official=pd.DataFrame(columns=keys+['team','goalie_name','over_odds','under_odds','v0_2_over_probability'])
+          matched=pd.DataFrame(columns=keys+['model','team','goalie_name','over_probability'])
+          binary=build_board(c,official,matched,TEAM_NAMES)
+          h=load_shadow_history('data/results/*_playable_graded.csv',date)
+          top=top_probability_card(c)
+          play=playable_price_card(c)
+          sh=playable_price_shadow_v0_3(c,history=h,target_date=date)
+          for n,b in [('top10',top),('playable',play),('playable_shadow_v0.3',sh),('totals_shadow',tot),('spread_shadow',spr),('moneyline_shadow',ml),('spread_market_control',binary)]:
+              b.to_csv(out/(n+'.csv'),index=False)
+              cols=[x for x in ['game','market','selection','line','model','odds_american','model_probability','probability','calibrated_probability','edge','expected_roi','calibrated_expected_roi','qualifies'] if x in b]
+              print('BOARD '+n)
+              print(b[cols].to_csv(index=False))
+          print('GOAL MEANS '+json.dumps(means))
+          print('HISTORY '+json.dumps(hm))
+          print('SHADOW HISTORY ROWS '+str(len(h)))
+          first,excluded=cutoff()
+          meta=dict(date=date,status='PARTIAL_TEAM_MARKETS_PREGAME_PENDING_ARTIFACT_VERIFICATION',cohort='PARTIAL_TEAM_MARKETS_RESEARCH',
+                    created_utc=pd.Timestamp.now(tz='UTC').isoformat(),first_puck_utc=first.isoformat(),excluded_games=excluded,
+                    games=list(board.game),markets=['spread','moneyline','total'],history=hm,goal_means=means,
+                    context='neutral team means; no unverified manual adjustments',source='user supplied FanDuel screenshots',
+                    source_commit=os.environ.get('GITHUB_SHA'),shadow_history_rows=len(h),output_hashes={p.name:digest(p) for p in out.glob('*.csv')})
+          (out/'manifest.json').write_text(json.dumps(meta,indent=2))
+          print('MANIFEST '+json.dumps(meta))
+          PY
+      - uses: actions/upload-artifact@v4
+        id: uploaded
+        with:
+          name: nhl-partial-team-markets-2026-12-20
+          path: partial_team_output/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify independent pregame artifact cutoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.uploaded.outputs.artifact-id }}
+        run: |
+          python - <<'PY'
+          import os,json,subprocess,time,pandas as pd
+          m=json.load(open('partial_team_output/manifest.json'))
+          aid=int(os.environ['ARTIFACT_ID'])
+          for attempt in range(12):
+              p=subprocess.run(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts"],capture_output=True)
+              if p.returncode==0:
+                  matches=[a for a in json.loads(p.stdout)['artifacts'] if a['id']==aid]
+                  if len(matches)==1:
+                      a=matches[0]
+                      break
+              time.sleep(5)
+          else:raise RuntimeError('Missing independent artifact metadata')
+          assert a['name']=='nhl-partial-team-markets-2026-12-20' and not a['expired']
+          assert int(a['workflow_run']['id'])==int(os.environ['GITHUB_RUN_ID'])
+          assert pd.Timestamp(m['created_utc']).floor('s')<=pd.Timestamp(a['created_at'])<pd.Timestamp(m['first_puck_utc'])
+          print('VERIFIED PARTIAL PREGAME ARTIFACT',aid,a['created_at'],m['first_puck_utc'])
+          PY
