@@ -14,6 +14,8 @@ from wshlx_nhl.atg_strict_consensus import strict_board
 from wshlx_nhl.moneyline_shadow import board as moneyline_board
 from wshlx_nhl.binary_market_controls import build_board as binary_board, coverage as binary_coverage
 from goalie_workload_live import build as workload_board
+from goalie_ratings_live import build as ratings_board
+from wshlx_nhl.paper_boards import build as paper_board, coverage as paper_coverage
 from run_daily_core import history as core_history
 
 def source_file(root,name):
@@ -77,12 +79,21 @@ def main():
     ml=moneyline_board(c,features,margin,TEAM_NAMES)
     ml.to_csv(out/"moneyline_comparison.csv",index=False)
     workload_meta={"status":"NOT_AVAILABLE"}
+    ratings_meta={"status":"NOT_AVAILABLE"}
     try:
         with tempfile.TemporaryDirectory() as tmp:
             tp,gp,hm=core_history(Path(a.team_history).parent,date,Path(tmp),False)
             wc=workload_board(pd.read_csv(files["goalie"],dtype={"goalie_id":str,"date":str}),pd.read_parquet(gp),pd.read_parquet(tp),date)
             wc.to_csv(out/"goalie_workload_comparison.csv",index=False)
             workload_meta={"status":"FROZEN_RESEARCH","rows":len(wc),"history":hm,"qualified":wc.groupby("model").qualifies.sum().astype(int).to_dict()}
+            # Separate failure boundary: a ratings problem never removes the workload boards.
+            try:
+                rb=ratings_board(pd.read_csv(files["goalie"],dtype={"goalie_id":str,"date":str}),pd.read_parquet(gp),pd.read_parquet(tp),date)
+                rb.to_csv(out/"goalie_ratings_comparison.csv",index=False)
+                ratings_meta={"status":"FROZEN_RESEARCH","rows":len(rb),"history":hm,"qualified":rb.groupby("model").qualifies.sum().astype(int).to_dict()}
+            except Exception as exc:
+                (out/"goalie_ratings_comparison.csv").unlink(missing_ok=True)
+                ratings_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
     except Exception as exc:
         (out/"goalie_workload_comparison.csv").unlink(missing_ok=True)
         workload_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
@@ -94,6 +105,15 @@ def main():
     except Exception as exc:
         (out/"binary_market_comparison.csv").unlink(missing_ok=True)
         binary_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
+    paper_meta={"status":"NOT_AVAILABLE"}
+    try:
+        rc_path=Path("config/dec23_recalibration.json")
+        pb=paper_board(c,json.loads(rc_path.read_text())["calibrators"],TEAM_NAMES)
+        pb.to_csv(out/"paper_boards.csv",index=False)
+        paper_meta={"status":"FROZEN_RESEARCH","coverage":paper_coverage(pb),"recalibration_sha256":digest(rc_path)}
+    except Exception as exc:
+        (out/"paper_boards.csv").unlink(missing_ok=True)
+        paper_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
     consensus=goalie_consensus(g)
     spreads.to_csv(out/"spread_comparison.csv",index=False)
     consensus.to_csv(out/"goalie_consensus.csv",index=False)
@@ -115,6 +135,8 @@ def main():
               "totals_qualifying":t.groupby("model").qualifies.sum().astype(int).to_dict(),"goalie_qualifying":g.groupby("model").qualifies.sum().astype(int).to_dict(),
               "goalie_workload":workload_meta,
               "binary_market_controls":binary_meta,
+              "goalie_ratings":ratings_meta,
+              "paper_boards":paper_meta,
               "moneyline_pairs":int(len(ml)/8),"moneyline_qualifying":ml.groupby("model").qualifies.sum().astype(int).to_dict(),
               "spread_pairs":int(len(spreads)/6),"spread_qualifying":spreads.groupby("model").qualifies.sum().astype(int).to_dict(),
               "atg_strict_counts":{"matched":len(strict),"qualified":int(strict.qualifies.sum()),"fallback_guard":int(strict.fallback_guard_qualifies.sum())},

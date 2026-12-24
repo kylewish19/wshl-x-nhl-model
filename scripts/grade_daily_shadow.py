@@ -8,6 +8,7 @@ from wshlx_nhl.atg_grading import grade_matched
 from wshlx_nhl.atg_strict_consensus import grade_strict
 from wshlx_nhl.moneyline_shadow import grade as grade_moneyline
 from wshlx_nhl.binary_market_controls import grade_board as grade_binary, coverage as binary_coverage
+from wshlx_nhl.paper_boards import grade as grade_paper, coverage as paper_coverage
 from wshlx_nhl.daily_shadow_grading import grade_totals,grade_goalies,cumulative
 from wshlx_nhl.margin_consensus_shadow import grade_spreads,grade_consensus
 from wshlx_nhl.atg_basis_grading import basis_summary,update_basis_ledger,cumulative_basis
@@ -141,7 +142,22 @@ def main():
         if not b.date.eq(m["date"]).all() or binary_coverage(b)!=m["binary_market_controls"]["coverage"]:raise ValueError("Binary market lock coverage")
         bd_control,bs_control=grade_binary(b,starts,finals)
         extras.append(("binary_market_graded",bd_control))
-    summary=pd.concat([ts,gs,ats,ss,strict_summary,ms,ws,bs_control],ignore_index=True)
+    rs=ts.iloc[:0].copy();ps=ts.iloc[:0].copy()
+    if m.get("goalie_ratings",{}).get("status")=="FROZEN_RESEARCH":
+        name="goalie_ratings_comparison.csv"
+        if name not in m["output_hashes"]:raise ValueError("Missing frozen ratings hash")
+        b=pd.read_csv(root/name,dtype={"goalie_id":str});wm=m["goalie_ratings"]
+        if len(b)!=wm["rows"] or not b.date.eq(m["date"]).all() or b.groupby("model").qualifies.sum().astype(int).to_dict()!=wm["qualified"]:raise ValueError("Ratings lock coverage")
+        rd,rs=grade_goalies(b,starts,finals)
+        extras.append(("goalie_ratings_graded",rd))
+    if m.get("paper_boards",{}).get("status")=="FROZEN_RESEARCH":
+        name="paper_boards.csv"
+        if name not in m["output_hashes"]:raise ValueError("Missing frozen paper hash")
+        b=pd.read_csv(root/name)
+        if not b.date.eq(m["date"]).all() or paper_coverage(b)!=m["paper_boards"]["coverage"]:raise ValueError("Paper lock coverage")
+        pd_graded,ps=grade_paper(b,finals)
+        extras.append(("paper_boards_graded",pd_graded))
+    summary=pd.concat([ts,gs,ats,ss,strict_summary,ms,ws,bs_control,rs,ps],ignore_index=True)
     summary.insert(0,"date",m["date"]);summary.insert(1,"cohort",cohort);summary.insert(2,"source_run_id",artifact["workflow_run"]["id"])
     ledger_path=a.ledger or ("data/results/prospective_shadow_ledger.csv" if not a.replay else None)
     ledger=pd.read_csv(ledger_path) if ledger_path else summary.iloc[:0].copy()

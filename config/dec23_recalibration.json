@@ -1,0 +1,24 @@
+{
+  "status": "FROZEN_RESEARCH_ONLY",
+  "fitted": "seasons 2022-23 through 2025-26, official v0.1 analytic structure, zero context",
+  "form": "logit(p')=intercept+slope*logit(p)",
+  "first_eligible_date": "2026-12-24",
+  "calibrators": {
+    "home_minus15": [
+      0.5064241218331315,
+      1.3518440240032066
+    ],
+    "away_minus15": [
+      0.4742597085716855,
+      1.3682834589271389
+    ],
+    "over55": [
+      -0.008698147541485039,
+      0.8289976969088391
+    ],
+    "over65": [
+      0.07061955590631075,
+      0.8035239899956479
+    ]
+  }
+}
