@@ -1,0 +1,5 @@
+from shots import *;import json,unicodedata
+s,t=load();F,n=feats(s,t);se=s.season.astype(str);tr=((s.date>='2022-07-01')&se.isin(['20222023','20232024','20242025','20252026'])).to_numpy();X=F.to_numpy(float);y=s.shots.to_numpy(float);f,b,mu,sd=glm(X[tr],y[tr]);main=(np.exp(F.sog15)>=1.75).to_numpy()&(n>=20).to_numpy()
+k=nbfit(f(X[tr&main]),y[tr&main]);json.dump(dict(status='FROZEN_RESEARCH_ONLY',fitted='seasons 2022-23 through 2025-26',first_eligible_date='2026-12-24',columns=list(F.columns),center=mu.tolist(),scale=sd.tolist(),coef=b.tolist(),dispersion=k,edge=.04,ev=.05),open('/home/claude/work/dev/config/dec24_shots_master.json','w'),indent=1)
+te=(se=='20262027').to_numpy();s.assign(m=f(np.nan_to_num(X)))[te][['date','game_id','player_id','team','m']].to_csv('shots_ref.csv',index=False);print(len(F.columns),k)
+u=pd.read_csv('names.csv');last=s.sort_values('date').groupby('player_id').date.max();u=u[u.player_id.isin(last.index)].drop_duplicates().sort_values(['name','player_id']);u.to_csv('/home/claude/work/dev/config/skater_names.csv',index=False);print(len(u))
