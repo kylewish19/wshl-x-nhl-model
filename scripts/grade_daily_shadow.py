@@ -8,6 +8,7 @@ from wshlx_nhl.atg_grading import grade_matched
 from wshlx_nhl.atg_strict_consensus import grade_strict
 from wshlx_nhl.moneyline_shadow import grade as grade_moneyline
 from wshlx_nhl.binary_market_controls import grade_board as grade_binary, coverage as binary_coverage
+from wshlx_nhl.master_models import grade as grade_master, coverage as master_coverage
 from wshlx_nhl.paper_boards import grade as grade_paper, coverage as paper_coverage
 from wshlx_nhl.daily_shadow_grading import grade_totals,grade_goalies,cumulative
 from wshlx_nhl.margin_consensus_shadow import grade_spreads,grade_consensus
@@ -157,7 +158,18 @@ def main():
         if not b.date.eq(m["date"]).all() or paper_coverage(b)!=m["paper_boards"]["coverage"]:raise ValueError("Paper lock coverage")
         pd_graded,ps=grade_paper(b,finals)
         extras.append(("paper_boards_graded",pd_graded))
-    summary=pd.concat([ts,gs,ats,ss,strict_summary,ms,ws,bs_control,rs,ps],ignore_index=True)
+    mts=ts.iloc[:0].copy();mgs=ts.iloc[:0].copy()
+    if m.get("master_models",{}).get("status")=="FROZEN_RESEARCH":
+        wm=m["master_models"];names=("master_team_comparison.csv","master_goalie_comparison.csv")
+        if any(n not in m["output_hashes"] for n in names):raise ValueError("Missing frozen master hash")
+        b=pd.read_csv(root/names[0],keep_default_na=True).fillna({"team":""})
+        if not b.date.eq(m["date"]).all() or master_coverage(b)!=wm["team"]:raise ValueError("Master team lock coverage")
+        mtd,mts=grade_master(b,finals)
+        b=pd.read_csv(root/names[1],dtype={"goalie_id":str})
+        if not b.date.eq(m["date"]).all() or len(b)!=wm["goalie"]["rows"] or int(b.qualifies.sum())!=wm["goalie"]["qualified"]:raise ValueError("Master goalie lock coverage")
+        mgd,mgs=grade_goalies(b,starts,finals)
+        extras.extend([("master_team_graded",mtd),("master_goalie_graded",mgd)])
+    summary=pd.concat([ts,gs,ats,ss,strict_summary,ms,ws,bs_control,rs,ps,mts,mgs],ignore_index=True)
     summary.insert(0,"date",m["date"]);summary.insert(1,"cohort",cohort);summary.insert(2,"source_run_id",artifact["workflow_run"]["id"])
     ledger_path=a.ledger or ("data/results/prospective_shadow_ledger.csv" if not a.replay else None)
     ledger=pd.read_csv(ledger_path) if ledger_path else summary.iloc[:0].copy()

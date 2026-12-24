@@ -15,3 +15,5 @@ One regression on 18 inputs, weights learned from earlier seasons only.
 - The opponent-adjusted shot rating carries most of the weight. Save rate adds little.
 - Leakage test passed. Do not adjust weights to improve graded FanDuel results.
 - Totals: the combined team model did not improve totals (7-7 against 17-9 on 114 lines). Keep the existing totals card.
+
+Integrated for paper tracking the same evening (`src/wshlx_nhl/master_models.py`). Live-path forecasts matched the research predictions on five dates: largest team probability difference .00015, largest expected-saves difference .0005.

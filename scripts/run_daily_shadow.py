@@ -15,6 +15,7 @@ from wshlx_nhl.moneyline_shadow import board as moneyline_board
 from wshlx_nhl.binary_market_controls import build_board as binary_board, coverage as binary_coverage
 from goalie_workload_live import build as workload_board
 from goalie_ratings_live import build as ratings_board
+from wshlx_nhl.master_models import State as MasterState, team_probabilities, team_board as master_team_board, goalie_board as master_goalie_board, coverage as master_coverage
 from wshlx_nhl.paper_boards import build as paper_board, coverage as paper_coverage
 from run_daily_core import history as core_history
 
@@ -80,6 +81,7 @@ def main():
     ml.to_csv(out/"moneyline_comparison.csv",index=False)
     workload_meta={"status":"NOT_AVAILABLE"}
     ratings_meta={"status":"NOT_AVAILABLE"}
+    master_meta={"status":"NOT_AVAILABLE"}
     try:
         with tempfile.TemporaryDirectory() as tmp:
             tp,gp,hm=core_history(Path(a.team_history).parent,date,Path(tmp),False)
@@ -94,6 +96,20 @@ def main():
             except Exception as exc:
                 (out/"goalie_ratings_comparison.csv").unlink(missing_ok=True)
                 ratings_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
+            # Combined paper models, isolated from every existing board.
+            try:
+                mpath=Path("config/dec23_master_models.json");mc=json.loads(mpath.read_text())
+                gb=pd.read_csv(files["goalie"],dtype={"goalie_id":str,"date":str})
+                # Two listed goalies for one team would make the starter ambiguous; treat as unknown.
+                listed=gb.groupby("team").goalie_id.agg(lambda v:v.iloc[0] if v.nunique()==1 else None).dropna().to_dict()
+                state=MasterState(pd.read_parquet(gp),pd.read_parquet(tp),date,mc)
+                mt=master_team_board(c,team_probabilities(state,features,listed,mc),TEAM_NAMES)
+                mg=master_goalie_board(state,gb,mc,date)
+                mt.to_csv(out/"master_team_comparison.csv",index=False);mg.to_csv(out/"master_goalie_comparison.csv",index=False)
+                master_meta={"status":"FROZEN_RESEARCH","team":master_coverage(mt),"goalie":{"rows":len(mg),"qualified":int(mg.qualifies.sum())},"config_sha256":digest(mpath),"games":int(mt.game.nunique())}
+            except Exception as exc:
+                for n in ("master_team_comparison.csv","master_goalie_comparison.csv"):(out/n).unlink(missing_ok=True)
+                master_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
     except Exception as exc:
         (out/"goalie_workload_comparison.csv").unlink(missing_ok=True)
         workload_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
@@ -137,6 +153,7 @@ def main():
               "binary_market_controls":binary_meta,
               "goalie_ratings":ratings_meta,
               "paper_boards":paper_meta,
+              "master_models":master_meta,
               "moneyline_pairs":int(len(ml)/8),"moneyline_qualifying":ml.groupby("model").qualifies.sum().astype(int).to_dict(),
               "spread_pairs":int(len(spreads)/6),"spread_qualifying":spreads.groupby("model").qualifies.sum().astype(int).to_dict(),
               "atg_strict_counts":{"matched":len(strict),"qualified":int(strict.qualifies.sum()),"fallback_guard":int(strict.fallback_guard_qualifies.sum())},

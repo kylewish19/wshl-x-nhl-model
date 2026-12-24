@@ -11,18 +11,18 @@ _EPOCH = pd.Timestamp("2021-01-01")
 
 
 class ShotRatings:
-    def __init__(self, rows):
-        """rows: date, team, opponent, is_home, team_shots_against (one row per defending team)."""
+    def __init__(self, rows, target="team_shots_against"):
+        """rows: date, team, opponent, is_home and a count conceded by team (shots by default)."""
         d = rows.copy()
         d["date"] = pd.to_datetime(d.date)
-        if d.duplicated(["date", "team"]).any() or d.team_shots_against.isna().any():
+        if d.duplicated(["date", "team"]).any() or d[target].isna().any():
             raise ValueError("Duplicate or missing team shots")
         d = d.sort_values(["date", "team"], kind="stable")
         teams = sorted(set(d.team) | set(d.opponent) | {"UTA"})
         self.ix = {t: i for i, t in enumerate(teams)}
         self.n, self.k = len(teams), 2 + 3 * len(teams)
         self.day = (d.date - _EPOCH).dt.days.to_numpy()
-        self.y = d.team_shots_against.to_numpy(float)
+        self.y = d[target].to_numpy(float)
         self.c, self.h = self._design(d.team, d.opponent, d.is_home)
 
     def _design(self, team, opponent, is_home):
