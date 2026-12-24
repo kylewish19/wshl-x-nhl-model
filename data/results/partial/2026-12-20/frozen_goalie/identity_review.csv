@@ -1,0 +1,8 @@
+date,game,goalie_name,team,opponent,is_home,line,over_odds,under_odds,resolved_goalie_id
+2026-12-20,LAK@BUF,Ukko-Pekka Luukkonen,BUF,LAK,1,23.5,-114,-114,8480045
+2026-12-20,LAK@BUF,Carter George,LAK,BUF,0,24.5,-122,-108,8484857
+2026-12-20,NYR@NYI,Dylan Garand,NYR,NYI,0,24.5,-114,-114,8482193
+2026-12-20,NSH@NJD,Connor Hellebuyck,NJD,NSH,1,23.5,-110,-120,8476945
+2026-12-20,NSH@NJD,Justus Annunen,NSH,NJD,0,27.5,-102,-130,8481020
+2026-12-20,ANA@EDM,Devon Levi,EDM,ANA,1,23.5,-128,-104,8482221
+2026-12-20,SEA@COL,Ilya Nabokov,COL,SEA,1,20.5,-132,100,8484996

@@ -1,0 +1,7 @@
+date,game,market,selection,line,odds_american,model_probability,model_basis,active,implied_probability,edge,expected_roi,required_edge,cohort,rank
+2026-12-20,SEA@COL,moneyline,Seattle Kraken,,260,0.37749999999999995,team_goal_hybrid_v0.1_reconstruction,1,0.2777777777777778,0.09972222222222216,0.35899999999999976,0.03,PLAYABLE_PRICE,1
+2026-12-20,SEA@COL,spread,Seattle Kraken,1.5,110,0.6103000000000001,team_goal_hybrid_v0.1_reconstruction,1,0.47619047619047616,0.1341095238095239,0.28163000000000027,0.03,PLAYABLE_PRICE,2
+2026-12-20,PHI@BOS,moneyline,Boston Bruins,,-106,0.57155,team_goal_hybrid_v0.1_reconstruction,1,0.5145631067961165,0.056986893203883504,0.11074811320754718,0.03,PLAYABLE_PRICE,3
+2026-12-20,PHI@BOS,spread,Boston Bruins,1.5,-265,0.78475,team_goal_hybrid_v0.1_reconstruction,1,0.726027397260274,0.05872260273972596,0.0808820754716979,0.03,PLAYABLE_PRICE,4
+2026-12-20,TBL@DET,total,Under,6.5,-130,0.59845,team_goal_hybrid_v0.1_reconstruction,1,0.5652173913043478,0.033232608695652255,0.05879615384615389,0.03,PLAYABLE_PRICE,5
+2026-12-20,LAK@BUF,spread,Los Angeles Kings,1.5,-188,0.6856,team_goal_hybrid_v0.1_reconstruction,1,0.6527777777777778,0.0328222222222222,0.050280851063829735,0.03,PLAYABLE_PRICE,6

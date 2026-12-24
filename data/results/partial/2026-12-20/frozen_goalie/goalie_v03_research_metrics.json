@@ -1,0 +1,23 @@
+{
+  "target_date": "2026-12-20",
+  "shadow_version": "v0.3",
+  "status": "SHADOW_ONLY",
+  "training_includes_current_season": true,
+  "training_rows": 14270,
+  "training_end": "2026-12-19",
+  "simulation_draws": 20000,
+  "validation_metrics": {
+    "training_rows": 14269,
+    "validation_rows": 2854,
+    "training_end": "2026-12-19",
+    "shots_mae": 5.264213825000953,
+    "save_pct_mae": 0.05388248448006753,
+    "saves_mae": 5.250769854701644,
+    "saves_poisson_deviance": 2.0769088258558996,
+    "shots_nb_alpha": 0.025956137594557626,
+    "beta_concentration": 20.0,
+    "simulation_draws": 20000
+  },
+  "rows": 7,
+  "identity_board_validated": true
+}

@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-20",
+  "status": "GRADED_FROZEN_PARTIALS",
+  "source_locks": [
+    {
+      "run": 50641709522,
+      "head": "22b4a6c6a6b6e059e13af4dc046c9ef9863e147c",
+      "id": 17372153772,
+      "name": "nhl-partial-team-markets-2026-12-20",
+      "size": 13269,
+      "digest": "sha256:b4cba6f4ddd6a0fce7dd879ab5ec2a4e4f91a6744a0e98f3676b2ff944b1314f"
+    },
+    {
+      "run": 50689129533,
+      "head": "b609c92ba4854d37a91b5abc7eca9d10e723dd98",
+      "id": 17391297715,
+      "name": "nhl-partial-goalie-markets-2026-12-20",
+      "size": 10313,
+      "digest": "sha256:7fb10b2befac8ab763739cd2326a42f6bdd3c5d9cf5a079ef157ddf7e8350d79"
+    }
+  ],
+  "results": {
+    "team": {
+      "all_candidates": {
+        "wins": 24,
+        "losses": 24,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": 0.5,
+        "expected_wins": 24.0,
+        "brier": 0.246670599453125,
+        "profit_units": -2.5574688395769836,
+        "roi": -0.05328060082452049
+      },
+      "probability_directions": {
+        "wins": 16,
+        "losses": 8,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": 0.6666666666666666,
+        "expected_wins": 14.383225,
+        "brier": 0.246670599453125,
+        "profit_units": 2.796079572418116,
+        "roi": 0.1165033155174215
+      },
+      "top10": {
+        "wins": 7,
+        "losses": 3,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": 0.7,
+        "expected_wins": 6.712400000000001,
+        "brier": 0.24920851400000005,
+        "profit_units": 0.9577249326346077,
+        "roi": 0.09577249326346077
+      },
+      "playable": {
+        "wins": 2,
+        "losses": 4,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": 0.3333333333333333,
+        "expected_wins": 3.62815,
+        "brier": 0.3113606779166666,
+        "profit_units": -2.1307692307692307,
+        "roi": -0.35512820512820514
+      },
+      "playable_shadow_v0.3": {
+        "wins": 1,
+        "losses": 0,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": 1.0,
+        "expected_wins": 0.59845,
+        "brier": 0.16124240249999996,
+        "profit_units": 0.7692307692307693,
+        "roi": 0.7692307692307693
+      }
+    },
+    "goalie": {
+      "all_candidates": {
+        "wins": 7,
+        "losses": 7,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": 0.5,
+        "expected_wins": 7.0,
+        "brier": 0.22244483605771723,
+        "profit_units": -1.2087944680427425,
+        "roi": -0.08634246200305304
+      },
+      "probability_directions": {
+        "wins": 5,
+        "losses": 2,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": 0.7142857142857143,
+        "expected_wins": 4.160690092954127,
+        "brier": 0.2224448360577172,
+        "profit_units": 2.1008646228663483,
+        "roi": 0.30012351755233546
+      },
+      "top10": {
+        "wins": 6,
+        "losses": 4,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": 0.6,
+        "expected_wins": 5.543761888072057,
+        "brier": 0.2350481622924006,
+        "profit_units": 1.0099555319572575,
+        "roi": 0.10099555319572576
+      },
+      "playable": {
+        "wins": 3,
+        "losses": 1,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": 0.75,
+        "expected_wins": 2.5437618880720576,
+        "brier": 0.19093652047100884,
+        "profit_units": 1.52361673414305,
+        "roi": 0.3809041835357625
+      },
+      "playable_shadow_v0.3": {
+        "wins": 0,
+        "losses": 0,
+        "voids": 0,
+        "pushes": 0,
+        "hit_rate": null,
+        "expected_wins": 0.0,
+        "brier": null,
+        "profit_units": 0.0,
+        "roi": null
+      }
+    }
+  },
+  "history_games": 9,
+  "canonical_records_changed": false,
+  "personal_bets_confirmed": false,
+  "notes": "Separate partial cohorts. Top10 and direction cards are probability diagnostics; profits hypothetical, not personal wagers. Raw goalie-only top10 has opposing sides. No full-slate ledger changes.",
+  "outcome_hashes": {
+    "teams": "e9db6df7fbd4d4609b208c9970cf5746b3e004e4361c2b30ec9f0e3c23512182",
+    "starters": "3cf66d0833767c3c304686ddef84a3be08111043226d542aa4284eb2c138258d"
+  },
+  "output_hashes": {
+    "actual_starters.csv": "3cf66d0833767c3c304686ddef84a3be08111043226d542aa4284eb2c138258d",
+    "final_scores.csv": "e9db6df7fbd4d4609b208c9970cf5746b3e004e4361c2b30ec9f0e3c23512182",
+    "research_summary.csv": "57179cfc1582b4bf15437c0298ad6535a8434b343b1d4676610aa229cc1b20d9",
+    "team/top10_graded.csv": "b8e4cc83ed272fa274e14ad4355b858533c2f34832e1b9abd4360f802072a78f",
+    "team/playable_shadow_v0.3_graded.csv": "b6ba697bfcff83ad06b0006e1b7489896541435b25b1e1e653a57f37c2c28ef6",
+    "team/moneyline_shadow_graded.csv": "c8a55dabaa4ee9ec231890b04e4fa0c742e968950017fd651693f81c57844a86",
+    "team/spread_all_three_graded.csv": "81a47e9d079e8fa0b96c44e6dc351cb22f4fe806fdedf81c000ef950077cc317",
+    "team/spread_shadow_graded.csv": "3a21d984aa6f957bb3ea8f994f778313913fceefeaaa7b3db5d9d087de2d33cc",
+    "team/moneyline_both_statistical_graded.csv": "a5b72d06bceca47eaf5863c44f9e2c83b81e5920561593e91ee8e98d34b04636",
+    "team/spread_market_control_graded.csv": "5307cb606ffa48dcfb9f304939c7a83d1bf777305ab741c512e0fc894f9af3ca",
+    "team/totals_shadow_graded.csv": "be33b525493147c8e42ea0d5ffde99ce466c03b381788d24280e9596e6b7bf3e",
+    "team/playable_graded.csv": "5cf7657591ea81d50a975321660399f089d2e56095838afd5f86c9a5979b590b",
+    "team/probability_directions_graded.csv": "a54fec08bcad763b1910e13917f05ef86af457c9959300c1522bbaa23228c0f7",
+    "team/all_candidates_graded.csv": "f198235bf1e15af65382e7298795c144db0e9fd851947ed73c92f6d27b635e67",
+    "goalie/top10_graded.csv": "5b84718ef19063a84ca9276137e2ea53db5cd9378864a4746cdc12e0734f7eaa",
+    "goalie/playable_shadow_v0.3_graded.csv": "6bd2a3bfd1bbd42a6d7c46fcb251c91d33b2a4c0610167f0ad81762de9740d0d",
+    "goalie/strict_consensus_graded.csv": "32178ad10a12ae33b35b250114bd8614be7a70b0a7b37c10bc75a9f5b8e82f2b",
+    "goalie/goalie_comparison_graded.csv": "8124e80d42e665b3465c8cfb8d8561a79b0cd39acf8edffa947c4c05a4810859",
+    "goalie/goalie_consensus_graded.csv": "57dc8b545b246a4681618922f440b91680280935d182d069977b9109362b010e",
+    "goalie/playable_graded.csv": "b1fe1f5270225ef5150243638fbf3b6b28fd615d4fae25a2b825fbb412d5dc59",
+    "goalie/actual_goalie_comparison.csv": "a5d292fab5acd3ba26f50f501c67177d41a9546d8b287641f91ac22fa1994143",
+    "goalie/probability_directions_graded.csv": "051ea9b90518e9455b713afdca13529fe7ff5103bd53f848402416c0c327d42e",
+    "goalie/all_candidates_graded.csv": "71caa666cd7f44ee5f5c470a9fda4fac21ae05fbaaecd2859ccb4c471010fcb5"
+  }
+}

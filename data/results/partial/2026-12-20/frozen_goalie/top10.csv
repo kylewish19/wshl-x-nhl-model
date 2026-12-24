@@ -1,0 +1,11 @@
+date,game,market,selection,line,goalie_id,goalie_name,team,odds_american,model_probability,model_basis,active,cohort,rank
+2026-12-20,NSH@NJD,goalie_saves,Justus Annunen Under,27.5,8481020,Justus Annunen,NSH,-130,0.7520126948455843,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,1
+2026-12-20,ANA@EDM,goalie_saves,Devon Levi Under,23.5,8482221,Devon Levi,EDM,-104,0.6077059428811824,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,2
+2026-12-20,LAK@BUF,goalie_saves,Ukko-Pekka Luukkonen Over,23.5,8480045,Ukko-Pekka Luukkonen,BUF,-114,0.5969792808505109,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,3
+2026-12-20,NYR@NYI,goalie_saves,Dylan Garand Over,24.5,8482193,Dylan Garand,NYR,-114,0.5870639694947802,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,4
+2026-12-20,NSH@NJD,goalie_saves,Connor Hellebuyck Under,23.5,8476945,Connor Hellebuyck,NJD,-120,0.5767824979792664,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,5
+2026-12-20,SEA@COL,goalie_saves,Ilya Nabokov Over,20.5,8484996,Ilya Nabokov,COL,-132,0.5239191865247733,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,6
+2026-12-20,LAK@BUF,goalie_saves,Carter George Over,24.5,8484857,Carter George,LAK,-122,0.5162265203780295,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,7
+2026-12-20,LAK@BUF,goalie_saves,Carter George Under,24.5,8484857,Carter George,LAK,-108,0.4837734796219705,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,8
+2026-12-20,SEA@COL,goalie_saves,Ilya Nabokov Under,20.5,8484996,Ilya Nabokov,COL,100,0.4760808134752267,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,9
+2026-12-20,NSH@NJD,goalie_saves,Connor Hellebuyck Over,23.5,8476945,Connor Hellebuyck,NJD,-110,0.4232175020207336,goalie_two_stage_v0.2_official,1,TOP10_PROBABILITY,10

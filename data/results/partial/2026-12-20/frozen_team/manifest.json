@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-20",
+  "status": "PARTIAL_TEAM_MARKETS_PREGAME_PENDING_ARTIFACT_VERIFICATION",
+  "cohort": "PARTIAL_TEAM_MARKETS_RESEARCH",
+  "created_utc": "2026-12-20T15:08:56.132774+00:00",
+  "first_puck_utc": "2026-12-20T18:00:00+00:00",
+  "excluded_games": [
+    "OTT@CHI"
+  ],
+  "games": [
+    "PHI@BOS",
+    "DAL@WPG",
+    "TBL@DET",
+    "LAK@BUF",
+    "NYR@NYI",
+    "NSH@NJD",
+    "ANA@EDM",
+    "SEA@COL"
+  ],
+  "markets": [
+    "spread",
+    "moneyline",
+    "total"
+  ],
+  "history": {
+    "archive_date": "2026-11-24",
+    "archive_hashes": {
+      "team": "8a64b279789ed438ee42df1f9ee2f43936405b5113c3ba5c2422eef6498e6a16",
+      "goalie": "b660defbe324f39cfc17868636ab95bcfbe962157f7d28deee2e1684b2e54a6c"
+    },
+    "additional_games": 190,
+    "games": 7135,
+    "last_date": "2026-12-19",
+    "prepared_hashes": {
+      "team": "e701d9811b7f7f08e5b6637127b014bdf869416f39788a51ba812f3e8e51a980",
+      "goalie": "dc6e222e31ef5ce318d3201eff43101265a94df7136395c4478a585bad06c60a"
+    }
+  },
+  "goal_means": {
+    "PHI@BOS": {
+      "away": 2.8962292862224848,
+      "home": 3.3352338355895204
+    },
+    "DAL@WPG": {
+      "away": 3.065848939157802,
+      "home": 2.9345853958280075
+    },
+    "TBL@DET": {
+      "away": 3.166155324380916,
+      "home": 2.87003833832482
+    },
+    "LAK@BUF": {
+      "away": 3.0206039893759487,
+      "home": 3.3173878920464874
+    },
+    "NYR@NYI": {
+      "away": 2.7938260308296474,
+      "home": 3.0550209256597776
+    },
+    "NSH@NJD": {
+      "away": 2.9696322567425275,
+      "home": 3.5045630199114326
+    },
+    "ANA@EDM": {
+      "away": 3.119225912183986,
+      "home": 3.6991768669299594
+    },
+    "SEA@COL": {
+      "away": 2.923702761360235,
+      "home": 3.7309295666483573
+    }
+  },
+  "context": "neutral team means; no unverified manual adjustments",
+  "source": "user supplied FanDuel screenshots",
+  "source_commit": "22b4a6c6a6b6e059e13af4dc046c9ef9863e147c",
+  "shadow_history_rows": 323,
+  "output_hashes": {
+    "spread_shadow.csv": "dc2975d237066b71b188af16661dea8e136e73615ee8346019af18818cad0301",
+    "core_candidates.csv": "491af0ec574a95a13050e5edb96c2a934d53145fda2feba7808599156157f978",
+    "top10.csv": "442116edc226060238b2cccf5f485aba5edd32d2cc09cfcb60bb21a0fc589336",
+    "fanduel_input.csv": "15b930b9e6e15a4736235bf2d6e8f8ec651cdea73c87ca8b6d16a741c6cc907b",
+    "moneyline_shadow.csv": "74b29dde5cf3656db16f5466dd2d1d742d383d57d3340ec79fc9dedff9b9b51f",
+    "playable_shadow_v0.3.csv": "aa60eb5a75ac093ea09a99daa2f2c0a47928de0b161fa75cf909040128c19953",
+    "spread_market_control.csv": "3ec1fec87833693b7aca52b89e7da7c2bd5e409c0e755b3d25cd40bd2c5c2300",
+    "playable.csv": "18ce0fa52eb0331911fd048729a2481bf340207dbf272bf48c27785f84643bce",
+    "totals_shadow.csv": "74b18b5ec29aaae2eed323bfa69d607d00c4ceab5e8503b56c10d6ae60c40408"
+  }
+}

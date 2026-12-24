@@ -1,0 +1,2 @@
+date,game,goalie_id,line,goalie_name,team,selection,over_probability,probability,odds_american,unanimous_direction,unanimous_v03_gate,unanimous_all_gates,actual_team,saves,target,result,profit
+2026-12-20,NSH@NJD,8481020,27.5,Justus Annunen,NSH,Under,0.300956827191846,0.699043172808154,-130.0,True,True,True,NSH,19.0,1.0,WIN,0.7692307692307692

@@ -1,0 +1,25 @@
+date,game,market,selection,line,odds_american,model_probability,model_basis,active,result,actual,notes,profit_units
+2026-12-20,PHI@BOS,spread,Boston Bruins,1.5,-265,0.78475,team_goal_hybrid_v0.1_reconstruction,1,LOSS,PHI 4-1 BOS,,-1.0
+2026-12-20,DAL@WPG,spread,Winnipeg Jets,1.5,-265,0.7203,team_goal_hybrid_v0.1_reconstruction,1,LOSS,DAL 5-3 WPG,,-1.0
+2026-12-20,TBL@DET,spread,Detroit Red Wings,1.5,-265,0.70005,team_goal_hybrid_v0.1_reconstruction,1,WIN,TBL 1-4 DET,,0.37735849056603776
+2026-12-20,NYR@NYI,spread,New York Rangers,1.5,-250,0.7,team_goal_hybrid_v0.1_reconstruction,1,WIN,NYR 3-4 NYI,,0.4
+2026-12-20,LAK@BUF,spread,Los Angeles Kings,1.5,-188,0.6856,team_goal_hybrid_v0.1_reconstruction,1,LOSS,LAK 2-5 BUF,,-1.0
+2026-12-20,NSH@NJD,spread,Nashville Predators,1.5,-188,0.6506000000000001,team_goal_hybrid_v0.1_reconstruction,1,WIN,NSH 3-2 NJD,,0.5319148936170213
+2026-12-20,ANA@EDM,spread,Anaheim Ducks,1.5,-210,0.63985,team_goal_hybrid_v0.1_reconstruction,1,WIN,ANA 2-3 EDM,,0.47619047619047616
+2026-12-20,SEA@COL,moneyline,Colorado Avalanche,,-330,0.6225,team_goal_hybrid_v0.1_reconstruction,1,WIN,SEA 4-5 COL,,0.30303030303030304
+2026-12-20,SEA@COL,spread,Seattle Kraken,1.5,110,0.6103000000000001,team_goal_hybrid_v0.1_reconstruction,1,WIN,SEA 4-5 COL,,1.1
+2026-12-20,TBL@DET,total,Under,6.5,-130,0.59845,team_goal_hybrid_v0.1_reconstruction,1,WIN,TBL 1-4 DET,,0.7692307692307693
+2026-12-20,ANA@EDM,moneyline,Edmonton Oilers,,-144,0.589375,team_goal_hybrid_v0.1_reconstruction,1,WIN,ANA 2-3 EDM,,0.6944444444444444
+2026-12-20,NSH@NJD,moneyline,New Jersey Devils,,-160,0.58415,team_goal_hybrid_v0.1_reconstruction,1,LOSS,NSH 3-2 NJD,,-1.0
+2026-12-20,PHI@BOS,moneyline,Boston Bruins,,-106,0.57155,team_goal_hybrid_v0.1_reconstruction,1,LOSS,PHI 4-1 BOS,,-1.0
+2026-12-20,PHI@BOS,total,Under,6.5,-134,0.56845,team_goal_hybrid_v0.1_reconstruction,1,WIN,PHI 4-1 BOS,,0.746268656716418
+2026-12-20,LAK@BUF,total,Under,6.5,-120,0.5533,team_goal_hybrid_v0.1_reconstruction,1,LOSS,LAK 2-5 BUF,,-1.0
+2026-12-20,DAL@WPG,total,Over,5.5,-122,0.5526,team_goal_hybrid_v0.1_reconstruction,1,WIN,DAL 5-3 WPG,,0.819672131147541
+2026-12-20,LAK@BUF,moneyline,Buffalo Sabres,,-164,0.549075,team_goal_hybrid_v0.1_reconstruction,1,WIN,LAK 2-5 BUF,,0.6097560975609756
+2026-12-20,NYR@NYI,moneyline,New York Islanders,,-122,0.54785,team_goal_hybrid_v0.1_reconstruction,1,WIN,NYR 3-4 NYI,,0.819672131147541
+2026-12-20,TBL@DET,moneyline,Tampa Bay Lightning,,-115,0.545075,team_goal_hybrid_v0.1_reconstruction,1,LOSS,TBL 1-4 DET,,-1.0
+2026-12-20,NYR@NYI,total,Over,5.5,-140,0.53405,team_goal_hybrid_v0.1_reconstruction,1,WIN,NYR 3-4 NYI,,0.7142857142857143
+2026-12-20,NSH@NJD,total,Under,6.5,-122,0.5304,team_goal_hybrid_v0.1_reconstruction,1,WIN,NSH 3-2 NJD,,0.819672131147541
+2026-12-20,ANA@EDM,total,Over,6.5,-105,0.5252,team_goal_hybrid_v0.1_reconstruction,1,LOSS,ANA 2-3 EDM,,-1.0
+2026-12-20,DAL@WPG,moneyline,Dallas Stars,,-120,0.5187999999999999,team_goal_hybrid_v0.1_reconstruction,1,WIN,DAL 5-3 WPG,,0.8333333333333334
+2026-12-20,SEA@COL,total,Over,6.5,-128,0.50095,team_goal_hybrid_v0.1_reconstruction,1,WIN,SEA 4-5 COL,,0.78125

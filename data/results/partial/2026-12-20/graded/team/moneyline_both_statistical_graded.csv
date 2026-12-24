@@ -1,0 +1,2 @@
+date,game,team,selection,model,probability,odds_american,edge,expected_roi,qualifies,home_margin,target,result,profit
+2026-12-20,PHI@BOS,BOS,Boston Bruins,official_control,0.57155,-106,0.056986893203883504,0.11074811320754718,True,-3.0,0,LOSS,-1.0

@@ -1,0 +1,5 @@
+date,game,goalie_id,line,goalie_name,team,selection,over_probability,probability,odds_american,unanimous_direction,unanimous_v03_gate,unanimous_all_gates,actual_team,saves,target,result,profit
+2026-12-20,LAK@BUF,8480045,23.5,Ukko-Pekka Luukkonen,BUF,Over,0.5530536775577719,0.5530536775577719,-114.0,True,False,False,BUF,26.0,1.0,WIN,0.8771929824561404
+2026-12-20,NSH@NJD,8481020,27.5,Justus Annunen,NSH,Under,0.300956827191846,0.699043172808154,-130.0,True,True,True,NSH,19.0,1.0,WIN,0.7692307692307692
+2026-12-20,NYR@NYI,8482193,24.5,Dylan Garand,NYR,Over,0.5607682783630065,0.5607682783630065,-114.0,True,False,False,NYR,26.0,1.0,WIN,0.8771929824561404
+2026-12-20,SEA@COL,8484996,20.5,Ilya Nabokov,COL,Over,0.6149958423329227,0.6149958423329227,-132.0,True,False,False,COL,27.0,1.0,WIN,0.7575757575757576

@@ -1,0 +1,22 @@
+{
+  "target_date": "2026-12-20",
+  "official_v0_1_reconstruction": {
+    "transition_rows": 265,
+    "alpha": 0.3,
+    "validation_mae_saves_per_start": 1.5389411162974136,
+    "distribution": "Poisson",
+    "notes": "Reconstructed from NHL regular-season starter boxscores, 2021-22 through 2025-26."
+  },
+  "goalie_v0_2": {
+    "status": "OFFICIAL_EFFECTIVE_2026-11-11",
+    "validation_metrics": {
+      "validation_rows": 2624,
+      "shots_mae": 5.42623145622575,
+      "save_pct_mae": 0.053968179757707416,
+      "saves_mae": 5.423654380631754,
+      "saves_poisson_deviance": 2.149478621830718,
+      "nb_alpha": 0.037566727876799426
+    }
+  },
+  "rows": 7
+}

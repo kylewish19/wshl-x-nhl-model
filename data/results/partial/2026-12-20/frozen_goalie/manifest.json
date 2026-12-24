@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-20",
+  "status": "PARTIAL_GOALIE_MARKETS_PREGAME_PENDING_ARTIFACT_VERIFICATION",
+  "cohort": "PARTIAL_GOALIE_MARKETS_RESEARCH",
+  "created_utc": "2026-12-20T22:34:20.198509+00:00",
+  "first_puck_utc": "2026-12-20T23:00:00+00:00",
+  "games": [
+    "ANA@EDM",
+    "LAK@BUF",
+    "NSH@NJD",
+    "NYR@NYI",
+    "SEA@COL"
+  ],
+  "rows_submitted": 7,
+  "rows_matched": 7,
+  "history": {
+    "archive_date": "2026-11-24",
+    "archive_hashes": {
+      "team": "8a64b279789ed438ee42df1f9ee2f43936405b5113c3ba5c2422eef6498e6a16",
+      "goalie": "b660defbe324f39cfc17868636ab95bcfbe962157f7d28deee2e1684b2e54a6c"
+    },
+    "additional_games": 190,
+    "games": 7135,
+    "last_date": "2026-12-19",
+    "prepared_hashes": {
+      "team": "e701d9811b7f7f08e5b6637127b014bdf869416f39788a51ba812f3e8e51a980",
+      "goalie": "dc6e222e31ef5ce318d3201eff43101265a94df7136395c4478a585bad06c60a"
+    }
+  },
+  "shadow_history_rows": 323,
+  "source": "user supplied FanDuel screenshots; listed nonstarter void rule",
+  "source_commit": "b609c92ba4854d37a91b5abc7eca9d10e723dd98",
+  "output_hashes": {
+    "core_candidates.csv": "f6d9119020a32d5f0cbe42983015ae396976c3325908dd18593ab25ba512cb0c",
+    "unresolved.csv": "4f3fa0a3061390037d6f7f6f3920eac79d5db3cd1f25af96526f8e30cc6a08ea",
+    "top10.csv": "c4114d55669e3dfa2212eb86bca17896113be81720363f4ba2b711d35d1a229b",
+    "fanduel_input.csv": "9070b6f28d35fdd238b282edc1fd179d9e9567d17433f2d4446d43bb5ed0210e",
+    "goalie_v03_research_metrics.json": "65b93d8778cb4fb9bb4a5e296d4a6500a4ea8e2bcebb620fc45bf362287f1b9d",
+    "goalie_predictions.csv": "f2fc1e97509f0dfc4d706163f54512755c304e4002c3e32f2a08d421e9a2f928",
+    "playable_shadow_v0.3.csv": "61fff3b1591773aac04c7af7dfa9ef814fcecb47e1c3ffaf32c74f5421ea18c7",
+    "playable.csv": "4ccadd2441ab040c4f27bae03b8f14f28e44aa6f6e551778c6344d63af96cdad",
+    "goalie_consensus.csv": "cee581dd75ca8c65525a21ce412f91fade6bc7971de87d88f48c59429bc09671",
+    "goalie_comparison.csv": "6f791e9713e59f346a090e297c15fa0184e1a14a710d6d8c95ec68a2019a3af6",
+    "goalie_v03_research.csv": "d40c537e4f5174c4d027d4b6dbebe6dac5958c513dd616ea6819da9e83803e22",
+    "goalie_metrics.json": "4925313ef2bbf2e55739020644f8723e8590de682d70382e6c3c12aa20705c3b",
+    "identity_review.csv": "57d4c3c88f507b97bdc59d8d1ea67b896947f9911a9e6b46e2aaafb56cb502fb"
+  }
+}
