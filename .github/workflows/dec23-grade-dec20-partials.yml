@@ -1,0 +1,135 @@
+name: Grade December 20 frozen partial NHL cards
+on:
+  push:
+    paths: ['.github/workflows/dec23-grade-dec20-partials.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-dec20-partial-grade
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - name: Verify frozen sources and settle all original market and comparison rows
+        run: |
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=nhl-dec20-partial-graded --paginate --jq '.artifacts[].id' > existing.txt
+          test ! -s existing.txt
+          python - <<'PY'
+          import sys,json,subprocess
+          from pathlib import Path
+          import pandas as pd
+          import numpy as np
+          sys.path.insert(0,'scripts')
+          from restore_frozen_inputs import restore_bytes
+          from grade_daily_core import fetch_outcomes,outcomes,settle,grade_card,digest,KEYS
+          from run_atg_pregame import schedule
+          from wshlx_nhl.daily_shadow_grading import grade_totals,grade_goalies
+          from wshlx_nhl.margin_consensus_shadow import grade_spreads,grade_consensus
+          from wshlx_nhl.moneyline_shadow import grade as grade_moneyline
+          from wshlx_nhl.binary_market_controls import grade_board
+          DATE='2026-12-20'
+          REPO='kylewish19/wshl-x-nhl-model'
+          sources=json.loads('[{"run":50641709522,"head":"22b4a6c6a6b6e059e13af4dc046c9ef9863e147c","id":17372153772,"name":"nhl-partial-team-markets-2026-12-20","size":13269,"digest":"sha256:b4cba6f4ddd6a0fce7dd879ab5ec2a4e4f91a6744a0e98f3676b2ff944b1314f"},{"run":50689129533,"head":"b609c92ba4854d37a91b5abc7eca9d10e723dd98","id":17391297715,"name":"nhl-partial-goalie-markets-2026-12-20","size":10313,"digest":"sha256:7fb10b2befac8ab763739cd2326a42f6bdd3c5d9cf5a079ef157ddf7e8350d79"}]')
+          OUT=Path('partial_dec20_grade');OUT.mkdir()
+          def api(path):return subprocess.check_output(['gh','api',f'repos/{REPO}/actions/{path}'])
+          def restore(src,root,kind):
+              r=json.loads(api(f"runs/{src['run']}"))
+              assert r['conclusion']=='success' and r['head_sha']==src['head']
+              a=[x for x in json.loads(api(f"runs/{src['run']}/artifacts"))['artifacts'] if x['id']==src['id']]
+              assert len(a)==1
+              a=a[0]
+              assert a['name']==src['name'] and a['size_in_bytes']==src['size'] and a['digest']==src['digest'] and not a['expired']
+              restore_bytes(api(f"artifacts/{a['id']}/zip"),dict(key=kind,size_bytes=src['size'],zip_digest=src['digest'],members={}),root)
+              m=json.loads((root/'manifest.json').read_text())
+              assert m['date']==DATE and m['source_commit']==src['head']
+              assert m['history']['last_date']=='2026-12-19' and m['history']['games']==7135
+              assert m['status']==f'PARTIAL_{kind.upper()}_MARKETS_PREGAME_PENDING_ARTIFACT_VERIFICATION'
+              assert m['cohort']==f'PARTIAL_{kind.upper()}_MARKETS_RESEARCH'
+              assert pd.Timestamp(m['created_utc']).floor('s')<=pd.Timestamp(a['created_at'])<pd.Timestamp(m['first_puck_utc'])
+              for n,h in m['output_hashes'].items():assert digest(root/n)==h
+              return m
+          roots={'team':Path('frozen_team'),'goalie':Path('frozen_goalie')}
+          ms={kind:restore(src,roots[kind],kind) for kind,src in zip(roots,sources)}
+          team_games=set(ms['team']['games']);goalie_games=set(ms['goalie']['games'])
+          assert len(team_games)==8 and len(goalie_games)==5 and goalie_games<=team_games
+          all_games={x['awayTeam']['abbrev']+'@'+x['homeTeam']['abbrev'] for x in schedule(DATE)}
+          assert all_games-team_games=={'OTT@CHI'}
+          t,g,s=fetch_outcomes(DATE,all_games);f,starts,skaters=outcomes(t,g,s,DATE,all_games)
+          f.to_csv(OUT/'final_scores.csv',index=False)
+          starts[['date','game','team','goalie_id','goalie_name','saves','shots_against']].to_csv(OUT/'actual_starters.csv',index=False)
+          def read(kind,name,**kwargs):return pd.read_csv(roots[kind]/(name+'.csv'),**kwargs)
+          goalies=read('goalie','goalie_predictions',dtype={'goalie_id':str})
+          ids={(x.game,x.goalie_name,x.team):x.goalie_id for x in goalies.itertuples()}
+          assert len(ids)==7 and all(x.isdigit() for x in ids.values())
+          settler=lambda r:settle(r,f.set_index('game'),starts,skaters,ids)
+          stats={};reports=[]
+          def save_csv(path,d):
+              d.to_csv(path,index=False)
+              print('BOARD '+str(path.relative_to(OUT)));print(d.to_csv(index=False))
+          for kind in roots:
+              root=OUT/kind;root.mkdir()
+              c=read(kind,'core_candidates')
+              assert c.date.eq(DATE).all() and set(c.game)==set(ms[kind]['games']) and not c.duplicated(KEYS).any()
+              assert len(c)==(48 if kind=='team' else 14)
+              assert set(c.market)==({'moneyline','spread','total'} if kind=='team' else {'goalie_saves'})
+              stats[kind]={}
+              d,stats[kind]['all_candidates']=grade_card(c,settler,'model_probability')
+              d.to_csv(root/'all_candidates_graded.csv',index=False)
+              direction=c.sort_values('model_probability',ascending=False).drop_duplicates(['game','market'] if kind=='team' else ['game','goalie_name'])
+              assert len(direction)==(24 if kind=='team' else 7)
+              d,stats[kind]['probability_directions']=grade_card(direction,settler,'model_probability')
+              save_csv(root/'probability_directions_graded.csv',d)
+              for n in ['top10','playable','playable_shadow_v0.3']:
+                  b=read(kind,n)
+                  cols=KEYS+['odds_american','model_probability']
+                  z=b[cols].merge(c[cols+['active']],on=KEYS,how='left',suffixes=('','_source'),validate='one_to_one')
+                  assert z.active.eq(1).all() and z.odds_american.eq(z.odds_american_source).all() and np.allclose(z.model_probability,z.model_probability_source,rtol=0,atol=1e-12)
+                  d,stats[kind][n]=grade_card(b,settler,'calibrated_probability' if n.endswith('v0.3') else 'model_probability')
+                  save_csv(root/(n+'_graded.csv'),d)
+          def save(kind,name,result):
+              d,r=result
+              r.insert(0,'cohort',ms[kind]['cohort']);reports.append(r)
+              d.to_csv(OUT/kind/(name+'_graded.csv'),index=False)
+              return d
+          ft=f[f.game.isin(team_games)]
+          save('team','totals_shadow',grade_totals(read('team','totals_shadow'),ft))
+          spread=save('team','spread_shadow',grade_spreads(read('team','spread_shadow'),ft))
+          ml=save('team','moneyline_shadow',grade_moneyline(read('team','moneyline_shadow'),ft))
+          save('team','spread_market_control',grade_board(read('team','spread_market_control',dtype={'identity':str},keep_default_na=False),starts,ft))
+          fg=f[f.game.isin(goalie_games)]
+          g=save('goalie','goalie_comparison',grade_goalies(read('goalie','goalie_comparison',dtype={'goalie_id':str}),starts,fg))
+          cons=save('goalie','goalie_consensus',grade_consensus(read('goalie','goalie_consensus',dtype={'goalie_id':str}),starts,fg))
+          save_csv(OUT/'goalie'/'actual_goalie_comparison.csv',g[['game','goalie_name','line','model','selection','probability','odds_american','qualifies','saves','result','profit']])
+          save_csv(OUT/'goalie'/'strict_consensus_graded.csv',cons[cons.unanimous_all_gates])
+          for label,board,models in [('spread_all_three',spread,{'official_locked','analytic_control','direct_final_score_classes'}),('moneyline_both_statistical',ml,{'official_control','direct_margin_ml'})]:
+              d=board[board.model.isin(models)]
+              rows=[]
+              for _,z in d.groupby(['game','selection']):
+                  if set(z.model)==models and z.qualifies.all():
+                      assert z.result.nunique()==1 and z.odds_american.nunique()==1
+                      rows.append(z.iloc[0])
+              z=pd.DataFrame(rows,columns=d.columns);save_csv(OUT/'team'/(label+'_graded.csv'),z)
+          summary=pd.concat(reports,ignore_index=True)
+          save_csv(OUT/'research_summary.csv',summary)
+          # Note: candidate boards contain both sides; raw goalie-only Top10 has opposing selections; directional diagnostics use one side per goalie.
+          meta=dict(date=DATE,status='GRADED_FROZEN_PARTIALS',source_locks=sources,results=stats,history_games=9,canonical_records_changed=False,personal_bets_confirmed=False,notes='Separate partial cohorts. Top10 and direction cards are probability diagnostics; profits hypothetical, not personal wagers. Raw goalie-only top10 has opposing sides. No full-slate ledger changes.',outcome_hashes={'teams':digest(OUT/'final_scores.csv'),'starters':digest(OUT/'actual_starters.csv')},output_hashes={str(p.relative_to(OUT)):digest(p) for p in OUT.rglob('*.csv')})
+          (OUT/'manifest.json').write_text(json.dumps(meta,indent=2,allow_nan=False)+'\n')
+          print('MANIFEST '+json.dumps(meta,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-dec20-partial-graded
+          path: partial_dec20_grade/
+          retention-days: 90
+          if-no-files-found: error
