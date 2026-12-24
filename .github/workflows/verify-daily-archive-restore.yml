@@ -11,29 +11,33 @@ jobs:
   verify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Restore all original daily model inputs
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for key in team_goalie skater_history atg_bundle margin_bundle; do
-            python scripts/restore_frozen_inputs.py --key "$key" --dest "$RUNNER_TEMP/nhl-restore/$key"
-          done
-          test -f "$RUNNER_TEMP/nhl-restore/skater_history/skater_games.parquet"
-          test -f "$RUNNER_TEMP/nhl-restore/atg_bundle/atg_game_shadow.joblib"
-      - name: Verify optional authenticated private fallback
+        with:
+          persist-credentials: false
+      - name: Force authenticated private fallback, independent of original artifact expiry
         env:
           NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
         run: |
           if [ -z "$NHL_PRIVATE_ARCHIVE_READ_TOKEN" ]; then
-            echo "PRIVATE_FALLBACK_TOKEN_NOT_CONFIGURED"
-          else
-            for key in team_goalie skater_history atg_bundle margin_bundle; do
-              python scripts/restore_frozen_inputs.py --key "$key" --dest "$RUNNER_TEMP/nhl-private-restore/$key" --source private
-            done
-            echo "CROSS_REPOSITORY_PRIVATE_FALLBACK_VERIFIED"
+            echo "::error::PRIVATE_FALLBACK_TOKEN_NOT_CONFIGURED — owner must configure the documented read-only Actions repository secret"
+            exit 1
           fi
+          for key in team_goalie skater_history atg_bundle margin_bundle; do
+            python scripts/restore_frozen_inputs.py --key "$key" --dest "$RUNNER_TEMP/nhl-private-restore/$key" --source private
+          done
+          echo CROSS_REPOSITORY_PRIVATE_FALLBACK_VERIFIED
+      - name: Exercise identical auto restore path used by daily runners
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NHL_PRIVATE_ARCHIVE_READ_TOKEN: ${{ secrets.NHL_PRIVATE_ARCHIVE_READ_TOKEN }}
+        run: |
+          for key in team_goalie skater_history atg_bundle margin_bundle; do
+            python scripts/restore_frozen_inputs.py --key "$key" --dest "$RUNNER_TEMP/nhl-auto-restore/$key"
+            diff -qr "$RUNNER_TEMP/nhl-private-restore/$key" "$RUNNER_TEMP/nhl-auto-restore/$key"
+          done
+          echo DAILY_AUTO_RESTORE_IDENTICAL_TO_PRIVATE_BACKUP
       - name: Remove restored data
         if: always()
-        run: rm -rf "$RUNNER_TEMP/nhl-restore" "$RUNNER_TEMP/nhl-private-restore"
+        run: rm -rf "$RUNNER_TEMP/nhl-private-restore" "$RUNNER_TEMP/nhl-auto-restore"
