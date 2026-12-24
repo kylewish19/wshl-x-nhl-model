@@ -970,3 +970,11 @@ Current-season ATG shadow top group at lock included Kaprizov, Kyle Connor, MacK
 - Player shots model S1: `src/wshlx_nhl/shots_master.py`, `config/dec24_shots_master.json`, evidence in `docs/research/RESULTS_PLAYER_SHOTS_2026-12-24.md`. Do not retune on graded dates.
 - Score and grade saved prices with `scripts/score_prop_prices.py` (needs strictly prior skater, team and goalie history; pass history that includes the slate date to grade). Keep prices and row-level output in the private repo.
 - Next: Dec26 slate (11 games, first 6:00 PM ET) and Dec27 slate. Nothing promoted; official records unchanged.
+
+
+## 2026-12-24 ET — OWNER-APPROVED: Playable card v2 is the official Playable card from 2026-12-26
+- Owner decision ("do all 3"): (1) master models U1/M1 produce the official Playable card for moneyline, spread, totals and goalie saves; (2) labels: spread WATCH, other three DONT_BET_YET; (3) new record starts 0–0 in `data/results/playable_v2_ledger.csv`. This supersedes "totals card stays as is".
+- This is an owner change, not a claim of proven profit. Evidence: `docs/research/RESULTS_PLAYABLE_V2_2026-12-24.md`. On submitted games the new engine was 48–44, +3.2u against 89–122, −42.9u for the old one; no filter rule learned on earlier seasons held up in 2026-27.
+- The old PLAYABLE_PRICE card, its gate, `make_cards.py`, `season_summary.csv` and all frozen history are unchanged. It continues as a background comparison and must be presented as such. Top 10 is unchanged. Goal scorers are not on v2.
+- Code: `src/wshlx_nhl/playable_v2.py`, `config/playable_card_v2.json`. Output of the unified daily run: `playable_v2_card.csv/.txt`; graded into `playable_v2_graded.csv` and the v2 ledger. Publishing a graded slate must also commit the updated `playable_v2_ledger.csv`.
+- Present the v2 card first, always with its labels. If the run reports NO CARD, say so; never substitute the old card. Partial-slate runners do not build v2 yet, so a full board including goal scorers is needed.

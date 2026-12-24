@@ -16,6 +16,7 @@ from wshlx_nhl.binary_market_controls import build_board as binary_board, covera
 from goalie_workload_live import build as workload_board
 from goalie_ratings_live import build as ratings_board
 from wshlx_nhl.master_models import State as MasterState, team_probabilities, team_board as master_team_board, goalie_board as master_goalie_board, coverage as master_coverage
+from wshlx_nhl.playable_v2 import build as playable_v2, text as playable_text, coverage as playable_coverage
 from wshlx_nhl.paper_boards import build as paper_board, coverage as paper_coverage
 from run_daily_core import history as core_history
 
@@ -130,6 +131,22 @@ def main():
     except Exception as exc:
         (out/"paper_boards.csv").unlink(missing_ok=True)
         paper_meta={"status":"FAILED_EXCLUDED","error":str(exc)}
+    # Official Playable card v2. It is never replaced by the old card: a failure is reported as no card.
+    card_meta={"status":"NO_CARD","error":"master models unavailable"}
+    if master_meta["status"]=="FROZEN_RESEARCH":
+        try:
+            cpath=Path("config/playable_card_v2.json");cc=json.loads(cpath.read_text())
+            if not a.replay and date<cc["effective_date"]:raise ValueError("Before Playable v2 effective date")
+            old=pd.read_csv(Path(a.core_dir)/f"{date}_playable.csv")
+            card=playable_v2(pd.read_csv(out/"master_team_comparison.csv"),pd.read_csv(out/"master_goalie_comparison.csv",dtype={"goalie_id":str}),old,cc,date)
+            card.to_csv(out/"playable_v2_card.csv",index=False)
+            (out/"playable_v2_card.txt").write_text(playable_text(card,date)+"\n")
+            card_meta={"status":"LOCKED","role":cc["role"],"coverage":playable_coverage(card),"labels":cc["labels"],"config_sha256":digest(cpath)}
+        except Exception as exc:
+            for n in ("playable_v2_card.csv","playable_v2_card.txt"):(out/n).unlink(missing_ok=True)
+            card_meta={"status":"NO_CARD","error":str(exc)}
+    else:card_meta["error"]=str(master_meta.get("error",master_meta["status"]))
+    print("=== OFFICIAL PLAYABLE CARD V2 ===");print((out/"playable_v2_card.txt").read_text() if card_meta["status"]=="LOCKED" else "NO CARD: "+card_meta["error"]);print("=== END PLAYABLE CARD V2 ===")
     consensus=goalie_consensus(g)
     spreads.to_csv(out/"spread_comparison.csv",index=False)
     consensus.to_csv(out/"goalie_consensus.csv",index=False)
@@ -154,6 +171,7 @@ def main():
               "goalie_ratings":ratings_meta,
               "paper_boards":paper_meta,
               "master_models":master_meta,
+              "playable_v2":card_meta,
               "moneyline_pairs":int(len(ml)/8),"moneyline_qualifying":ml.groupby("model").qualifies.sum().astype(int).to_dict(),
               "spread_pairs":int(len(spreads)/6),"spread_qualifying":spreads.groupby("model").qualifies.sum().astype(int).to_dict(),
               "atg_strict_counts":{"matched":len(strict),"qualified":int(strict.qualifies.sum()),"fallback_guard":int(strict.fallback_guard_qualifies.sum())},

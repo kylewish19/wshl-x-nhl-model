@@ -1,0 +1,11 @@
+{
+  "card": "PLAYABLE_V2",
+  "role": "OFFICIAL_PLAYABLE_CARD",
+  "effective_date": "2026-12-26",
+  "approved_by_owner": "2026-12-24",
+  "engine": "config/dec23_master_models.json",
+  "gate": {"team_edge": 0.03, "goalie_edge": 0.04, "expected_roi": 0.05},
+  "labels": {"spread": "WATCH", "moneyline": "DONT_BET_YET", "total": "DONT_BET_YET", "goalie_saves": "DONT_BET_YET"},
+  "label_rule": "Labels change only by an explicit dated owner decision. No label means a proven bet.",
+  "previous_card": "PLAYABLE_PRICE (v0.2.0) keeps running as a background comparison with its own unchanged record"
+}

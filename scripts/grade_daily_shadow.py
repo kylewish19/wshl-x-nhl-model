@@ -9,6 +9,7 @@ from wshlx_nhl.atg_strict_consensus import grade_strict
 from wshlx_nhl.moneyline_shadow import grade as grade_moneyline
 from wshlx_nhl.binary_market_controls import grade_board as grade_binary, coverage as binary_coverage
 from wshlx_nhl.master_models import grade as grade_master, coverage as master_coverage
+from wshlx_nhl.playable_v2 import grade as grade_playable, coverage as playable_coverage, ledger_rows as playable_ledger_rows, LEDGER as PLAYABLE_LEDGER
 from wshlx_nhl.paper_boards import grade as grade_paper, coverage as paper_coverage
 from wshlx_nhl.daily_shadow_grading import grade_totals,grade_goalies,cumulative
 from wshlx_nhl.margin_consensus_shadow import grade_spreads,grade_consensus
@@ -169,6 +170,18 @@ def main():
         if not b.date.eq(m["date"]).all() or len(b)!=wm["goalie"]["rows"] or int(b.qualifies.sum())!=wm["goalie"]["qualified"]:raise ValueError("Master goalie lock coverage")
         mgd,mgs=grade_goalies(b,starts,finals)
         extras.extend([("master_team_graded",mtd),("master_goalie_graded",mgd)])
+        if m.get("playable_v2",{}).get("status")=="LOCKED":
+            pm=m["playable_v2"];name="playable_v2_card.csv"
+            if name not in m["output_hashes"]:raise ValueError("Missing Playable v2 hash")
+            card=pd.read_csv(root/name,dtype={"goalie_id":str})
+            if playable_coverage(card)!=pm["coverage"] or not card.date.eq(m["date"]).all():raise ValueError("Playable v2 lock coverage")
+            pvd=grade_playable(card,mtd,mgd)
+            pvs=playable_ledger_rows(pvd,m["date"],"PLAYABLE_V2" if not a.replay else "REPLAY_ONLY",artifact["workflow_run"]["id"],pm["labels"])
+            pvp=Path("data/results/playable_v2_ledger.csv");pvl=pd.read_csv(pvp) if pvp.exists() else pd.DataFrame(columns=PLAYABLE_LEDGER)
+            if not a.replay:pvl=pvs.copy() if pvl.empty else pd.concat([pvl,pvs],ignore_index=True)
+            if pvl.duplicated(["date","prop"]).any():raise ValueError("Duplicate Playable v2 ledger date")
+            extras.extend([("playable_v2_graded",pvd),("playable_v2_summary",pvs),("playable_v2_ledger",pvl)])
+            print("=== PLAYABLE V2 RESULTS ===");print(pvs.to_csv(index=False));print("=== END PLAYABLE V2 RESULTS ===")
     summary=pd.concat([ts,gs,ats,ss,strict_summary,ms,ws,bs_control,rs,ps,mts,mgs],ignore_index=True)
     summary.insert(0,"date",m["date"]);summary.insert(1,"cohort",cohort);summary.insert(2,"source_run_id",artifact["workflow_run"]["id"])
     ledger_path=a.ledger or ("data/results/prospective_shadow_ledger.csv" if not a.replay else None)

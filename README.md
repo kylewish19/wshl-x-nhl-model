@@ -56,7 +56,17 @@ All validation is chronological. Random train/test splits are prohibited because
 - A pick remains in this cohort even if its later sportsbook price is poor.
 - Track W-L, hit rate, Brier/calibration, and performance by market/probability band.
 
-### Official Playable Price Card
+### Official Playable Card v2 (from 2026-12-26)
+
+- Owner decision of 2026-12-24. Picks come from the combined master models (`config/dec23_master_models.json`) for moneyline, spread, total goals and goalie saves, using the same edge and expected-return gate.
+- Every prop carries a label from `config/playable_card_v2.json`: spread is **Watch**; moneyline, total goals and goalie saves are **Don't bet yet**. No label means a proven bet, and labels change only by a dated owner decision.
+- Produced by the unified daily run as `playable_v2_card.csv` / `.txt`. If the master models fail there is no card; the old card is never substituted.
+- Own record from 0-0: `data/results/playable_v2_ledger.csv`. Goal scorers are not on this card.
+
+### Background: former Playable Price Card (v0.2.0)
+
+Official through 2026-12-25; from 2026-12-26 it keeps running unchanged for comparison only, with its existing record.
+
 
 - Created only **after** the Top 10 Probability Card is locked and FanDuel odds are supplied.
 - Evaluate the **full eligible slate**, not only the Top 10.
